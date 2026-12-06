@@ -520,24 +520,46 @@ End Function</textarea>
       }
     }
 
-    // --- 5. HK SME Cantonese AI Receptionist ---
+    // --- 5. HK SME Cantonese AI Receptionist (with ?shop= VIP Personalization!) ---
+    const urlParams = new URLSearchParams(window.location.search);
+    const customShopName = (urlParams.get('shop') || '').trim();
+    const customShopType = (urlParams.get('type') || '').trim();
+
     const SME_DATA = {
-      physio: {name: '銅鑼灣康健痛症物理治療中心', price: '首次專業脊科／物理治療評估連德國衝擊波療程明碼實價 HK$680（45分鐘，絕無隱藏收費或硬銷套票）', slots: '聽日 15:00 同埋 17:30 仲有最後兩個位'},
-      beauty: {name: '尖沙咀 PureSkin 單次收費醫美', price: '水光深層保濕 Facial 單次實價 HK$480（保證單次收費、零黑房 Sell 客）', slots: '聽日 14:30 或 18:30 有房'},
-      reno: {name: '精工室內設計及水電維修工程', price: '全屋油漆連剷底批灰約 HK$24,000 起（視乎實用面積，免費上門度尺出分項 PDF 報價單）', slots: '聽日下晝 16:00 師傅可以上門度尺'},
+      physio: {
+        name: customShopName || '銅鑼灣康健痛症物理治療中心',
+        price: '首次一對一痛症評估連衝擊波／手法治療體驗明碼實價 HK$680（約45分鐘，絕無隱藏收費或硬銷套票，亦可協助準備保險索償收據）',
+        slots: '聽日下晝 15:00 同埋 17:30 仲有最後兩個位',
+      },
+      beauty: {
+        name: customShopName || '尖沙咀 PureSkin 單次收費醫美',
+        price: '皇牌深層毛孔清潔／水光保濕管理「真・單次收費」實價 HK$580（保證絕不 Hard Sell、無顧問黑房sell套票）',
+        slots: '聽日 14:30 或 18:30 仲有獨立房空位',
+      },
+      reno: {
+        name: customShopName || '精工室內設計及水電維修工程',
+        price: '全屋油漆連剷底批灰約 HK$24,000 起（視乎實用面積，免費上門度尺出分項 PDF 報價單）',
+        slots: '聽日下晝 16:00 師傅可以上門度尺',
+      },
     };
+    function getActiveSmeCfg() {
+      const key = document.getElementById('smePreset').value;
+      const base = SME_DATA[key] || SME_DATA.physio;
+      return customShopName ? {...base, name: customShopName} : base;
+    }
     function resetSmeChat() {
-      const cfg = SME_DATA[document.getElementById('smePreset').value];
-      document.getElementById('smeChatBox').innerHTML = `<div class="msg-b">👋 你好呀！歡迎聯絡「<b>${cfg.name}</b>」24小時廣東話智能接待員！想查詢收費、睇聽日有無位 Book 定係改期，隨時同我講聲就得㗎啦！</div>`;
+      const cfg = getActiveSmeCfg();
+      document.getElementById('smeChatBox').innerHTML = `<div class="msg-b">👋 你好呀！歡迎 WhatsApp 聯絡「<b>${cfg.name.replace(/</g, '&lt;')}</b>」24小時廣東話智能接待員！<br>無論深夜定放假，想問療程單次實價、保險收據、睇聽日有無位 Book 定係改期，隨時同我講聲就即刻幫你搞掂！</div>`;
     }
     function sendSmeMsg(text) {
-      const cfg = SME_DATA[document.getElementById('smePreset').value];
+      const cfg = getActiveSmeCfg();
+      const safeShop = cfg.name.replace(/</g, '&lt;');
       const box = document.getElementById('smeChatBox');
       box.innerHTML += `<div class="msg-u">${text.replace(/</g, '&lt;')}</div>`;
-      let reply = `收到你嘅查詢！「${cfg.name}」而家 ${cfg.slots}，不如留個電話幫你 Hold 住個時間先？`;
-      if (/幾錢|收費|hidden|價/i.test(text)) reply = `放心呀！${cfg.price} 😊 另外我幫你望過時間表，${cfg.slots}，你想留邊個鐘數？`;
-      else if (/改|星期六/i.test(text)) reply = `無問題呀！已經幫你查咗星期六朝早 11:00 仲有個空位 ✅ 麻煩覆一覆你電話尾四位數字，我即刻幫你改過去兼發 WhatsApp 確認信俾你！`;
-      else if (/book|位|聽日|約/i.test(text)) reply = `好呀！${cfg.slots} ✅ 我先幫你預留聽日下晝頭一個時段，請問點樣稱呼你？見面前 2 個鐘系統會自動 WhatsApp 溫馨提你㗎！`;
+      let reply = `收到你嘅查詢！「${safeShop}」而家 ${cfg.slots}，不如留個稱呼幫你 Hold 住個時間先？`;
+      if (/幾錢|收費|hidden|價|保險|hard\s*sell/i.test(text)) reply = `放心呀！「${safeShop}」堅持明碼實價：${cfg.price} 😊 另外我幫你望過預約表，${cfg.slots}，你想留邊個鐘數？`;
+      else if (/改|星期六/i.test(text)) reply = `無問題呀！已經幫你即時查咗「${safeShop}」星期六朝早 11:00 仲有個空位 ✅ 麻煩覆一覆你電話尾四位數字，我即刻幫你改過去兼發 WhatsApp 確認信俾你！`;
+      else if (/book|位|聽日|約/i.test(text)) reply = `好呀！「${safeShop}」${cfg.slots} ✅ 我先幫你預留聽日下晝頭一個時段，請問點樣稱呼你？見面前 2 個鐘系統會自動發 WhatsApp 溫馨提你㗎！`;
       setTimeout(() => { box.innerHTML += `<div class="msg-b">${reply}</div>`; box.scrollTop = box.scrollHeight; }, 220);
     }
     function sendSmeCustom() {
@@ -547,10 +569,21 @@ End Function</textarea>
       inp.value = '';
     }
 
-    // Boot initial states & URL hash deep-link
+    // Boot initial states & URL hash / VIP shop mode
+    if (customShopType && ['physio', 'beauty', 'reno'].includes(customShopType)) {
+      document.getElementById('smePreset').value = customShopType;
+    }
     updateCad(); runVbaTranspile(); runWcagAudit(); runMcpCompile(); resetSmeChat();
-    const initialHash = location.hash.replace('#', '');
-    if (['cad', 'vba', 'wcag', 'mcp', 'hksme'].includes(initialHash)) switchTab(initialHash);
+    if (customShopName) {
+      document.title = `${customShopName} — 24小時廣東話 AI 自動報價及預約實測預覽`;
+      document.querySelector('h1').textContent = `✨ 專為「${customShopName}」預製：24/7 廣東話 AI 報價及自動留位系統預覽`;
+      document.querySelector('.subtitle').textContent = '客人半夜喺 IG / 官網撳 WhatsApp 查詢時，AI 3 秒內用自然香港廣東話報實價、解答疑問並自動鎖定預約時段，零漏單！試撳下面幾個常見問題體驗效果：';
+      document.querySelector('.nav-tabs').style.display = 'none';
+      switchTab('hksme');
+    } else {
+      const initialHash = location.hash.replace('#', '');
+      if (['cad', 'vba', 'wcag', 'mcp', 'hksme'].includes(initialHash)) switchTab(initialHash);
+    }
   </script>
 </body>
 </html>

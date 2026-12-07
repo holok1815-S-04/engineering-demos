@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 72" role="img" aria-labelledby="lld-wd-title">
+  <title id="lld-wd-title">Lantern Lane Digital Wordmark Dark</title>
+  <g transform="translate(4 4)">
+    <rect width="64" height="64" rx="15" fill="#1F3539" stroke="#3E5C58" stroke-width="1.5"/>
+    <path d="M13 50 C22 47, 29 42, 32 36 C35 42, 42 47, 51 50" fill="none" stroke="#6E948E" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M19 50 C26 48, 30 45, 32 40.5 C34 45, 38 48, 45 50" fill="none" stroke="#E8A838" stroke-width="2.2" stroke-linecap="round"/>
+    <rect x="26.5" y="12" width="11" height="3.5" rx="1.75" fill="#F6C86E"/>
+    <path d="M23 19 C23 15.5, 41 15.5, 41 19 L43 33 C43 37.5, 21 37.5, 21 33 Z" fill="#D96B27"/>
+    <path d="M26.5 21 C26.5 18.5, 37.5 18.5, 37.5 21 L39 31.5 C39 34.5, 25 34.5, 25 31.5 Z" fill="#F6C86E"/>
+    <path d="M32 22.5 C34.5 25.5, 35 28.5, 32 31 C29 28.5, 29.5 25.5, 32 22.5 Z" fill="#FAF7F0"/>
+    <rect x="24.5" y="36" width="15" height="3" rx="1.5" fill="#F6C86E"/>
+    <line x1="32" y1="8.5" x2="32" y2="12" stroke="#F6C86E" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+  <text x="84" y="34" fill="#FAF7F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" letter-spacing="-0.4">Lantern Lane</text>
+  <text x="85" y="54" fill="#F6C86E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="3.2">DIGITAL</text>
+</svg>

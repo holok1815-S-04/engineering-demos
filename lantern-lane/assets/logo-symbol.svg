@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="lld-sym-title">
+  <title id="lld-sym-title">Lantern Lane Digital Symbol</title>
+  <rect width="96" height="96" rx="22" fill="#142326"/>
+  <path d="M20 74 C34 70, 44 63, 48 54 C52 63, 62 70, 76 74" fill="none" stroke="#3E5C58" stroke-width="4" stroke-linecap="round"/>
+  <path d="M29 74 C39 71, 45 66, 48 60 C51 66, 57 71, 67 74" fill="none" stroke="#D96B27" stroke-width="3" stroke-linecap="round"/>
+  <rect x="40" y="18" width="16" height="5" rx="2.5" fill="#E8A838"/>
+  <path d="M35 28 C35 23, 61 23, 61 28 L64 49 C64 56, 32 56, 32 49 Z" fill="#D96B27"/>
+  <path d="M40 31 C40 27.5, 56 27.5, 56 31 L58 47 C58 51.5, 38 51.5, 38 47 Z" fill="#F6C86E"/>
+  <path d="M48 33 C51.5 37.5, 52.5 42, 48 46 C43.5 42, 44.5 37.5, 48 33 Z" fill="#FAF7F0"/>
+  <rect x="37" y="54" width="22" height="4.5" rx="2.25" fill="#E8A838"/>
+  <line x1="48" y1="13" x2="48" y2="18" stroke="#E8A838" stroke-width="3" stroke-linecap="round"/>
+</svg>

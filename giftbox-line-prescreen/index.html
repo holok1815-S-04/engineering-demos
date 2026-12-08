@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>企業大宗禮盒 30 秒預篩短鏈示範｜免改官網後台直跳官方 LINE</title>
+  <style>
+    :root {
+      --bg: #faf6f1;
+      --card: #ffffff;
+      --ink: #231b16;
+      --muted: #6e5f55;
+      --accent: #8c4a27;
+      --accent-dark: #6d3619;
+      --line: #06c755;
+      --border: #e7ddd3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .wrap {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+    .badge {
+      display: inline-block;
+      background: #efe4d8;
+      color: var(--accent-dark);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+    h1 {
+      font-size: 23px;
+      margin: 12px 0 6px;
+      line-height: 1.35;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0 0 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(35, 27, 22, 0.05);
+      margin-bottom: 16px;
+    }
+    .step-title {
+      font-weight: 700;
+      font-size: 15px;
+      margin: 0 0 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .chips {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .chip {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--ink);
+      transition: all 0.15s ease;
+    }
+    .chip:hover { border-color: var(--accent); }
+    .chip.active {
+      border-color: var(--accent);
+      background: #fdf5ee;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+    }
+    .preview-box {
+      background: #f5efe8;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13.5px;
+      white-space: pre-wrap;
+      border: 1px dashed #cbb8a6;
+      margin-bottom: 14px;
+    }
+    .btn-line {
+      display: block;
+      width: 100%;
+      background: var(--line);
+      color: #fff;
+      font-weight: 700;
+      font-size: 16px;
+      text-align: center;
+      padding: 14px 16px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-line:hover { opacity: 0.94; }
+    .note {
+      font-size: 12.5px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 10px;
+    }
+    .offer-footer {
+      background: #231b16;
+      color: #f7efe7;
+      border-radius: 16px;
+      padding: 18px 20px;
+      font-size: 13.5px;
+    }
+    .offer-footer strong { color: #ffd4a8; }
+    .offer-footer a { color: #ffd4a8; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge" id="brandBadge">2027 春節／聖誕企業大宗禮盒・30 秒預篩短鏈示範</span>
+    <h1 id="heroTitle">企業大宗禮盒快速詢價與試吃預約</h1>
+    <p class="sub" id="heroSub">點選下方 3 項採購需求，系統自動產生完整詢價摘要並銜接官方 LINE 專人服務（免改品牌官網後台，直接放上 IG Bio / 貼文即可分流）。</p>
+
+    <div class="card">
+      <div class="step-title"><span>1. 預計採購盒數級距</span><small style="color:var(--muted)">必選</small></div>
+      <div class="chips" data-group="qty">
+        <button class="chip active" type="button">20 – 49 盒（部門贈禮）</button>
+        <button class="chip" type="button">50 – 99 盒（企業早鳥）</button>
+        <button class="chip" type="button">100 – 299 盒（大宗專案）</button>
+        <button class="chip" type="button">300 盒以上（客製賀卡）</button>
+      </div>
+
+      <div class="step-title"><span>2. 每盒單價預算區間</span></div>
+      <div class="chips" data-group="budget">
+        <button class="chip" type="button">NT$ 500 – 750 / 盒</button>
+        <button class="chip active" type="button">NT$ 750 – 1,100 / 盒</button>
+        <button class="chip" type="button">NT$ 1,100 – 1,600 / 盒</button>
+        <button class="chip" type="button">彈性（請推薦熱銷款）</button>
+      </div>
+
+      <div class="step-title"><span>3. 預計出貨檔期與配送方式</span></div>
+      <div class="chips" data-group="window">
+        <button class="chip" type="button">2026 聖誕／跨年檔期</button>
+        <button class="chip active" type="button">2027 春節前 2–3 週到貨</button>
+        <button class="chip" type="button">單一公司地址統倉收貨</button>
+        <button class="chip" type="button">多點代寄客戶名單</button>
+      </div>
+
+      <div class="step-title"><span>4. 公司／聯絡人稱呼（選填）</span></div>
+      <div class="input-row">
+        <input id="companyInput" type="text" placeholder="例：台灣科技股份有限公司" />
+        <input id="contactInput" type="text" placeholder="例：陳小姐（申請企業試吃）" />
+      </div>
+
+      <div class="step-title"><span>自動帶入官方 LINE 的預篩摘要預覽：</span></div>
+      <div class="preview-box" id="summaryBox"></div>
+
+      <button class="btn-line" id="copyAndLineBtn" type="button">一鍵複製詢價摘要 ＆ 開啟官方 LINE 洽詢</button>
+      <div class="note" id="copyStatus">點擊後會自動複製上方預篩摘要，客服一打開 LINE 即掌握盒數、預算與檔期。</div>
+    </div>
+
+    <div class="offer-footer">
+      <strong>【Lantern Lane Digital｜免改官網後台・專屬禮盒預篩短鏈包】</strong><br />
+      • <strong>零後台權限風險</strong>：不需提供官網管理員權限，依據貴品牌公開禮盒品項與視覺色系客製單頁短鏈<br />
+      • <strong>一次性固定費用 NT$2,400</strong>：確認收款後 <strong>48 小時內交付</strong>專屬短鏈頁＋手機版測試截圖（含 90 天穩定託管與無限次點擊跳轉）<br />
+      • 洽詢開通請直接回覆開發信，或聯絡：<a href="mailto:holok1411@gmail.com">holok1411@gmail.com</a>
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const brand = (params.get("brand") || "").toLowerCase();
+    const presets = {
+      chochoco: {
+        badge: "chochoco 巧克力專賣｜2027 新年＆聖誕企業禮盒預篩示範",
+        title: "chochoco 2027 春節／聖誕企業大宗禮盒快速洽詢",
+        lineUrl: "https://lin.ee/DltRoKa"
+      },
+      but: {
+        badge: "but. 奶油甜點｜聖誕旋風禮盒＆企業贈禮預篩示範",
+        title: "but. 企業贈禮／節慶大宗禮盒快速預篩洽詢",
+        lineUrl: "https://lin.ee/R6hQV45"
+      }
+    };
+    const cfg = presets[brand] || {
+      badge: "2027 春節／聖誕企業大宗禮盒・30 秒預篩短鏈示範",
+      title: "企業大宗禮盒快速詢價與試吃預約",
+      lineUrl: "https://holok1815-s-04.github.io/engineering-demos/lantern-lane/"
+    };
+    document.getElementById("brandBadge").textContent = cfg.badge;
+    document.getElementById("heroTitle").textContent = cfg.title;
+
+    const state = {
+      qty: "20 – 49 盒（部門贈禮）",
+      budget: "NT$ 750 – 1,100 / 盒",
+      window: "2027 春節前 2–3 週到貨"
+    };
+
+    function renderSummary() {
+      const comp = document.getElementById("companyInput").value.trim() || "（尚未填寫公司名）";
+      const person = document.getElementById("contactInput").value.trim() || "（企業採購窗口）";
+      const text =
+        "【企業大宗禮盒預篩詢價單】\n" +
+        "• 預計盒數：" + state.qty + "\n" +
+        "• 每盒預算：" + state.budget + "\n" +
+        "• 希望檔期：" + state.window + "\n" +
+        "• 公司／窗口：" + comp + "｜" + person + "\n" +
+        "想洽詢企業早鳥優惠方案與試吃申請，謝謝！";
+      document.getElementById("summaryBox").textContent = text;
+      return text;
+    }
+
+    document.querySelectorAll(".chips").forEach(groupEl => {
+      const group = groupEl.dataset.group;
+      groupEl.querySelectorAll(".chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          groupEl.querySelectorAll(".chip").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          state[group] = btn.textContent.trim();
+          renderSummary();
+        });
+      });
+    });
+    document.getElementById("companyInput").addEventListener("input", renderSummary);
+    document.getElementById("contactInput").addEventListener("input", renderSummary);
+
+    document.getElementById("copyAndLineBtn").addEventListener("click", async () => {
+      const text = renderSummary();
+      try {
+        await navigator.clipboard.writeText(text);
+        document.getElementById("copyStatus").textContent = "✅ 已複製完整預篩摘要！正在為您開啟官方 LINE（貼上即可送出）…";
+      } catch (_) {
+        document.getElementById("copyStatus").textContent = "正在開啟官方 LINE…";
+      }
+      setTimeout(() => {
+        window.open(cfg.lineUrl, "_blank", "noopener");
+      }, 450);
+    });
+
+    renderSummary();
+  </script>
+</body>
+</html>

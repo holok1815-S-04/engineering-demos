@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WhatsApp Cloud API Coexistence (v4) Pairing Console</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans HK", "Microsoft JhengHei", sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      max-width: 740px;
+      margin: 28px auto;
+      padding: 0 18px;
+      line-height: 1.6;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+    label {
+      font-weight: 600;
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      margin: 6px 0 14px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #f8fafc;
+      box-sizing: border-box;
+      font-size: 15px;
+    }
+    button {
+      background: #25D366;
+      color: #052e16;
+      font-weight: 800;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      padding: 13px 22px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #22c55e;
+    }
+    pre {
+      background: #020617;
+      color: #a7f3d0;
+      padding: 14px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 13px;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    .badge {
+      display: inline-block;
+      background: #064e3b;
+      color: #6ee7b7;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <span class="badge">Meta Embedded Signup v4 · Coexistence Mode</span>
+  <h1 style="margin-top:4px;">📱 WhatsApp Business App 同號共存配對台</h1>
+  <p style="color:#94a3b8;">透過 Meta 官方 <code>whatsapp_business_app_onboarding</code>（Coexistence v4）彈出配對視窗，保留手機現有 WhatsApp Business App 與對話紀錄，同時開通 Cloud API Webhook。所有回傳參數僅停留於本機瀏覽器記憶體，絕不外傳。</p>
+
+  <div class="card">
+    <label for="appId">1. Meta App ID（Developers 後台 App ID）：</label>
+    <input id="appId" type="text" placeholder="例如：123456789012345" />
+
+    <label for="configId">2. Facebook Login for Business Configuration ID（Embedded Signup v4）：</label>
+    <input id="configId" type="text" placeholder="例如：987654321098765" />
+
+    <button id="launchBtn" type="button">🚀 彈出 Meta WhatsApp QR Code 配對視窗</button>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">配對狀態與回傳 ID（本地瀏覽器顯示）：</h3>
+    <pre id="logBox">等待填入 App ID 與 Configuration ID 後點擊上方綠色按鈕…</pre>
+  </div>
+
+  <script>
+    const logEl = document.getElementById("logBox");
+    const appInput = document.getElementById("appId");
+    const cfgInput = document.getElementById("configId");
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("app_id")) appInput.value = params.get("app_id");
+    if (params.get("config_id")) cfgInput.value = params.get("config_id");
+
+    let sdkLoadedForApp = null;
+    window.__WABA_PAIRING_RESULT__ = { events: [], oauthCode: null, wabaId: null, phoneNumberId: null };
+
+    function appendLog(msg, obj) {
+      logEl.textContent += "\n" + msg + (obj ? "\n" + JSON.stringify(obj, null, 2) : "");
+    }
+
+    window.addEventListener("message", (event) => {
+      if (!event.origin.endsWith("facebook.com")) return;
+      try {
+        const data = typeof event.data === "string" ? JSON.parse(event.data) : event.data;
+        if (data && data.type === "WA_EMBEDDED_SIGNUP") {
+          window.__WABA_PAIRING_RESULT__.events.push(data);
+          appendLog("✅ 收到 Meta Coexistence 事件 (" + data.event + "):", data.data);
+          if (data.data && data.data.waba_id) {
+            window.__WABA_PAIRING_RESULT__.wabaId = data.data.waba_id;
+          }
+          if (data.data && data.data.phone_number_id) {
+            window.__WABA_PAIRING_RESULT__.phoneNumberId = data.data.phone_number_id;
+          }
+          if (data.event === "FINISH_WHATSAPP_BUSINESS_APP_ONBOARDING" || data.event === "FINISH") {
+            appendLog(
+              "🎯 手機掃碼配對完成！\n" +
+              "WABA ID: " + (window.__WABA_PAIRING_RESULT__.wabaId || "(待確認)") + "\n" +
+              "Phone Number ID: " + (window.__WABA_PAIRING_RESULT__.phoneNumberId || "(待確認)")
+            );
+          }
+        }
+      } catch (_) {}
+    });
+
+    function triggerFbLogin(configId) {
+      FB.login(
+        function (response) {
+          if (response && response.authResponse && response.authResponse.code) {
+            window.__WABA_PAIRING_RESULT__.oauthCode = response.authResponse.code;
+            appendLog("✅ 已成功取得 Meta OAuth Code（長度 " + response.authResponse.code.length + "，已暫存於本頁 window.__WABA_PAIRING_RESULT__ 供本機換取 Token）。");
+          } else {
+            appendLog("⚠️ 視窗關閉或尚未完成授權：", response);
+          }
+        },
+        {
+          config_id: configId,
+          response_type: "code",
+          override_default_response_type: true,
+          extras: {
+            setup: {},
+            version: "v4",
+            featureType: "whatsapp_business_app_onboarding",
+            sessionInfoVersion: "3",
+            coex: true
+          }
+        }
+      );
+    }
+
+    document.getElementById("launchBtn").addEventListener("click", () => {
+      const appId = appInput.value.trim();
+      const configId = cfgInput.value.trim();
+      if (!appId || !configId) {
+        alert("請先填入 Meta App ID 同 Configuration ID！");
+        return;
+      }
+      appendLog("⏳ 正在載入 Meta Embedded Signup v4 視窗…");
+      if (window.FB && sdkLoadedForApp === appId) {
+        triggerFbLogin(configId);
+        return;
+      }
+      window.fbAsyncInit = function () {
+        FB.init({ appId: appId, autoLogAppEvents: true, xfbml: true, version: "v21.0" });
+        sdkLoadedForApp = appId;
+        triggerFbLogin(configId);
+      };
+      const s = document.createElement("script");
+      s.src = "https://connect.facebook.net/en_US/sdk.js";
+      s.async = true;
+      s.defer = true;
+      document.body.appendChild(s);
+    });
+  </script>
+</body>
+</html>

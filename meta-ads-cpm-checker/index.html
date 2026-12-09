@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meta Ads CPM &amp; Health-Penalty Pre-Flight Checker (2025/2026 Core Setup &amp; Personal Attributes Scanner)</title>
+  <meta name="description" content="Free 100% client-side Meta Ads copy &amp; Shopify landing-page HTML scanner. Instantly highlight 2025/2026 Meta Health &amp; Wellness Core Setup triggers, medical claims (cure, heal, cavities, chronic pain, ADHD, anxiety), personal-attribute hooks, and before-after CPM penalty words with compliant cosmetic rewrites." />
+  <meta name="keywords" content="meta ads cpm checker, meta health and wellness core setup checker, facebook ads personal attributes checker, why is my meta ads cpm so high, shopify meta pixel restricted data checker, facebook ad copy compliance checker, AdDoctor, AuditSnap SEO Pro" />
+  <link rel="canonical" href="https://holok1815-s-04.github.io/engineering-demos/meta-ads-cpm-checker/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Meta Ads Copy &amp; Landing-Page Health-Penalty CPM Checker (100% Offline Pre-Flight)" />
+  <meta property="og:description" content="Paste unreleased Meta ad copy + landing page HTML to catch 2025/2026 Health &amp; Wellness Core-Setup triggers, 'Do you suffer from...' personal attributes &amp; high-CPM medical words before launching." />
+  <meta property="og:url" content="https://holok1815-s-04.github.io/engineering-demos/meta-ads-cpm-checker/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Meta Ads Copy & Landing-Page Health-Penalty Pre-Flight Checker",
+        "url": "https://holok1815-s-04.github.io/engineering-demos/meta-ads-cpm-checker/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any (100% Client-Side Browser)",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "100% browser-local pre-flight compliance and CPM penalty scanner for Meta media buyers and Shopify/DTC founders. Detects 2025/2026 Health & Wellness Core Setup medical condition keywords, cure/heal claims, personal-attribute hooks, unrealistic weight-loss timeframes, and landing-page HTML metadata leaks."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why do words like 'cure', 'chronic pain', 'cavities', 'ADHD', or 'anxiety' double or triple Meta Ads CPMs in 2025/2026?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Meta's automated ad and landing-page classifier flags medical conditions and therapeutic cure verbs under Health & Wellness Core Setup (Restricted Data Sharing) and Low Ad Quality attributes. This can restrict lower-funnel Purchase/AddToCart optimization and impose a 1.8x to 3.5x auction CPM penalty."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Meta scan my Shopify landing page HTML even if my Facebook ad copy is clean?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Meta's crawler and Pixel page-metadata signals inspect your landing page <title>, <h1>, URL handle slugs (e.g. /products/anxiety-cure), meta descriptions, and image alt tags. Cleaning ad copy alone is insufficient if the landing page HTML still screams clinical disease treatment."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my unreleased ad copy or client landing page uploaded to any server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. This pre-flight checker executes 100% locally in your browser's JavaScript memory with zero server uploads. When you are ready to crawl a live deployed URL's Meta Pixel, GTM, and CAPI tags, launch AdDoctor Cloud."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #070d19;
+      --surface: #0f172a;
+      --card: #162033;
+      --border: #28364d;
+      --primary: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #fb7185;
+      --violet: #a78bfa;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans HK", "Microsoft JhengHei", sans-serif; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); line-height: 1.55; overflow-x: hidden; }
+    a { color: var(--primary); }
+
+    /* Topbar */
+    .topbar {
+      background: rgba(2, 6, 23, 0.94);
+      border-bottom: 1px solid var(--border);
+      padding: 11px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(8px);
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+      font-weight: 900;
+      font-size: 14.5px;
+      text-decoration: none;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--rose);
+      box-shadow: 0 0 10px var(--rose);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      font-size: 13px;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .nav-links a:hover, .nav-links a.current { color: var(--text); }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 22px 16px 60px;
+    }
+
+    /* AdDoctor + AuditSnap Top Conversion Banner */
+    .upsell-banner {
+      background: linear-gradient(135deg, rgba(251, 113, 133, 0.17) 0%, rgba(56, 189, 248, 0.13) 100%);
+      border: 1.5px solid rgba(251, 113, 133, 0.5);
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    }
+    .upsell-left { max-width: 760px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      background: rgba(251, 113, 133, 0.22);
+      border: 1px solid rgba(251, 113, 133, 0.45);
+      color: #fda4af;
+      text-transform: uppercase;
+      letter-spacing: 0.25px;
+    }
+    .pill-local {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+    .upsell-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 12.8px;
+      font-weight: 900;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn-rose { background: var(--rose); color: #020617; }
+    .btn-amber { background: var(--amber); color: #020617; }
+    .btn-emerald { background: var(--emerald); color: #022c22; }
+    .btn-outline { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { border-color: var(--primary); }
+
+    h1 {
+      margin: 8px 0 8px;
+      font-size: clamp(22px, 3.6vw, 31px);
+      font-weight: 900;
+      letter-spacing: -0.35px;
+      line-height: 1.24;
+    }
+    .lead {
+      margin: 0 0 18px;
+      color: #cbd5e1;
+      font-size: 14.5px;
+      max-width: 920px;
+    }
+
+    /* Presets */
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .preset-label {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-right: 2px;
+    }
+    .chip {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12.3px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .chip:hover { border-color: var(--primary); background: var(--card); }
+
+    /* Main 2-Column Workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr 1.12fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+    .panel-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+    label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #e2e8f0;
+      margin-bottom: 6px;
+    }
+    label span.hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    textarea {
+      width: 100%;
+      background: #020617;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      resize: vertical;
+    }
+    textarea:focus { outline: none; border-color: var(--primary); }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    button.act-btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    button.act-primary { background: var(--emerald); color: #022c22; }
+    button.act-sky { background: var(--primary); color: #020617; }
+    button.act-ghost {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    button.act-ghost:hover { border-color: var(--primary); }
+
+    /* Diagnostic Scorecard */
+    .score-banner {
+      border-radius: 14px;
+      padding: 15px 16px;
+      margin-bottom: 14px;
+      border: 1.5px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .score-crit {
+      background: rgba(251, 113, 133, 0.13);
+      border-color: rgba(251, 113, 133, 0.55);
+    }
+    .score-warn {
+      background: rgba(245, 158, 11, 0.13);
+      border-color: rgba(245, 158, 11, 0.55);
+    }
+    .score-pass {
+      background: rgba(16, 185, 129, 0.13);
+      border-color: rgba(16, 185, 129, 0.55);
+    }
+    .score-num {
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .stat-chips {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 135px), 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .stat-card {
+      background: #020617;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 11.8px;
+      color: var(--muted);
+    }
+    .stat-card strong {
+      display: block;
+      font-size: 16px;
+      color: #fff;
+      font-weight: 900;
+    }
+
+    /* Highlighted Preview */
+    .hl-section-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin: 12px 0 6px;
+    }
+    .hl-box {
+      background: #020617;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 13px;
+      font-size: 13px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      max-height: 210px;
+      overflow-y: auto;
+    }
+    mark.hl-crit {
+      background: rgba(251, 113, 133, 0.28);
+      color: #fecdd3;
+      border-bottom: 2px solid #fb7185;
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-weight: 800;
+    }
+    mark.hl-high {
+      background: rgba(245, 158, 11, 0.26);
+      color: #fde68a;
+      border-bottom: 2px solid #f59e0b;
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-weight: 800;
+    }
+    mark.hl-med {
+      background: rgba(167, 139, 250, 0.26);
+      color: #ddd6fe;
+      border-bottom: 2px solid #a78bfa;
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-weight: 800;
+    }
+
+    /* Findings & Rewrites List */
+    .findings-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 10px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+    .finding-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 13px;
+      font-size: 12.8px;
+    }
+    .finding-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .sev-pill {
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .sev-CRITICAL { background: rgba(251, 113, 133, 0.24); color: #fda4af; }
+    .sev-HIGH { background: rgba(245, 158, 11, 0.24); color: #fcd34d; }
+    .sev-MEDIUM { background: rgba(167, 139, 250, 0.24); color: #c4b5fd; }
+    .rewrite-tip {
+      margin-top: 5px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: rgba(16, 185, 129, 0.11);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #a7f3d0;
+      font-size: 12.3px;
+      word-break: break-word;
+    }
+
+    /* Clean Rewrite Output */
+    .clean-draft-wrap {
+      margin-top: 14px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      border-radius: 12px;
+      padding: 13px;
+    }
+
+    /* Bottom Monetization Cards */
+    .next-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: 16px;
+      margin-top: 26px;
+    }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .step-card h2 { margin: 4px 0 6px; font-size: 18px; font-weight: 900; }
+    .step-card p { margin: 0; font-size: 13.3px; color: #cbd5e1; }
+
+    /* SEO Guide & FAQ */
+    .guide-section {
+      margin-top: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .guide-col h3 { margin: 0 0 6px; font-size: 15px; color: #fff; }
+    .guide-col p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    footer {
+      margin-top: 40px;
+      border-top: 1px solid var(--border);
+      padding-top: 22px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../">
+        <span class="brand-dot"></span>
+        <span>SnapSuite Growth Lab · Meta Ads CPM Checker</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="../">Engineering Hub</a>
+        <a href="../store/">🛒 Official Store</a>
+        <a href="./" class="current">🩺 Meta Ads CPM Checker</a>
+        <a href="https://ad-doctor.snapsuite-labs.workers.dev" target="_blank" rel="noopener">AdDoctor Live URL Crawl ↗</a>
+        <a href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener">✈️ TripSnap HK ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- High-Intent Live Crawl & AuditSnap Pro Banner -->
+    <div class="upsell-banner">
+      <div class="upsell-left">
+        <span class="pill">2025/2026 Meta Health &amp; Wellness Core-Setup Guard</span>
+        <div style="margin:6px 0 3px;font-size:16.5px;font-weight:900;color:#fff;">
+          Cleaned your ad copy? Now audit your live Shopify Pixel, GTM &amp; CAPI signals.
+        </div>
+        <div style="font-size:13px;color:#cbd5e1;">
+          Use this offline checker for unreleased copy &amp; raw HTML, then run <strong>AdDoctor Cloud</strong> to crawl your live URL or unlock <strong>AuditSnap SEO Pro ($29 Lifetime)</strong> for 1-click Chrome landing-page diagnostics.
+        </div>
+      </div>
+      <div class="upsell-cta-row">
+        <a class="btn-link btn-rose" href="https://ad-doctor.snapsuite-labs.workers.dev" target="_blank" rel="noopener">🩺 Crawl Live URL w/ AdDoctor ↗</a>
+        <a class="btn-link btn-amber" href="https://buy.stripe.com/8x2cN50Uf7sU46a7HUbbG04" target="_blank" rel="noopener">🔍 AuditSnap SEO Pro ($29) ↗</a>
+      </div>
+    </div>
+
+    <div>
+      <span class="pill pill-local">✓ 100% Client-Side Offline Execution · Zero Copy Uploaded</span>
+      <h1>Meta Ads Copy &amp; Landing-Page Health-Penalty Pre-Flight Checker</h1>
+      <p class="lead">
+        Paste your Facebook/Instagram Primary Text, Headline, and Shopify/DTC Landing Page HTML below. Instantly detect <strong>2025/2026 Meta Health &amp; Wellness Core-Setup triggers</strong> (<code>cure</code>, <code>heal</code>, <code>cavities</code>, <code>chronic pain</code>, <code>ADHD</code>, <code>anxiety</code>), <strong>Personal-Attribute callouts</strong> (<code>Do you suffer from...</code>), and <strong>Before/After weight claims</strong> that trigger $90–$160+ penalty CPMs — with ready-to-use cosmetic &amp; lifestyle rewrites.
+      </p>
+    </div>
+
+    <!-- Industry Presets -->
+    <div class="preset-bar">
+      <span class="preset-label">Load Sample Vertical:</span>
+      <button type="button" class="chip" onclick="loadPreset('oral')">🦷 Oral Care (Cavities &amp; Enamel)</button>
+      <button type="button" class="chip" onclick="loadPreset('neuro')">🧠 Supplements (ADHD, Anxiety &amp; Sleep)</button>
+      <button type="button" class="chip" onclick="loadPreset('pain')">🦴 Physio / Posture (Chronic Pain)</button>
+      <button type="button" class="chip" onclick="loadPreset('weight')">✨ Body &amp; Skin (Lose X lbs / Before-After)</button>
+      <button type="button" class="chip" onclick="loadPreset('clean')">✅ Meta-Safe Cosmetic Benchmark</button>
+    </div>
+
+    <!-- Dual Input + Live Output Workspace -->
+    <div class="workspace">
+      <!-- Left: Inputs -->
+      <section class="panel-box" aria-label="Ad Copy and Landing Page HTML Inputs">
+        <div style="margin-bottom:14px;">
+          <label for="adCopyInput">
+            <span>1. Meta Ad Copy (Primary Text, Headline &amp; Hook)</span>
+            <span class="hint">Scanned for Personal Attributes &amp; Medical Hooks</span>
+          </label>
+          <textarea id="adCopyInput" rows="7" oninput="runCpmScan()" placeholder="Paste your Meta Primary Text, Headline, and Link Description here..."></textarea>
+        </div>
+
+        <div>
+          <label for="lpHtmlInput">
+            <span>2. Landing Page Headline, Product Copy or Raw HTML</span>
+            <span class="hint">Checks &lt;title&gt;, &lt;h1&gt;, URL slugs, alt tags &amp; body</span>
+          </label>
+          <textarea id="lpHtmlInput" rows="9" oninput="runCpmScan()" placeholder="Paste your Shopify PDP headline/bullets OR View-Source HTML (<title>, <h1>, <meta name='description'>, /products/handle)..."></textarea>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="act-btn act-primary" onclick="runCpmScan()">⚡ Scan Pre-Flight Risk</button>
+          <button type="button" class="act-btn act-sky" onclick="applyCompliantRewrites()">✨ Generate Compliant Rewrite Draft</button>
+          <button type="button" class="act-btn act-ghost" id="exportMdBtn" onclick="downloadMarkdownReport()">⬇ Export Report (.md)</button>
+        </div>
+
+        <!-- Auto-Rewritten Safe Draft Box -->
+        <div class="clean-draft-wrap" id="cleanDraftContainer">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+            <strong style="font-size:13px;color:#6ee7b7;">✨ Suggested Meta-Safe Cosmetic / Benefit Rewrite Draft</strong>
+            <button type="button" class="act-btn act-ghost" style="padding:5px 10px;font-size:12px;" id="copyDraftBtn" onclick="copyCleanDraft()">📋 Copy Safe Draft</button>
+          </div>
+          <textarea id="cleanDraftOutput" rows="6" readonly style="border-color:rgba(16,185,129,0.4);font-size:12.5px;"></textarea>
+        </div>
+      </section>
+
+      <!-- Right: Diagnostic Findings -->
+      <section class="panel-box" aria-label="CPM Penalty Diagnostic Results">
+        <div id="scoreBanner" class="score-banner score-crit">
+          <div>
+            <div id="riskBadgeText" style="font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:0.35px;">SCANNING...</div>
+            <div id="riskHeadline" style="font-size:16px;font-weight:900;margin-top:2px;">Evaluating Meta Classifier Triggers...</div>
+            <div id="cpmMultiplierNote" style="font-size:12.5px;color:#cbd5e1;margin-top:2px;"></div>
+          </div>
+          <div style="text-align:right;">
+            <div class="score-num" id="safetyScoreNum">--</div>
+            <div style="font-size:11px;color:var(--muted);font-weight:700;">SAFETY / 100</div>
+          </div>
+        </div>
+
+        <div class="stat-chips">
+          <div class="stat-card"><strong id="cntCure">0</strong>Cure / Medical Verbs</div>
+          <div class="stat-card"><strong id="cntCond">0</strong>Health Conditions</div>
+          <div class="stat-card"><strong id="cntAttr">0</strong>Personal Attributes</div>
+          <div class="stat-card"><strong id="cntClaims">0</strong>Weight / HTML Leaks</div>
+        </div>
+
+        <div class="hl-section-title">Ad Copy Trigger X-Ray</div>
+        <div class="hl-box" id="hlAdCopy"></div>
+
+        <div class="hl-section-title">Landing Page Text &amp; HTML Metadata X-Ray</div>
+        <div class="hl-box" id="hlLpCopy"></div>
+
+        <div class="hl-section-title">Flagged Phrases &amp; Compliant Cosmetic Rewrites (<span id="totalFlagCount">0</span>)</div>
+        <div class="findings-list" id="findingsList"></div>
+      </section>
+    </div>
+
+    <!-- Conversion Bridge Cards: AdDoctor + AuditSnap SEO Pro + Store -->
+    <section class="next-steps-grid" aria-label="Full Live URL Crawl and Pro SEO Extension">
+      <article class="step-card" style="border-color:rgba(251,113,133,0.5);">
+        <div>
+          <span class="pill">Step 2 · Live Cloud Pixel &amp; GTM Diagnostic</span>
+          <h2>🩺 Crawl Your Live Shopify / DTC URL in AdDoctor</h2>
+          <p>
+            Even 100% compliant ad copy will suffer inflated CPMs if your live Shopify theme fires duplicate `PageView`/`Purchase` events, lacks CAPI `event_id` deduplication, or leaks medical taxonomy inside hidden JSON-LD / collection handles. Run a real-time edge diagnostic in <strong>AdDoctor</strong>.
+          </p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a class="btn-link btn-rose" href="https://ad-doctor.snapsuite-labs.workers.dev" target="_blank" rel="noopener">🩺 Open AdDoctor Live URL Scanner ↗</a>
+        </div>
+      </article>
+
+      <article class="step-card" style="border-color:rgba(245,158,11,0.5);">
+        <div>
+          <span class="pill" style="background:rgba(245,158,11,0.2);border-color:rgba(245,158,11,0.45);color:#fcd34d;">Step 3 · One-Time $29 Agency &amp; Founder Tool</span>
+          <h2>🔍 Get AuditSnap SEO Pro ($29 Lifetime License)</h2>
+          <p>
+            Inspect `<title>`, H1–H6 hierarchy, hidden meta tags, canonicals, `Product` JSON-LD rich snippets, and Core Web Vitals on any competitor or staging landing page in 1 click inside Chrome — pay once ($29), zero monthly SaaS fees.
+          </p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a class="btn-link btn-amber" href="https://buy.stripe.com/8x2cN50Uf7sU46a7HUbbG04" target="_blank" rel="noopener">💎 Buy AuditSnap SEO Pro ($29 Lifetime) ↗</a>
+          <a class="btn-link btn-outline" href="../store/">🛒 Browse Full SnapSuite Store</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- SEO Playbook Reference -->
+    <section class="guide-section" aria-label="2025/2026 Meta Ads High-CPM Survival Playbook">
+      <h2 style="margin:0 0 6px;font-size:19px;font-weight:900;">📘 2025/2026 Meta Ads Health &amp; Wellness High-CPM Survival Playbook</h2>
+      <p style="margin:0;font-size:13.3px;color:var(--muted);">Why profitable Shopify &amp; DTC brands suddenly hit $100+ CPMs or lose lower-funnel `Purchase` tracking — and how top media buyers refactor funnels.</p>
+      <div class="guide-grid">
+        <div class="guide-col">
+          <h3>1. Cosmetic Feel vs. Clinical Cure</h3>
+          <p>Never claim a non-prescription product <em>cures, heals, treats, or prevents</em> a named pathology (<code>cavities</code>, <code>eczema</code>, <code>ADHD</code>, <code>chronic pain</code>). Anchor copy on sensory feel, daily ritual, appearance, or comfort (e.g., <em>"leaves enamel feeling smooth &amp; polished"</em>).</p>
+        </div>
+        <div class="guide-col">
+          <h3>2. Eliminate "You + Pain" Personal Attributes</h3>
+          <p>Meta penalizes interrogative second-person callouts like <em>"Do you suffer from anxiety?"</em> or <em>"Struggling with your stubborn belly fat?"</em> Switch to third-person founder stories, routine comparisons, or product design facts.</p>
+        </div>
+        <div class="guide-col">
+          <h3>3. Scrub `&lt;title&gt;`, `&lt;h1&gt;` &amp; URL Slugs</h3>
+          <p>Meta's domain classifier weights HTML `&lt;title&gt;`, `&lt;h1&gt;`, `og:description`, and `/products/...` URL handles heavily when assigning <strong>Health &amp; Wellness Core Setup</strong> restrictions. Always scan raw landing-page HTML before driving paid traffic.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <strong>SnapSuite Labs</strong> · 100% Client-Side Growth &amp; Developer Utilities by Ming Ho Wu (<a href="https://github.com/holok1815-S-04" target="_blank" rel="noopener">@holok1815-S-04</a>)
+      <div style="margin-top:8px;">
+        <a href="../">Engineering Hub</a> ·
+        <a href="../store/">Official Storefront ($29 Lifetime Extensions)</a> ·
+        <a href="https://ad-doctor.snapsuite-labs.workers.dev" target="_blank" rel="noopener">AdDoctor Cloud</a> ·
+        <a href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener">TripSnap HK PWA</a> ·
+        <a href="../table-to-excel-online/">Table-to-Excel</a> ·
+        <a href="../cors-header-jwt-debugger/">CORS &amp; JWT Debugger</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    var PRESETS = {
+      oral: {
+        ad: "Do you suffer from cavities, bleeding gums, or painful tooth sensitivity?\n\nStop letting gum disease ruin your smile! Our clinically proven nano-mineral serum heals enamel micro-cracks and cures early tooth decay in just 7 days — without expensive dentist bills.",
+        lp: "<title>EnamelShield — Cure Cavities & Reverse Gum Disease Naturally</title>\n<meta name=\"description\" content=\"Medical-grade treatment to heal cavities, gingivitis and chronic tooth pain at home.\">\n<link rel=\"canonical\" href=\"https://example-smile.com/products/cure-cavities-gum-disease\">\n<h1>Clinically Proven Treatment to Heal Cavities & Bleeding Gums</h1>\n<p>Struggling with your sensitive teeth? Our prescription-strength formula treats periodontitis and eliminates tooth pain permanently.</p>"
+      },
+      neuro: {
+        ad: "Struggling with your ADHD brain fog, crippling anxiety, or chronic insomnia every night?\n\nIf you have panic attacks or depression from burnout, try our adaptogenic gummy. Melts away stress in 15 minutes and cures sleepless nights 100% guaranteed!",
+        lp: "<title>CalmMind Gummies — Natural ADHD, Anxiety & Insomnia Treatment</title>\n<h1>Fix Your ADHD Focus & Stop Anxiety Attacks Fast</h1>\n<ul>\n  <li>Clinically proven to treat chronic anxiety, PTSD stress & hormone imbalance</li>\n  <li>Helps sufferers fall asleep overnight without prescription meds</li>\n</ul>"
+      },
+      pain: {
+        ad: "Do you suffer from chronic back pain, sciatica, or neck arthritis at your desk?\n\nTired of your lower back pain ruining your sleep? Our decompression belt heals herniated discs and eliminates chronic pain permanently in 14 days.",
+        lp: "<title>SpineEase Pro — Sciatica, Arthritis & Chronic Back Pain Cure</title>\n<link rel=\"canonical\" href=\"https://example-posture.com/collections/chronic-pain-relief-medical\">\n<h1>Medical-Grade Sciatica & Fibromyalgia Pain Treatment</h1>\n<img src=\"/spine-before-after.jpg\" alt=\"Before and after chronic spine pain treatment\">"
+      },
+      weight: {
+        ad: "Are you overweight and embarrassed by your stubborn belly fat?\n\nLose 18 lbs in just 14 days! See shocking before and after photos from customers who melted belly fat overnight while clearing cystic acne and eczema.",
+        lp: "<title>SlimGlow — Lose 20 lbs Fast & Clear Eczema / Psoriasis</title>\n<h1>Burn Belly Fat Overnight — 100% Guaranteed Before & After Results</h1>\n<p>Drop 3 dress sizes in 2 weeks and heal rosacea & chronic inflammation.</p>"
+      },
+      clean: {
+        ad: "Why 45,000+ specialty coffee drinkers upgraded their morning brushing ritual.\n\nFormulated with micro-hydroxyapatite and wild peppermint, PearlPolish leaves tooth surfaces feeling dentist-clean, smooth, and bright — zero harsh peroxide, zero gritty aftertaste.",
+        lp: "<title>PearlPolish Daily Mineral Toothpaste — Smooth, Bright Morning Ritual</title>\n<meta name=\"description\" content=\" Hydroxyapatite daily cosmetic toothpaste crafted for coffee & tea lovers seeking a smooth, refreshed smile.\">\n<link rel=\"canonical\" href=\"https://example-smile.com/products/daily-mineral-polish\">\n<h1>A Brighter, Glass-Smooth Brushing Ritual for Coffee Lovers</h1>\n<p>Designed for everyday enamel surface care and long-lasting mint freshness.</p>"
+      }
+    };
+
+    var PENALTY_RULES = [
+      {
+        id: 'pers_suffer',
+        cat: 'attr',
+        severity: 'CRITICAL',
+        weight: 22,
+        label: 'Personal-Attribute Health Callout',
+        regex: /\b(?:do you suffer from|suffering from|struggling with your|tired of your|embarrassed by your|are you (?:overweight|depressed|anxious|diabetic)|if you have (?:adhd|anxiety|depression|cavities|chronic pain|eczema|insomnia|arthritis|sciatica)|fix your (?:adhd|anxiety|pain|hormones|acne))\b/gi,
+        reason: 'Violates Meta Personal Attributes policy (asserting or implying a viewer\'s medical/physical condition via "you/your") — #1 cause of instant ad rejection & Low Quality CPM tax.',
+        rewrite: 'Why thousands of busy professionals upgraded their daily routine',
+        tip: 'Remove "Do you suffer from / your [condition]". Shift to 3rd-person lifestyle storytelling ("Built for long desk days" or "Why 30,000+ customers switched routines").'
+      },
+      {
+        id: 'cure_verbs',
+        cat: 'cure',
+        severity: 'CRITICAL',
+        weight: 20,
+        label: 'Direct Medical / Therapeutic Cure Claim',
+        regex: /\b(?:cures?|cured|heals?|healing|treats?|treatments?|diagnose|prescription-strength|medical-grade|clinically proven to (?:cure|heal|treat|reverse)|eliminates? [a-z ]{2,20} permanently|reverses? (?:gum )?disease)\b/gi,
+        reason: 'FDA/FTC therapeutic drug verb that classifies your domain into Meta Health & Wellness Restricted Core Setup (stripping standard Purchase pixel optimization).',
+        rewrite: 'supports daily comfort & appearance',
+        tip: 'Replace "cure / heal / treat / medical-grade" with cosmetic or routine verbs: "formulated to soothe", "supports everyday comfort", "leaves surfaces feeling smooth".'
+      },
+      {
+        id: 'oral_cond',
+        cat: 'cond',
+        severity: 'HIGH',
+        weight: 14,
+        label: 'Dental Pathology Trigger (Core Setup)',
+        regex: /\b(?:cavities|cavity|tooth decay|gum disease|gingivitis|periodontitis|bleeding gums|enamel micro-cracks)\b/gi,
+        reason: 'Named dental disease entity triggers Meta Health & Wellness classifier on both ad creatives and Shopify PDP HTML.',
+        rewrite: 'daily enamel surface care & fresh breath',
+        tip: 'Reframe from pathology ("cavities / gum disease") to cosmetic hygiene ("brighter-looking smile, plaque-surface polishing & gumline freshness").'
+      },
+      {
+        id: 'neuro_mental',
+        cat: 'cond',
+        severity: 'CRITICAL',
+        weight: 18,
+        label: 'Mental / Neurological Condition Trigger',
+        regex: /\b(?:adhd|panic attacks?|depression|ptsd|chronic insomnia|insomnia|crippling anxiety|chronic anxiety|anxiety attacks?|anxiety|autism)\b/gi,
+        reason: 'Sensitive mental/neurological health condition under Meta Restricted Health Data rules — heavily throttles targeting & spikes CPMs 2x–3.5x.',
+        rewrite: 'busy workdays, evening wind-down & calm focus',
+        tip: 'Replace "ADHD / anxiety / insomnia" with everyday lifestyle states: "scattered afternoon focus", "unwinding after screen time", "restful bedtime ritual".'
+      },
+      {
+        id: 'pain_cond',
+        cat: 'cond',
+        severity: 'HIGH',
+        weight: 15,
+        label: 'Clinical Pain & Musculoskeletal Condition',
+        regex: /\b(?:chronic (?:back |neck |tooth )?pain|sciatica|arthritis|fibromyalgia|neuropathy|herniated discs?|chronic inflammation)\b/gi,
+        reason: 'Clinical pain diagnoses push hardware/wellness brands into restricted medical device auctions with severe CPM penalties.',
+        rewrite: 'everyday desk stiffness & post-workout tension',
+        tip: 'Reframe "chronic pain / sciatica / arthritis" into ergonomic comfort: "long-hour desk posture support", "soothing everyday muscle tension".'
+      },
+      {
+        id: 'skin_metabolic',
+        cat: 'cond',
+        severity: 'HIGH',
+        weight: 14,
+        label: 'Dermatological / Metabolic Disease Entity',
+        regex: /\b(?:eczema|psoriasis|rosacea|cystic acne|diabetes|hypertension|hormone imbalance|pcos|leaky gut)\b/gi,
+        reason: 'Named clinical dermatology/endocrine conditions trigger Meta Health & Wellness domain classification.',
+        rewrite: 'dry, sensitive or blemish-prone skin',
+        tip: 'Use cosmetic skin-type descriptors ("dry, reactive, redness-prone or congested skin") instead of medical diagnoses ("eczema / psoriasis / cystic acne").'
+      },
+      {
+        id: 'weight_time',
+        cat: 'claims',
+        severity: 'CRITICAL',
+        weight: 20,
+        label: 'Unrealistic Weight-Loss / Miracle Timeframe',
+        regex: /\b(?:lose \d+\s*(?:lbs?|pounds|kg|kilos)|drop \d+ dress sizes|melts? (?:away )?(?:belly )?fat|burn belly fat|in just \d+ days|overnight results?|100% guaranteed)\b/gi,
+        reason: 'Quantified rapid weight loss & guaranteed miracle timeframes trigger automated Meta Misleading Claims / Body-Image disapproval.',
+        rewrite: 'designed for consistent 30-day wellness routines',
+        tip: 'Remove "Lose X lbs in Y days / melt belly fat / 100% guaranteed". Highlight sustainable routine consistency, ingredients, or verified customer routine journals.'
+      },
+      {
+        id: 'before_after',
+        cat: 'claims',
+        severity: 'MEDIUM',
+        weight: 10,
+        label: 'Before & After Comparison Trigger',
+        regex: /\b(?:before\s*(?:and|&|\/|-)\s*after)\b/gi,
+        reason: 'Explicit "Before & After" phrasing (including in image filenames/alt attributes) cues human/AI review for prohibited body/medical transformation visuals.',
+        rewrite: '30-day customer routine journal',
+        tip: 'Rename `before-after.jpg` image filenames, alt text, and headings to `day-1-to-day-30-routine.jpg` or "Real Customer 4-Week Routine Spotlight".'
+      }
+    ];
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function collectMatches(text, sourceName) {
+      var rawMatches = [];
+      if (!text) return rawMatches;
+      for (var i = 0; i < PENALTY_RULES.length; i++) {
+        var rule = PENALTY_RULES[i];
+        var rx = new RegExp(rule.regex.source, 'gi');
+        var m;
+        while ((m = rx.exec(text)) !== null) {
+          rawMatches.push({
+            start: m.index,
+            end: m.index + m[0].length,
+            matched: m[0],
+            rule: rule,
+            source: sourceName
+          });
+          if (rx.lastIndex === m.index) rx.lastIndex++;
+        }
+      }
+      rawMatches.sort(function (a, b) {
+        if (a.start !== b.start) return a.start - b.start;
+        return (b.end - b.start) - (a.end - a.start);
+      });
+      var clean = [];
+      var cursor = -1;
+      for (var j = 0; j < rawMatches.length; j++) {
+        var item = rawMatches[j];
+        if (item.start >= cursor) {
+          clean.push(item);
+          cursor = item.end;
+        }
+      }
+      return clean;
+    }
+
+    function detectHtmlMetaLeaks(lpRaw) {
+      var leaks = [];
+      if (!lpRaw || lpRaw.indexOf('<') === -1 && lpRaw.indexOf('/products/') === -1 && lpRaw.indexOf('/collections/') === -1) {
+        return leaks;
+      }
+      var tagPatterns = [
+        { label: 'HTML <title> Tag Leak', rx: /<title[^>]*>([\s\S]*?)<\/title>/gi },
+        { label: 'HTML <h1> Heading Leak', rx: /<h1[^>]*>([\s\S]*?)<\/h1>/gi },
+        { label: 'Meta Description Leak', rx: /<meta[^>]+name=["']description["'][^>]+content=["']([^"']+)["']/gi },
+        { label: 'URL Handle / Canonical Slug Leak', rx: /\/(?:products|collections|pages)\/([a-z0-9-_]+)/gi },
+        { label: 'Image src / alt Attribute Leak', rx: /<img[^>]+(?:src|alt)=["']([^"']+)["'][^>]*>/gi }
+      ];
+      for (var t = 0; t < tagPatterns.length; t++) {
+        var tp = tagPatterns[t];
+        var m;
+        while ((m = tp.rx.exec(lpRaw)) !== null) {
+          var snippet = (m[1] || '').replace(/-/g, ' ');
+          var sub = collectMatches(snippet, tp.label);
+          if (sub.length > 0) {
+            leaks.push({
+              matched: m[0].slice(0, 95) + (m[0].length > 95 ? '...' : ''),
+              source: tp.label,
+              rule: {
+                cat: 'claims',
+                severity: 'HIGH',
+                weight: 10,
+                label: tp.label + ' (' + sub[0].matched + ')',
+                reason: 'Meta\'s domain crawler inspects <title>, <h1>, image alt tags, and Shopify URL slugs to classify pixels into Health & Wellness Restricted Core Setup even if ad copy is clean.',
+                tip: 'Remove clinical words ("' + sub[0].matched + '") from your HTML <title>, <h1>, image filename/alt, and change Shopify URL handle to a neutral product/collection slug.'
+              }
+            });
+          }
+        }
+      }
+      return leaks;
+    }
+
+    function renderHighlighted(text, matches) {
+      if (!text || !text.trim()) {
+        return '<span style="color:#64748b;">(No text entered yet)</span>';
+      }
+      if (!matches.length) {
+        return '<span style="color:#6ee7b7;">✓ 0 penalty triggers detected in this block.</span>\n\n' + escapeHtml(text);
+      }
+      var out = '';
+      var pos = 0;
+      for (var i = 0; i < matches.length; i++) {
+        var m = matches[i];
+        if (m.start > pos) {
+          out += escapeHtml(text.slice(pos, m.start));
+        }
+        var cls = m.rule.severity === 'CRITICAL' ? 'hl-crit' : (m.rule.severity === 'HIGH' ? 'hl-high' : 'hl-med');
+        out += '<mark class="' + cls + '" title="' + escapeHtml(m.rule.label) + '">' + escapeHtml(text.slice(m.start, m.end)) + '</mark>';
+        pos = m.end;
+      }
+      if (pos < text.length) {
+        out += escapeHtml(text.slice(pos));
+      }
+      return out;
+    }
+
+    function buildRewrittenText(src) {
+      var out = String(src || '');
+      for (var i = 0; i < PENALTY_RULES.length; i++) {
+        var r = PENALTY_RULES[i];
+        out = out.replace(new RegExp(r.regex.source, 'gi'), '[' + r.rewrite + ']');
+      }
+      return out;
+    }
+
+    var lastReportState = null;
+
+    function runCpmScan() {
+      var adText = document.getElementById('adCopyInput').value;
+      var lpText = document.getElementById('lpHtmlInput').value;
+
+      var adMatches = collectMatches(adText, 'Meta Ad Copy');
+      var lpMatches = collectMatches(lpText, 'Landing Page Copy/HTML');
+      var htmlMetaLeaks = detectHtmlMetaLeaks(lpText);
+
+      document.getElementById('hlAdCopy').innerHTML = renderHighlighted(adText, adMatches);
+      document.getElementById('hlLpCopy').innerHTML = renderHighlighted(lpText, lpMatches);
+
+      var allFindings = adMatches.concat(lpMatches).concat(htmlMetaLeaks);
+
+      var counts = { cure: 0, cond: 0, attr: 0, claims: 0 };
+      var penaltyPoints = 0;
+      for (var i = 0; i < allFindings.length; i++) {
+        var f = allFindings[i];
+        counts[f.rule.cat] = (counts[f.rule.cat] || 0) + 1;
+        penaltyPoints += f.rule.weight;
+      }
+
+      document.getElementById('cntCure').textContent = counts.cure;
+      document.getElementById('cntCond').textContent = counts.cond;
+      document.getElementById('cntAttr').textContent = counts.attr;
+      document.getElementById('cntClaims').textContent = counts.claims;
+      document.getElementById('totalFlagCount').textContent = allFindings.length;
+
+      var score = Math.max(4, 100 - penaltyPoints);
+      if (allFindings.length === 0) score = 100;
+
+      var banner = document.getElementById('scoreBanner');
+      var badge = document.getElementById('riskBadgeText');
+      var headline = document.getElementById('riskHeadline');
+      var multNote = document.getElementById('cpmMultiplierNote');
+      var scoreEl = document.getElementById('safetyScoreNum');
+
+      scoreEl.textContent = score;
+      banner.className = 'score-banner ' + (score < 55 ? 'score-crit' : (score < 88 ? 'score-warn' : 'score-pass'));
+
+      if (score < 55) {
+        badge.textContent = '🚨 CRITICAL · CORE-SETUP & REJECTION RISK';
+        badge.style.color = '#fda4af';
+        headline.textContent = allFindings.length + ' High-Risk Meta Health / Personal-Attribute Triggers Found';
+        multNote.textContent = 'Estimated Auction Impact: 2.0x–3.5x CPM Penalty ($90–$160+ CPM) or Restricted Purchase Event Optimization.';
+      } else if (score < 88) {
+        badge.textContent = '⚠️ MODERATE · CPM AUCTION QUALITY TAX';
+        badge.style.color = '#fcd34d';
+        headline.textContent = allFindings.length + ' Policy / Classifier Friction Phrase(s) Detected';
+        multNote.textContent = 'Estimated Auction Impact: 1.3x–1.9x elevated CPMs. Refactor flagged phrases to cosmetic/benefit framing.';
+      } else {
+        badge.textContent = '✅ PASS · CLEAN COSMETIC & LIFESTYLE FRAMING';
+        badge.style.color = '#6ee7b7';
+        headline.textContent = allFindings.length === 0 ? 'Zero Health-Penalty or Personal-Attribute Triggers Found!' : 'Low Copy Risk — Verify Live Pixel & CAPI Next';
+        multNote.textContent = 'Copy framing looks clean! Next: crawl your live deployed URL in AdDoctor to verify Meta Pixel, GTM & CAPI health.';
+      }
+
+      var listEl = document.getElementById('findingsList');
+      if (allFindings.length === 0) {
+        listEl.innerHTML = '<div class="finding-item" style="border-color:rgba(16,185,129,0.45);color:#a7f3d0;">✓ <strong>All clear in pasted text!</strong> No clinical cure verbs, named health conditions, personal-attribute hooks, or before/after triggers detected. Run a live URL check on <a href="https://ad-doctor.snapsuite-labs.workers.dev" target="_blank" rel="noopener"><strong>AdDoctor Cloud ↗</strong></a> to verify your live Shopify Pixel &amp; GTM tags.</div>';
+      } else {
+        var htmlItems = '';
+        for (var k = 0; k < allFindings.length; k++) {
+          var item = allFindings[k];
+          htmlItems += '<div class="finding-item">' +
+            '<div class="finding-top">' +
+              '<strong>“' + escapeHtml(item.matched) + '” <span style="color:#94a3b8;font-weight:600;font-size:11.5px;">in ' + escapeHtml(item.source) + '</span></strong>' +
+              '<span class="sev-pill sev-' + item.rule.severity + '">' + item.rule.severity + ' · ' + escapeHtml(item.rule.label) + '</span>' +
+            '</div>' +
+            '<div style="color:#cbd5e1;font-size:12.2px;">' + escapeHtml(item.rule.reason) + '</div>' +
+            '<div class="rewrite-tip"><strong>✓ Safe Cosmetic Rewrite:</strong> ' + escapeHtml(item.rule.tip) + '</div>' +
+          '</div>';
+        }
+        listEl.innerHTML = htmlItems;
+      }
+
+      var draftText = '--- REWRITTEN META AD COPY ---\n' + buildRewrittenText(adText) + '\n\n--- REWRITTEN LANDING PAGE COPY/HTML ---\n' + buildRewrittenText(lpText);
+      document.getElementById('cleanDraftOutput').value = draftText;
+
+      lastReportState = {
+        score: score,
+        findings: allFindings,
+        cleanDraft: draftText
+      };
+    }
+
+    function applyCompliantRewrites() {
+      runCpmScan();
+      var draftEl = document.getElementById('cleanDraftOutput');
+      draftEl.focus();
+      draftEl.select();
+    }
+
+    function copyCleanDraft() {
+      var val = document.getElementById('cleanDraftOutput').value;
+      var btn = document.getElementById('copyDraftBtn');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(function () {
+          btn.textContent = '✓ Copied!';
+          setTimeout(function () { btn.textContent = '📋 Copy Safe Draft'; }, 2000);
+        }).catch(function () { fallbackCopyDraft(val, btn); });
+      } else {
+        fallbackCopyDraft(val, btn);
+      }
+    }
+
+    function fallbackCopyDraft(val, btn) {
+      var ta = document.getElementById('cleanDraftOutput');
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      btn.textContent = '✓ Copied!';
+      setTimeout(function () { btn.textContent = '📋 Copy Safe Draft'; }, 2000);
+    }
+
+    function downloadMarkdownReport() {
+      if (!lastReportState) runCpmScan();
+      var lines = [
+        '# Meta Ads Copy & Landing-Page Health-Penalty Pre-Flight Report',
+        '- Generated Locally via SnapSuite Labs (`https://holok1815-s-04.github.io/engineering-demos/meta-ads-cpm-checker/`)',
+        '- Live URL Pixel/CAPI Crawler: https://ad-doctor.snapsuite-labs.workers.dev',
+        '- Compliance Safety Score: **' + lastReportState.score + ' / 100**',
+        '- Total Flagged Phrases: **' + lastReportState.findings.length + '**',
+        '',
+        '## Detected Triggers & Compliant Rewrites'
+      ];
+      if (lastReportState.findings.length === 0) {
+        lines.push('- Zero health-penalty or personal-attribute triggers detected.');
+      } else {
+        for (var i = 0; i < lastReportState.findings.length; i++) {
+          var f = lastReportState.findings[i];
+          lines.push((i + 1) + '. **[' + f.rule.severity + ']** `' + f.matched + '` (' + f.source + ') — ' + f.rule.label);
+          lines.push('   - *Fix:* ' + f.rule.tip);
+        }
+      }
+      lines.push('', '## Auto-Suggested Cosmetic Draft', '```text', lastReportState.cleanDraft, '```');
+      var blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'meta-ads-cpm-preflight-report.md';
+      a.click();
+    }
+
+    function loadPreset(key) {
+      var p = PRESETS[key] || PRESETS.oral;
+      document.getElementById('adCopyInput').value = p.ad;
+      document.getElementById('lpHtmlInput').value = p.lp;
+      runCpmScan();
+    }
+
+    loadPreset('oral');
+  </script>
+</body>
+</html>

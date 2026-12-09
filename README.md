@@ -2,6 +2,14 @@
 
 Live zero-latency browser tools & production software showcase by **Ming Ho Wu** (`@holok1815-S-04`):
 
+## 🛒 Official SnapSuite Labs Storefront & Instant Checkout
+- **SnapSuite Labs Official Store (`$29` Pro Lifetime Chrome Extensions, Gumroad v2.0 Kits & Cloud SaaS)**: https://holok1815-s-04.github.io/engineering-demos/store/
+
+## 🩺 Meta Ads Growth & Cloud Web Apps
+- **AdDoctor — Meta Ads High-CPM & Shopify Pixel Live Diagnostic**: https://ad-doctor.snapsuite-labs.workers.dev
+- **Free Offline Meta Ads Copy & Landing-Page Health-Penalty Pre-Flight Checker**: https://holok1815-s-04.github.io/engineering-demos/meta-ads-cpm-checker/
+- **✈️ 旅神 TripSnap — HK Free-Travel & Daigou Profit PWA**: https://tripsnap-hk.snapsuite-labs.workers.dev
+
 ## 🧩 Official Chrome Web Store Extensions & Free Zero-Backend Web Tools
 - **📊 SheetSnap (Official Chrome Web Store)**: https://chromewebstore.google.com/detail/mhbggdcookdbjlhhphlhbabpbekmnaig
   - **Free Online HTML / Accounting Table → Excel CSV, TSV, Markdown & JSON Converter**: https://holok1815-s-04.github.io/engineering-demos/table-to-excel-online/
@@ -23,6 +31,7 @@ Live zero-latency browser tools & production software showcase by **Ming Ho Wu**
   4. [`global-einvoice-xml-preflight-converter`](https://apify.com/fluffy_propeller/global-einvoice-xml-preflight-converter)
   5. [`b2b-domain-email-security-lead-auditor`](https://apify.com/fluffy_propeller/b2b-domain-email-security-lead-auditor)
   6. [`ai-search-geo-llmstxt-seo-auditor`](https://apify.com/fluffy_propeller/ai-search-geo-llmstxt-seo-auditor)
+  7. [`sea-tw-sme-ad-pixel-video-lead-finder`](https://apify.com/fluffy_propeller/sea-tw-sme-ad-pixel-video-lead-finder)
 
 ## 🛠️ Interactive Engineering Demos & Turnkey Rescue Services
 - **📐 3D Parametric CAD Configurator (`.DXF` / `.STL` / `.SVG` + BOM Quoter)**: https://holok1815-s-04.github.io/engineering-demos/#cad

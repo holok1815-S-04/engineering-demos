@@ -23,7 +23,8 @@
       --muted: #94a3b8;
     }
     * { box-sizing: border-box; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 64px; }
+    html, body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; overflow-x: hidden; }
+    body { padding-bottom: 64px; }
     .hero {
       background: linear-gradient(180deg, #020617 0%, #0b1120 100%);
       border-bottom: 1px solid var(--border);
@@ -88,7 +89,7 @@
     .chip:hover { border-color: var(--primary); }
     .hub-section { margin-top: 30px; }
     .hub-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .hub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 16px; }
+    .hub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 16px; }
     .hub-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px;
       display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
@@ -120,14 +121,15 @@
       <h1>Ming Ho Wu — Production Software, Chrome Extensions &amp; Parametric CAD Hub</h1>
       <p class="subtitle">Test zero-latency interactive engineering modules below (.DXF/.STL CAD, Excel VBA→TypeScript, WCAG 2.2 AA Auto-Patcher, OpenAPI→MCP, Cantonese SME AI), or launch our live Chrome Web Store extensions, free developer tools &amp; cloud apps（全線在線工具、Chrome 官方插件及香港旅遊／中小企方案總覽）.</p>
       <div id="heroProductLinks" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:9px;align-items:center;">
+        <a href="./store/" style="background:#f8fafc;color:#020617;padding:8px 14px;border-radius:10px;font-size:12.5px;font-weight:900;text-decoration:none;">🛒 SnapSuite Official Store ($29 Lifetime)</a>
+        <a href="https://ad-doctor.snapsuite-labs.workers.dev" target="_blank" rel="noopener" style="background:#fb7185;color:#020617;padding:8px 13px;border-radius:10px;font-size:12.5px;font-weight:900;text-decoration:none;">🩺 AdDoctor Meta CPM &amp; Pixel Scanner ↗</a>
+        <a href="./meta-ads-cpm-checker/" style="border:1px solid #fb7185;background:rgba(251,113,133,0.14);color:#fda4af;padding:7px 12px;border-radius:10px;font-size:12.5px;font-weight:800;text-decoration:none;">⚡ Free Meta Ads Copy &amp; HTML CPM Checker</a>
+        <a href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener" style="background:#38bdf8;color:#020617;padding:8px 13px;border-radius:10px;font-size:12.5px;font-weight:900;text-decoration:none;">✈️ 旅神 TripSnap HK &amp; Daigou PWA ↗</a>
         <a href="https://chromewebstore.google.com/detail/mhbggdcookdbjlhhphlhbabpbekmnaig" target="_blank" rel="noopener" style="background:#10b981;color:#022c22;padding:8px 13px;border-radius:10px;font-size:12.5px;font-weight:900;text-decoration:none;">🧩 SheetSnap Chrome Ext ↗</a>
-        <a href="./table-to-excel-online/" style="border:1px solid #10b981;background:rgba(16,185,129,0.13);color:#6ee7b7;padding:7px 12px;border-radius:10px;font-size:12.5px;font-weight:800;text-decoration:none;">📊 Free Table → Excel CSV Converter</a>
-        <a href="https://chromewebstore.google.com/detail/mekgfdmfeecjffojgdpiogmdhdgbphfn" target="_blank" rel="noopener" style="background:#38bdf8;color:#020617;padding:8px 13px;border-radius:10px;font-size:12.5px;font-weight:900;text-decoration:none;">🛡️ HeaderVault Chrome Ext ↗</a>
-        <a href="./cors-header-jwt-debugger/" style="border:1px solid #38bdf8;background:rgba(56,189,248,0.13);color:#7dd3fc;padding:7px 12px;border-radius:10px;font-size:12.5px;font-weight:800;text-decoration:none;">🔒 Free CORS &amp; JWT Offline Debugger</a>
-        <a href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener" style="background:#fb7185;color:#020617;padding:8px 13px;border-radius:10px;font-size:12.5px;font-weight:900;text-decoration:none;">✈️ TripSnap HK Travel PWA (旅拍香港) ↗</a>
-        <a href="https://holok.gumroad.com/l/zgzmw" target="_blank" rel="noopener" style="background:#ff90e8;color:#020617;padding:8px 13px;border-radius:10px;font-size:12.5px;font-weight:800;text-decoration:none;">📐 3D CAD Quoter v2.0 ($39 · LAUNCH30) ↗</a>
-        <a href="https://holok.gumroad.com/l/eakxjv" target="_blank" rel="noopener" style="background:#a78bfa;color:#020617;padding:8px 13px;border-radius:10px;font-size:12.5px;font-weight:800;text-decoration:none;">🔌 OpenAPI→MCP Kit v2.0 ($24 · LAUNCH30) ↗</a>
-        <a href="./csv-freight-rescue/" style="background:#f59e0b;color:#020617;padding:8px 13px;border-radius:10px;font-size:12.5px;font-weight:800;text-decoration:none;">📦 12h CSV &amp; Freight Rescue (HK$480 / US$65)</a>
+        <a href="./table-to-excel-online/" style="border:1px solid #10b981;background:rgba(16,185,129,0.13);color:#6ee7b7;padding:7px 12px;border-radius:10px;font-size:12.5px;font-weight:800;text-decoration:none;">📊 Free Table → Excel CSV</a>
+        <a href="https://chromewebstore.google.com/detail/mekgfdmfeecjffojgdpiogmdhdgbphfn" target="_blank" rel="noopener" style="border:1px solid #38bdf8;background:rgba(56,189,248,0.14);color:#7dd3fc;padding:7px 12px;border-radius:10px;font-size:12.5px;font-weight:800;text-decoration:none;">🛡️ HeaderVault Chrome Ext ↗</a>
+        <a href="./cors-header-jwt-debugger/" style="border:1px solid #38bdf8;background:rgba(56,189,248,0.1);color:#bae6fd;padding:7px 12px;border-radius:10px;font-size:12.5px;font-weight:800;text-decoration:none;">🔒 Free CORS &amp; JWT Debugger</a>
+        <a href="./csv-freight-rescue/" style="background:#f59e0b;color:#020617;padding:8px 13px;border-radius:10px;font-size:12.5px;font-weight:800;text-decoration:none;">📦 12h CSV Rescue (HK$480)</a>
       </div>
     </div>
   </div>
@@ -317,6 +319,36 @@ End Function</textarea>
       </div>
 
       <div class="hub-grid">
+        <!-- 0. Official SnapSuite Labs Storefront -->
+        <article class="hub-card" style="border-color:rgba(16,185,129,0.55);">
+          <div>
+            <span class="hub-tag" style="background:rgba(16,185,129,0.22);color:#6ee7b7;">Official Storefront · Instant Stripe HK &amp; CWS Checkout</span>
+            <h3 style="margin:2px 0 6px;font-size:17px;">🛒 SnapSuite Labs Store — $29 Lifetime Pro Licenses &amp; Source Kits</h3>
+            <p style="margin:0;font-size:13px;color:var(--muted);">
+              One boutique storefront for all verified SnapSuite products: <strong>SheetSnap Pro</strong>, <strong>HeaderVault Pro</strong>, <strong>AuditSnap SEO Pro ($29)</strong>, <strong>ClipMark Markdown Pro ($29)</strong>, Gumroad v2.0 TypeScript kits (30% OFF: <code>LAUNCH30</code>), and cloud tools.
+            </p>
+          </div>
+          <div class="hub-links">
+            <a class="hub-btn" style="background:#f8fafc;color:#020617;" href="./store/">🛒 Open Official Storefront →</a>
+            <a class="hub-btn" style="background:var(--card);color:var(--text);border:1px solid var(--border);" href="https://buy.stripe.com/8x2cN50Uf7sU46a7HUbbG04" target="_blank" rel="noopener">🔍 AuditSnap Pro ($29) ↗</a>
+          </div>
+        </article>
+
+        <!-- 0b. AdDoctor + Meta Ads CPM Pre-Flight Checker -->
+        <article class="hub-card" style="border-color:rgba(251,113,133,0.55);">
+          <div>
+            <span class="hub-tag" style="background:rgba(251,113,133,0.2);color:#fda4af;">Meta Ads &amp; Shopify Growth · 2025/2026 Core-Setup Guard</span>
+            <h3 style="margin:2px 0 6px;font-size:17px;">🩺 AdDoctor Cloud &amp; Offline Meta Ads CPM Health-Penalty Checker</h3>
+            <p style="margin:0;font-size:13px;color:var(--muted);">
+              Diagnose $90–$160+ Meta Ads CPMs! Crawl live Shopify Pixel/GTM/CAPI signals on <strong>AdDoctor</strong>, or paste unreleased ad copy &amp; landing-page HTML locally to catch Health &amp; Wellness / Personal-Attribute triggers before publishing.
+            </p>
+          </div>
+          <div class="hub-links">
+            <a class="hub-btn" style="background:#fb7185;color:#020617;" href="https://ad-doctor.snapsuite-labs.workers.dev" target="_blank" rel="noopener">🩺 AdDoctor Live Scanner ↗</a>
+            <a class="hub-btn" style="background:var(--card);color:var(--text);border:1px solid var(--border);" href="./meta-ads-cpm-checker/">⚡ Free Copy &amp; HTML CPM Checker</a>
+          </div>
+        </article>
+
         <!-- 1. SheetSnap + Table to Excel Online -->
         <article class="hub-card">
           <div>
@@ -350,14 +382,14 @@ End Function</textarea>
         <!-- 3. TripSnap HK Travel PWA -->
         <article class="hub-card">
           <div>
-            <span class="hub-tag" style="background:rgba(251,113,133,0.18);color:#fda4af;">Cloudflare Workers PWA · 香港旅遊 AI 助手</span>
-            <h3 style="margin:2px 0 6px;font-size:17px;">✈️ TripSnap HK Travel PWA（旅拍香港 · 智能行程＆旅費分帳）</h3>
+            <span class="hub-tag" style="background:rgba(251,113,133,0.18);color:#fda4af;">Cloudflare Workers PWA · 旅神香港自由行＆代購</span>
+            <h3 style="margin:2px 0 6px;font-size:17px;">✈️ 旅神 TripSnap — HK Free-Travel &amp; Daigou Profit PWA</h3>
             <p style="margin:0;font-size:13px;color:var(--muted);">
-              Installable mobile-first Hong Kong travel companion PWA: curated local food &amp; photo routes, MTR/transport tips, instant multi-currency group expense splitting, and offline-ready itinerary cards（免下載即用香港地道行程及同行分帳 PWA）.
+              Installable mobile-first Hong Kong free-travel &amp; cross-border daigou companion PWA: curated food/photo routes, MTR transit tips, multi-currency group expense splitting, and FX/margin calculator（免下載即用旅神自由行及代購毛利計算 PWA）.
             </p>
           </div>
           <div class="hub-links">
-            <a class="hub-btn" style="background:#fb7185;color:#020617;" href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener">✈️ Launch TripSnap HK PWA ↗</a>
+            <a class="hub-btn" style="background:#fb7185;color:#020617;" href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener">✈️ Launch 旅神 TripSnap PWA ↗</a>
           </div>
         </article>
 
@@ -376,25 +408,26 @@ End Function</textarea>
           </div>
         </article>
 
-        <!-- 5. 6 Apify Store Cloud Actors -->
+        <!-- 5. 7 Apify Store Cloud Actors -->
         <article class="hub-card">
           <div>
-            <span class="hub-tag" style="background:rgba(56,189,248,0.16);color:#bae6fd;">Apify Store · 6 Pay-Per-Event Cloud Actors</span>
-            <h3 style="margin:2px 0 6px;font-size:17px;">🕷️ Commercial Lead, Pricing, e-Invoice &amp; AI GEO Auditors</h3>
+            <span class="hub-tag" style="background:rgba(56,189,248,0.16);color:#bae6fd;">Apify Store · 7 Pay-Per-Event Cloud Actors</span>
+            <h3 style="margin:2px 0 6px;font-size:17px;">🕷️ Commercial Lead, Ad Pixel, Pricing, e-Invoice &amp; GEO Auditors</h3>
             <p style="margin:0 0 4px;font-size:13px;color:var(--muted);">
-              No monthly subscription — pay only per 1,000 audited records via REST API or MCP Agent:
+              No monthly subscription — free tier testable, pay per 1,000 audited records via REST API or MCP Agent:
             </p>
             <ul class="actor-list">
               <li><a href="https://apify.com/fluffy_propeller/asia-ecommerce-lead-scraper" target="_blank" rel="noopener">1. Asia E-Commerce Leads ↗</a></li>
-              <li><a href="https://apify.com/fluffy_propeller/local-business-wcag-lead-scraper" target="_blank" rel="noopener">2. Local WCAG Compliance ↗</a></li>
-              <li><a href="https://apify.com/fluffy_propeller/shopify-competitor-price-stock-monitor" target="_blank" rel="noopener">3. Shopify Price &amp; Stock ↗</a></li>
-              <li><a href="https://apify.com/fluffy_propeller/global-einvoice-xml-preflight-converter" target="_blank" rel="noopener">4. e-Invoice XML Preflight ↗</a></li>
-              <li><a href="https://apify.com/fluffy_propeller/b2b-domain-email-security-lead-auditor" target="_blank" rel="noopener">5. B2B DMARC/SPF Auditor ↗</a></li>
-              <li><a href="https://apify.com/fluffy_propeller/ai-search-geo-llmstxt-seo-auditor" target="_blank" rel="noopener">6. AI Search GEO / llms.txt ↗</a></li>
+              <li><a href="https://apify.com/fluffy_propeller/sea-tw-sme-ad-pixel-video-lead-finder" target="_blank" rel="noopener">2. SEA/TW Ad Pixel Leads ↗</a></li>
+              <li><a href="https://apify.com/fluffy_propeller/local-business-wcag-lead-scraper" target="_blank" rel="noopener">3. Local WCAG Compliance ↗</a></li>
+              <li><a href="https://apify.com/fluffy_propeller/shopify-competitor-price-stock-monitor" target="_blank" rel="noopener">4. Shopify Price &amp; Stock ↗</a></li>
+              <li><a href="https://apify.com/fluffy_propeller/global-einvoice-xml-preflight-converter" target="_blank" rel="noopener">5. e-Invoice XML Preflight ↗</a></li>
+              <li><a href="https://apify.com/fluffy_propeller/b2b-domain-email-security-lead-auditor" target="_blank" rel="noopener">6. B2B DMARC/SPF Auditor ↗</a></li>
+              <li><a href="https://apify.com/fluffy_propeller/ai-search-geo-llmstxt-seo-auditor" target="_blank" rel="noopener">7. AI Search GEO / llms.txt ↗</a></li>
             </ul>
           </div>
           <div class="hub-links">
-            <a class="hub-btn" style="background:var(--card);color:var(--text);border:1px solid var(--border);" href="https://apify.com/fluffy_propeller" target="_blank" rel="noopener">🕷️ View All 6 Actors on Apify Store ↗</a>
+            <a class="hub-btn" style="background:var(--card);color:var(--text);border:1px solid var(--border);" href="https://apify.com/fluffy_propeller" target="_blank" rel="noopener">🕷️ View All 7 Actors on Apify Store ↗</a>
           </div>
         </article>
 

@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ming Ho Wu — Interactive Engineering Portfolio (3D CAD · VBA Migration · WCAG 2.2 · MCP · AI)</title>
+  <title>Ming Ho Wu — Interactive Engineering Portfolio &amp; Live Developer SaaS Hub (Chrome Extensions · 3D CAD · MCP · WCAG 2.2 · HK AI)</title>
+  <meta name="description" content="Official engineering hub by Ming Ho Wu (@holok1815-S-04): SheetSnap &amp; HeaderVault Chrome Extensions, free online Table-to-Excel CSV &amp; Offline CORS/JWT debuggers, TripSnap HK Travel PWA, Parametric 3D CAD (.DXF/.STL), OpenAPI-to-MCP Server Compiler v2.0, 6 Apify Cloud Actors, and 12h CSV Rescue." />
+  <link rel="canonical" href="https://holok1815-s-04.github.io/engineering-demos/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ming Ho Wu — Production Software, Chrome Extensions, Parametric CAD &amp; MCP Hub" />
+  <meta property="og:description" content="Zero-latency interactive browser tools &amp; live micro-SaaS suite: SheetSnap, HeaderVault, TripSnap HK PWA, 3D CAD Quoter, OpenAPI-to-MCP Compiler, and Apify Cloud Scrapers." />
+  <meta property="og:url" content="https://holok1815-s-04.github.io/engineering-demos/" />
   <style>
     :root {
       --bg: #0b1120;
@@ -80,6 +86,28 @@
       padding: 6px 12px; font-size: 12.5px; cursor: pointer; margin: 0 6px 6px 0;
     }
     .chip:hover { border-color: var(--primary); }
+    .hub-section { margin-top: 30px; }
+    .hub-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .hub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 16px; }
+    .hub-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .hub-card:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .hub-tag {
+      display: inline-block; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+      text-transform: uppercase; letter-spacing: 0.25px; margin-bottom: 6px;
+    }
+    .hub-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+    .hub-btn {
+      display: inline-flex; align-items: center; gap: 5px; padding: 7px 12px; border-radius: 9px;
+      font-size: 12.5px; font-weight: 800; text-decoration: none;
+    }
+    .actor-list { list-style: none; padding: 0; margin: 6px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; font-size: 12.5px; }
+    @media (max-width: 640px) { .actor-list { grid-template-columns: 1fr; } }
+    .actor-list a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    .actor-list a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -89,13 +117,17 @@
         <span class="badge">✓ Live Interactive Engineering Demos · Zero Server Latency</span>
         <a href="https://github.com/holok1815-S-04" target="_blank" rel="noopener" style="color:var(--primary);font-size:13.5px;font-weight:700;text-decoration:none;">GitHub @holok1815-S-04 ↗</a>
       </div>
-      <h1>Ming Ho Wu — Production Software & Parametric CAD Demos</h1>
-      <p class="subtitle">Click any live interactive module below to test in-browser CAD blueprint generation (.DXF/.STL/.SVG), Legacy Excel VBA-to-TypeScript transpilation, WCAG 2.2 AA auto-remediation, and OpenAPI-to-MCP compilation.</p>
-      <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-        <a href="https://holok.gumroad.com/l/zgzmw" target="_blank" rel="noopener" style="background:#ff90e8;color:#020617;padding:8px 14px;border-radius:10px;font-size:13px;font-weight:800;text-decoration:none;">📐 Buy 3D CAD &amp; CNC Quoter Engine ($39 · 30% OFF: LAUNCH30) ↗</a>
-        <a href="https://holok.gumroad.com/l/eakxjv" target="_blank" rel="noopener" style="background:#38bdf8;color:#020617;padding:8px 14px;border-radius:10px;font-size:13px;font-weight:800;text-decoration:none;">🔌 Buy OpenAPI-to-MCP Server Compiler Kit ($24 · 30% OFF: LAUNCH30) ↗</a>
-        <a href="./lantern-lane/" target="_blank" rel="noopener" style="background:#f59e0b;color:#020617;padding:8px 14px;border-radius:10px;font-size:13px;font-weight:800;text-decoration:none;">🎬 Lantern Lane Digital (MY · ID · 台灣 短片獲客試點站) ↗</a>
-        <a href="https://apify.com/fluffy_propeller" target="_blank" rel="noopener" style="border:1px solid var(--border);background:var(--card);color:var(--text);padding:8px 14px;border-radius:10px;font-size:13px;font-weight:700;text-decoration:none;">🕷️ Apify Store Cloud Scrapers ↗</a>
+      <h1>Ming Ho Wu — Production Software, Chrome Extensions &amp; Parametric CAD Hub</h1>
+      <p class="subtitle">Test zero-latency interactive engineering modules below (.DXF/.STL CAD, Excel VBA→TypeScript, WCAG 2.2 AA Auto-Patcher, OpenAPI→MCP, Cantonese SME AI), or launch our live Chrome Web Store extensions, free developer tools &amp; cloud apps（全線在線工具、Chrome 官方插件及香港旅遊／中小企方案總覽）.</p>
+      <div id="heroProductLinks" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:9px;align-items:center;">
+        <a href="https://chromewebstore.google.com/detail/mhbggdcookdbjlhhphlhbabpbekmnaig" target="_blank" rel="noopener" style="background:#10b981;color:#022c22;padding:8px 13px;border-radius:10px;font-size:12.5px;font-weight:900;text-decoration:none;">🧩 SheetSnap Chrome Ext ↗</a>
+        <a href="./table-to-excel-online/" style="border:1px solid #10b981;background:rgba(16,185,129,0.13);color:#6ee7b7;padding:7px 12px;border-radius:10px;font-size:12.5px;font-weight:800;text-decoration:none;">📊 Free Table → Excel CSV Converter</a>
+        <a href="https://chromewebstore.google.com/detail/mekgfdmfeecjffojgdpiogmdhdgbphfn" target="_blank" rel="noopener" style="background:#38bdf8;color:#020617;padding:8px 13px;border-radius:10px;font-size:12.5px;font-weight:900;text-decoration:none;">🛡️ HeaderVault Chrome Ext ↗</a>
+        <a href="./cors-header-jwt-debugger/" style="border:1px solid #38bdf8;background:rgba(56,189,248,0.13);color:#7dd3fc;padding:7px 12px;border-radius:10px;font-size:12.5px;font-weight:800;text-decoration:none;">🔒 Free CORS &amp; JWT Offline Debugger</a>
+        <a href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener" style="background:#fb7185;color:#020617;padding:8px 13px;border-radius:10px;font-size:12.5px;font-weight:900;text-decoration:none;">✈️ TripSnap HK Travel PWA (旅拍香港) ↗</a>
+        <a href="https://holok.gumroad.com/l/zgzmw" target="_blank" rel="noopener" style="background:#ff90e8;color:#020617;padding:8px 13px;border-radius:10px;font-size:12.5px;font-weight:800;text-decoration:none;">📐 3D CAD Quoter v2.0 ($39 · LAUNCH30) ↗</a>
+        <a href="https://holok.gumroad.com/l/eakxjv" target="_blank" rel="noopener" style="background:#a78bfa;color:#020617;padding:8px 13px;border-radius:10px;font-size:12.5px;font-weight:800;text-decoration:none;">🔌 OpenAPI→MCP Kit v2.0 ($24 · LAUNCH30) ↗</a>
+        <a href="./csv-freight-rescue/" style="background:#f59e0b;color:#020617;padding:8px 13px;border-radius:10px;font-size:12.5px;font-weight:800;text-decoration:none;">📦 12h CSV &amp; Freight Rescue (HK$480 / US$65)</a>
       </div>
     </div>
   </div>
@@ -272,6 +304,116 @@ End Function</textarea>
         <div>
           <div class="chat-box" id="smeChatBox"></div>
         </div>
+      </div>
+    </section>
+
+    <!-- FULL BILINGUAL LIVE PRODUCT & FREE WEB TOOL DIRECTORY -->
+    <section class="hub-section" id="ecosystemHub" aria-label="Live Products, Chrome Extensions, Web Tools and Cloud Actors">
+      <div class="hub-header">
+        <div>
+          <h2 style="margin:0;font-size:21px;font-weight:900;">🚀 Live Products, Free Browser Utilities &amp; Cloud Engines（在線產品及免費開發者工具總覽）</h2>
+          <p style="margin:4px 0 0;color:var(--muted);font-size:13.5px;">Zero-telemetry Manifest V3 Chrome extensions, instant offline web tools, Hong Kong travel PWA, production source kits &amp; pay-per-event cloud scrapers.</p>
+        </div>
+      </div>
+
+      <div class="hub-grid">
+        <!-- 1. SheetSnap + Table to Excel Online -->
+        <article class="hub-card">
+          <div>
+            <span class="hub-tag" style="background:rgba(16,185,129,0.18);color:#6ee7b7;">Official Chrome Web Store + Free Web Tool</span>
+            <h3 style="margin:2px 0 6px;font-size:17px;">📊 SheetSnap — HTML &amp; ARIA Grid Table → Typed Excel Exporter</h3>
+            <p style="margin:0;font-size:13px;color:var(--muted);">
+              Manifest V3 (<code>activeTab</code> only, zero cloud servers). Fixes Excel <code>=SUM()</code> returning <code>0</code> on currencies &amp; accounting negatives <code>($450.00)</code> while protecting leading-zero SKUs <code>004821</code>. Try the free online converter or install the 1-click Chrome extension.
+            </p>
+          </div>
+          <div class="hub-links">
+            <a class="hub-btn" style="background:#10b981;color:#022c22;" href="https://chromewebstore.google.com/detail/mhbggdcookdbjlhhphlhbabpbekmnaig" target="_blank" rel="noopener">🧩 Chrome Web Store ↗</a>
+            <a class="hub-btn" style="background:var(--card);color:var(--text);border:1px solid var(--border);" href="./table-to-excel-online/">⚡ Free Online Table → Excel CSV</a>
+          </div>
+        </article>
+
+        <!-- 2. HeaderVault + CORS & JWT Offline Debugger -->
+        <article class="hub-card">
+          <div>
+            <span class="hub-tag" style="background:rgba(56,189,248,0.18);color:#7dd3fc;">Official Chrome Web Store + CSP connect-src 'none'</span>
+            <h3 style="margin:2px 0 6px;font-size:17px;">🛡️ HeaderVault — Zero-Telemetry HTTP Header, CORS &amp; JWT Switcher</h3>
+            <p style="margin:0;font-size:13px;color:var(--muted);">
+              Provably offline (<code>connect-src 'none'</code>) alternative to legacy header extensions. Features 1-click <code>localhost</code> CORS preflight fixing, live toolbar Bearer JWT <code>exp</code> countdown, cURL importer &amp; AES-256-GCM encrypted <code>.hvault</code> profiles.
+            </p>
+          </div>
+          <div class="hub-links">
+            <a class="hub-btn" style="background:#38bdf8;color:#020617;" href="https://chromewebstore.google.com/detail/mekgfdmfeecjffojgdpiogmdhdgbphfn" target="_blank" rel="noopener">🛡️ Chrome Web Store ↗</a>
+            <a class="hub-btn" style="background:var(--card);color:var(--text);border:1px solid var(--border);" href="./cors-header-jwt-debugger/">🔒 Offline CORS &amp; JWT Debugger</a>
+          </div>
+        </article>
+
+        <!-- 3. TripSnap HK Travel PWA -->
+        <article class="hub-card">
+          <div>
+            <span class="hub-tag" style="background:rgba(251,113,133,0.18);color:#fda4af;">Cloudflare Workers PWA · 香港旅遊 AI 助手</span>
+            <h3 style="margin:2px 0 6px;font-size:17px;">✈️ TripSnap HK Travel PWA（旅拍香港 · 智能行程＆旅費分帳）</h3>
+            <p style="margin:0;font-size:13px;color:var(--muted);">
+              Installable mobile-first Hong Kong travel companion PWA: curated local food &amp; photo routes, MTR/transport tips, instant multi-currency group expense splitting, and offline-ready itinerary cards（免下載即用香港地道行程及同行分帳 PWA）.
+            </p>
+          </div>
+          <div class="hub-links">
+            <a class="hub-btn" style="background:#fb7185;color:#020617;" href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener">✈️ Launch TripSnap HK PWA ↗</a>
+          </div>
+        </article>
+
+        <!-- 4. Gumroad v2.0 Developer Source Kits -->
+        <article class="hub-card">
+          <div>
+            <span class="hub-tag" style="background:rgba(167,139,250,0.2);color:#c4b5fd;">Gumroad Commercial Source Kits v2.0 · 30% OFF: LAUNCH30</span>
+            <h3 style="margin:2px 0 6px;font-size:17px;">📦 Parametric 3D CAD Quoter &amp; OpenAPI 3.0 → MCP Compiler v2.0</h3>
+            <p style="margin:0;font-size:13px;color:var(--muted);">
+              Production zero-bloat TypeScript/JS engines with automated tests &amp; commercial licenses. Use promo code <code>LAUNCH30</code> for 30% off either kit (CAD DXF/STL Quoter: <strong>$27.30</strong> · OpenAPI-to-MCP <code>2025-06-18</code> Compiler: <strong>$16.80</strong>).
+            </p>
+          </div>
+          <div class="hub-links">
+            <a class="hub-btn" style="background:#ff90e8;color:#020617;" href="https://holok.gumroad.com/l/zgzmw" target="_blank" rel="noopener">📐 3D CAD Quoter v2.0 ↗</a>
+            <a class="hub-btn" style="background:#a78bfa;color:#020617;" href="https://holok.gumroad.com/l/eakxjv" target="_blank" rel="noopener">🔌 OpenAPI→MCP Kit v2.0 ↗</a>
+          </div>
+        </article>
+
+        <!-- 5. 6 Apify Store Cloud Actors -->
+        <article class="hub-card">
+          <div>
+            <span class="hub-tag" style="background:rgba(56,189,248,0.16);color:#bae6fd;">Apify Store · 6 Pay-Per-Event Cloud Actors</span>
+            <h3 style="margin:2px 0 6px;font-size:17px;">🕷️ Commercial Lead, Pricing, e-Invoice &amp; AI GEO Auditors</h3>
+            <p style="margin:0 0 4px;font-size:13px;color:var(--muted);">
+              No monthly subscription — pay only per 1,000 audited records via REST API or MCP Agent:
+            </p>
+            <ul class="actor-list">
+              <li><a href="https://apify.com/fluffy_propeller/asia-ecommerce-lead-scraper" target="_blank" rel="noopener">1. Asia E-Commerce Leads ↗</a></li>
+              <li><a href="https://apify.com/fluffy_propeller/local-business-wcag-lead-scraper" target="_blank" rel="noopener">2. Local WCAG Compliance ↗</a></li>
+              <li><a href="https://apify.com/fluffy_propeller/shopify-competitor-price-stock-monitor" target="_blank" rel="noopener">3. Shopify Price &amp; Stock ↗</a></li>
+              <li><a href="https://apify.com/fluffy_propeller/global-einvoice-xml-preflight-converter" target="_blank" rel="noopener">4. e-Invoice XML Preflight ↗</a></li>
+              <li><a href="https://apify.com/fluffy_propeller/b2b-domain-email-security-lead-auditor" target="_blank" rel="noopener">5. B2B DMARC/SPF Auditor ↗</a></li>
+              <li><a href="https://apify.com/fluffy_propeller/ai-search-geo-llmstxt-seo-auditor" target="_blank" rel="noopener">6. AI Search GEO / llms.txt ↗</a></li>
+            </ul>
+          </div>
+          <div class="hub-links">
+            <a class="hub-btn" style="background:var(--card);color:var(--text);border:1px solid var(--border);" href="https://apify.com/fluffy_propeller" target="_blank" rel="noopener">🕷️ View All 6 Actors on Apify Store ↗</a>
+          </div>
+        </article>
+
+        <!-- 6. 12-Hour CSV & Freight Rescue + Vertical SaaS Demos -->
+        <article class="hub-card">
+          <div>
+            <span class="hub-tag" style="background:rgba(245,158,11,0.2);color:#fcd34d;">12-Hour Turnkey Rescue · 電商及中小企實戰方案</span>
+            <h3 style="margin:2px 0 6px;font-size:17px;">🛠️ 12h CSV &amp; Carrier Freight Rescue + Specialized SaaS Suites</h3>
+            <p style="margin:0;font-size:13px;color:var(--muted);">
+              Flat-rate <strong>HK$480 / US$65</strong> 12-hour Shopify/Shopline/WooCommerce CSV import repair &amp; SF Express/DHL carrier invoice overcharge reconciliation (zero admin access needed), plus standalone WCAG &amp; WhatsApp Business tools.
+            </p>
+          </div>
+          <div class="hub-links">
+            <a class="hub-btn" style="background:#f59e0b;color:#020617;" href="./csv-freight-rescue/">📦 CSV &amp; Freight Rescue</a>
+            <a class="hub-btn" style="background:var(--card);color:var(--text);border:1px solid var(--border);" href="./accessshield/">🛡️ AccessShield WCAG</a>
+            <a class="hub-btn" style="background:var(--card);color:var(--text);border:1px solid var(--border);" href="./waba-coex-pairing/">💬 WABA Preflight</a>
+            <a class="hub-btn" style="background:var(--card);color:var(--text);border:1px solid var(--border);" href="./lantern-lane/">🎬 Lantern Lane</a>
+          </div>
+        </article>
       </div>
     </section>
   </div>
@@ -595,6 +737,10 @@ End Function</textarea>
       document.querySelector('h1').textContent = `✨ 專為「${customShopName}」預製：24/7 廣東話 AI 報價及自動留位系統預覽`;
       document.querySelector('.subtitle').textContent = '客人半夜喺 IG / 官網撳 WhatsApp 查詢時，AI 3 秒內用自然香港廣東話報實價、解答疑問並自動鎖定預約時段，零漏單！試撳下面幾個常見問題體驗效果：';
       document.querySelector('.nav-tabs').style.display = 'none';
+      const heroLinks = document.getElementById('heroProductLinks');
+      if (heroLinks) heroLinks.style.display = 'none';
+      const ecoHub = document.getElementById('ecosystemHub');
+      if (ecoHub) ecoHub.style.display = 'none';
       switchTab('hksme');
     } else {
       const initialHash = location.hash.replace('#', '');

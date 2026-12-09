@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://holok1815-s-04.github.io/engineering-demos/sitemap.xml

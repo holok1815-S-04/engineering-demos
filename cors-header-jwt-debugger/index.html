@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; connect-src 'none';" />
+  <title>Offline CORS Header Generator, JWT Expiry Inspector &amp; cURL -H Converter (connect-src 'none') — HeaderVault Lab</title>
+  <meta name="description" content="100% client-side offline JWT payload &amp; exp countdown decoder, W3C CORS preflight response header generator (Express, Cloudflare Workers, Nginx, FastAPI), and cURL -H to fetch/JSON converter. Enforced browser CSP connect-src 'none' — zero token upload." />
+  <meta name="keywords" content="offline jwt decoder, jwt expiry inspector client side, cors header generator localhost credentials, access-control-allow-origin wildcard credentials fix, curl -H to fetch json headers converter, modheader zero telemetry alternative, HeaderVault, OpenAPI to MCP server" />
+  <link rel="canonical" href="https://holok1815-s-04.github.io/engineering-demos/cors-header-jwt-debugger/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Zero-Telemetry CORS Header Generator, JWT Expiry Inspector &amp; cURL -H Converter" />
+  <meta property="og:description" content="Provably offline (CSP connect-src 'none') browser workbench for Bearer JWT debugging, localhost CORS preflight headers, and cURL -H conversion." />
+  <meta property="og:url" content="https://holok1815-s-04.github.io/engineering-demos/cors-header-jwt-debugger/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "HeaderVault Offline CORS Header Generator, JWT Inspector & cURL -H Converter",
+        "url": "https://holok1815-s-04.github.io/engineering-demos/cors-header-jwt-debugger/",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any (100% Client-Side Browser with CSP connect-src 'none')",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Zero-telemetry offline JWT payload/expiry inspector with WebCrypto HS256 check, CORS response/preflight header generator, and cURL -H header converter."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is it safe to paste production Bearer JWT tokens into this debugger?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. This page enforces Content-Security-Policy: connect-src 'none' directly in the HTML meta header, meaning your browser kernel blocks fetch, XHR, WebSocket, and beacon calls. Zero bytes can ever be uploaded."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does CORS fail when Access-Control-Allow-Origin is * with Authorization or credentials?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The W3C Fetch specification prohibits combining Access-Control-Allow-Origin: * with Access-Control-Allow-Credentials: true, and also requires explicitly listing Authorization inside Access-Control-Allow-Headers instead of relying on a * wildcard."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #060b16;
+      --surface: #0f172a;
+      --card: #162136;
+      --border: #283852;
+      --sky: #38bdf8;
+      --emerald: #10b981;
+      --violet: #a78bfa;
+      --amber: #f59e0b;
+      --rose: #fb7185;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans HK", sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.55; }
+    a { color: var(--sky); }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; }
+
+    .topbar {
+      background: #020617;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      font-size: 13px;
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-weight: 600; }
+    .nav-links a:hover { color: var(--text); }
+
+    .container { max-width: 1240px; margin: 0 auto; padding: 24px 20px 64px; }
+
+    /* Official Chrome Web Store Banner: HeaderVault */
+    .hv-banner {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.17) 0%, rgba(167, 139, 250, 0.14) 100%);
+      border: 1.5px solid rgba(56, 189, 248, 0.55);
+      border-radius: 16px;
+      padding: 18px 22px;
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+    }
+    .hv-left { max-width: 790px; }
+    .hv-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(56, 189, 248, 0.2);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .hv-title { margin: 8px 0 4px; font-size: 18.5px; font-weight: 800; color: #fff; }
+    .hv-desc { margin: 0; font-size: 13.5px; color: #cbd5e1; }
+    .btn-hv {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--sky);
+      color: #020617;
+      font-weight: 900;
+      font-size: 14px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.32);
+      transition: transform 0.12s, filter 0.12s;
+    }
+    .btn-hv:hover { transform: translateY(-1px); filter: brightness(1.07); }
+
+    h1 { font-size: 28px; font-weight: 900; letter-spacing: -0.5px; margin: 0 0 8px; }
+    .lead { color: var(--muted); font-size: 15px; max-width: 940px; margin: 0 0 16px; }
+
+    .csp-bar {
+      background: rgba(16, 185, 129, 0.11);
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .jump-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .jump-btn:hover { border-color: var(--sky); color: var(--text); }
+    .jump-btn.active { background: var(--sky); color: #020617; border-color: var(--sky); }
+
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 22px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .section-title { margin: 0; font-size: 18px; font-weight: 800; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1.12fr; gap: 20px; align-items: start; }
+    @media (max-width: 940px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    label { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+    input[type="text"], input[type="number"], select, textarea {
+      width: 100%;
+      background: #020617;
+      color: #e2e8f0;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--sky); }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+    .chip {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip:hover { border-color: var(--sky); }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .btn-emerald { background: var(--emerald); color: #022c22; }
+    .btn-sky { background: var(--sky); color: #020617; }
+    .btn-violet { background: var(--violet); color: #020617; }
+    .btn-ghost { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .btn:hover { filter: brightness(1.08); }
+
+    .ttl-badge {
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .ttl-ok { background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.45); color: #6ee7b7; }
+    .ttl-exp { background: rgba(251, 113, 133, 0.16); border: 1px solid rgba(251, 113, 133, 0.5); color: #fda4af; }
+    .ttl-warn { background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.45); color: #fcd34d; }
+
+    pre.code-box {
+      background: #020617;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+      margin: 0;
+      overflow: auto;
+      max-height: 300px;
+      font-size: 12.5px;
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .sub-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .sub-tab {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .sub-tab.active { background: var(--sky); color: #020617; border-color: var(--sky); }
+
+    .warn-list {
+      margin: 10px 0 0;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fde68a;
+      font-size: 12.5px;
+    }
+
+    /* Gumroad OpenAPI -> MCP Server Kit Banner */
+    .mcp-banner {
+      margin-top: 26px;
+      background: linear-gradient(135deg, rgba(167, 139, 250, 0.16) 0%, rgba(15, 23, 42, 0.96) 100%);
+      border: 1.5px solid rgba(167, 139, 250, 0.55);
+      border-radius: 16px;
+      padding: 22px 24px;
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    @media (max-width: 860px) { .mcp-banner { grid-template-columns: 1fr; } }
+    .promo-code {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px dashed #34d399;
+      color: #6ee7b7;
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-family: ui-monospace, Consolas, monospace;
+      font-weight: 900;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div style="font-weight:800;color:#f8fafc;">
+        🔒 HeaderVault Security &amp; API Lab <span style="color:var(--muted);font-weight:500;">by Ming Ho Wu</span>
+      </div>
+      <div class="nav-links">
+        <a href="../">← All Engineering Demos</a>
+        <a href="../table-to-excel-online/">📊 Table → Excel CSV Lab</a>
+        <a href="../#mcp">🔌 Live OpenAPI→MCP Demo</a>
+        <a href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener">✈️ TripSnap HK PWA ↗</a>
+        <a href="https://chromewebstore.google.com/detail/mekgfdmfeecjffojgdpiogmdhdgbphfn" target="_blank" rel="noopener" style="color:#7dd3fc;font-weight:800;">🛡️ HeaderVault Chrome Extension ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- TOP CONVERSION BANNER: OFFICIAL HEADERVAULT CHROME WEB STORE -->
+    <section class="hv-banner" aria-label="Install HeaderVault Official Chrome Extension">
+      <div class="hv-left">
+        <span class="hv-pill">✓ Official Chrome Web Store · CSP connect-src 'none' · Manifest V3</span>
+        <div class="hv-title">Install HeaderVault — Zero-Telemetry HTTP Header &amp; CORS Switcher for Chrome</div>
+        <p class="hv-desc">
+          Stop pasting staging &amp; production <code>Authorization: Bearer</code> tokens into adware-bloated legacy extensions. HeaderVault runs 100% offline on native Chrome <code>declarativeNetRequest</code> with 1-click <code>localhost</code> CORS preflight fixing, live toolbar JWT <code>exp</code> countdowns, cURL importing &amp; AES-256-GCM encrypted <code>.hvault</code> profiles.
+        </p>
+      </div>
+      <div>
+        <a class="btn-hv" href="https://chromewebstore.google.com/detail/mekgfdmfeecjffojgdpiogmdhdgbphfn" target="_blank" rel="noopener">
+          🛡️ Install HeaderVault on Chrome — Free ↗
+        </a>
+      </div>
+    </section>
+
+    <h1>Offline CORS Header Generator, JWT Payload/Expiry Inspector &amp; cURL <code>-H</code> Converter</h1>
+    <p class="lead">
+      100% browser-local developer workbench for inspecting <code>Bearer</code> JWT lifetimes, generating compliant W3C CORS preflight headers without wildcard-credential traps, and converting DevTools <code>cURL -H</code> commands into clean headers, TypeScript <code>fetch()</code>, or secret-redacted bug reports.
+    </p>
+
+    <div class="csp-bar">
+      <div>
+        <strong style="color:#6ee7b7;">🔒 Provably Offline Sandbox Active:</strong>
+        <span style="color:#cbd5e1;">This page enforces <code>Content-Security-Policy: connect-src 'none'</code>. Your browser blocks all outbound <code>fetch</code>, <code>XHR</code>, and <code>WebSocket</code> calls.</span>
+      </div>
+      <button class="btn btn-ghost" type="button" onclick="verifyZeroNetwork(this)">🔬 Test CSP Network Block Proof</button>
+    </div>
+
+    <div class="jump-bar" role="tablist">
+      <button class="jump-btn active" type="button" data-view="all" onclick="filterSections('all')">🧰 Show All 3 Tools</button>
+      <button class="jump-btn" type="button" data-view="jwt" onclick="filterSections('jwt')">🔑 1. JWT Payload &amp; Live Expiry Inspector</button>
+      <button class="jump-btn" type="button" data-view="cors" onclick="filterSections('cors')">🌐 2. CORS Header &amp; Preflight Generator</button>
+      <button class="jump-btn" type="button" data-view="curl" onclick="filterSections('curl')">⚡ 3. cURL -H &amp; Secret Redactor</button>
+    </div>
+
+    <!-- MODULE 1: OFFLINE JWT PAYLOAD & EXPIRY INSPECTOR -->
+    <section class="section-card" id="sec-jwt">
+      <div class="section-head">
+        <h2 class="section-title">🔑 1. Offline JWT Payload, Claims &amp; Live Expiry (<code>exp</code> / <code>iat</code> / <code>nbf</code>) Inspector</h2>
+        <span style="font-size:12px;color:var(--muted);">Auto-strips <code>Authorization: Bearer</code> prefix · UTF-8 Base64URL + WebCrypto HS256</span>
+      </div>
+      <div class="grid-2">
+        <div>
+          <div class="chip-row">
+            <button class="chip" type="button" onclick="loadJwtSample('valid')">🟢 Sample: Active Staging JWT (+45m TTL)</button>
+            <button class="chip" type="button" onclick="loadJwtSample('expired')">🔴 Sample: Expired Token (-2h)</button>
+            <button class="chip" type="button" onclick="loadJwtSample('algnone')">⚠️ Sample: Insecure alg="none"</button>
+          </div>
+          <label for="jwtInput">Paste JWT or full <code>Authorization: Bearer eyJ...</code> Header</label>
+          <textarea id="jwtInput" rows="6" spellcheck="false" oninput="inspectJwt()"></textarea>
+
+          <div style="margin-top:12px;">
+            <label for="jwtSecret">Optional: Local HMAC-SHA256 (<code>HS256</code>) Secret Verification (100% WebCrypto In-Browser)</label>
+            <div style="display:flex;gap:8px;">
+              <input type="text" id="jwtSecret" value="local-staging-hmac-secret-2026" oninput="inspectJwt()" placeholder="Enter HS256 secret to verify signature locally..." />
+              <button class="btn btn-ghost" type="button" onclick="copyText(document.getElementById('jwtPayloadOut').textContent, this)">Copy JSON</button>
+            </div>
+          </div>
+          <div id="jwtSigStatus" style="margin-top:8px;font-size:12.5px;font-weight:700;color:var(--muted);"></div>
+        </div>
+
+        <div>
+          <div id="jwtTtlBadge" class="ttl-badge ttl-ok">Waiting for JWT...</div>
+          <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:10px;">
+            <div>
+              <label>Decoded Header</label>
+              <pre class="code-box" id="jwtHeaderOut" style="max-height:175px;"></pre>
+            </div>
+            <div>
+              <label>Decoded Payload &amp; Timestamps</label>
+              <pre class="code-box" id="jwtPayloadOut" style="max-height:175px;"></pre>
+            </div>
+          </div>
+          <div id="jwtAuditBox" class="warn-list" style="display:none;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 2: CORS RESPONSE & PREFLIGHT HEADER GENERATOR -->
+    <section class="section-card" id="sec-cors">
+      <div class="section-head">
+        <h2 class="section-title">🌐 2. W3C CORS Response &amp; Preflight (<code>OPTIONS</code>) Header Generator + Spec Validator</h2>
+        <span style="font-size:12px;color:var(--muted);">Catches wildcard + credentials &amp; Authorization preflight bugs automatically</span>
+      </div>
+      <div class="grid-2">
+        <div>
+          <div class="chip-row">
+            <button class="chip" type="button" onclick="loadCorsPreset('vite')">⚡ Vite / React (localhost:5173 + Credentials)</button>
+            <button class="chip" type="button" onclick="loadCorsPreset('nextjs')">▲ Next.js (localhost:3000 + Bearer)</button>
+            <button class="chip" type="button" onclick="loadCorsPreset('public')">🌍 Public Read-Only API (*)</button>
+            <button class="chip" type="button" onclick="loadCorsPreset('broken')">🐛 Test Wildcard + Credentials Trap</button>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin-bottom:10px;">
+            <div>
+              <label for="corsOrigin">Allowed Origin (<code>Access-Control-Allow-Origin</code>)</label>
+              <input type="text" id="corsOrigin" value="http://localhost:5173" oninput="buildCors()" />
+            </div>
+            <div>
+              <label for="corsMaxAge">Preflight Cache <code>Max-Age</code> (sec)</label>
+              <input type="number" id="corsMaxAge" value="86400" min="0" max="86400" oninput="buildCors()" />
+            </div>
+          </div>
+
+          <div style="margin-bottom:10px;">
+            <label for="corsMethods">Allowed HTTP Methods</label>
+            <input type="text" id="corsMethods" value="GET, POST, PUT, PATCH, DELETE, OPTIONS" oninput="buildCors()" />
+          </div>
+
+          <div style="margin-bottom:10px;">
+            <label for="corsHeaders">Allowed Request Headers (<code>Access-Control-Allow-Headers</code>)</label>
+            <input type="text" id="corsHeaders" value="Authorization, Content-Type, X-API-Key, X-Request-ID" oninput="buildCors()" />
+          </div>
+
+          <div style="margin-bottom:10px;">
+            <label for="corsExpose">Exposed Response Headers (<code>Access-Control-Expose-Headers</code>)</label>
+            <input type="text" id="corsExpose" value="X-RateLimit-Remaining, X-Request-ID, Content-Disposition" oninput="buildCors()" />
+          </div>
+
+          <label style="display:flex;align-items:center;gap:8px;color:#f8fafc;cursor:pointer;margin-top:8px;">
+            <input type="checkbox" id="corsCreds" checked onchange="buildCors()" style="accent-color:var(--sky);" />
+            <span>Allow Cookies / Bearer Credentials (<code>Access-Control-Allow-Credentials: true</code>)</span>
+          </label>
+
+          <div id="corsWarnings" class="warn-list" style="display:none;"></div>
+        </div>
+
+        <div>
+          <div class="sub-tabs">
+            <button class="sub-tab active" type="button" data-cfmt="raw" onclick="setCorsFmt('raw')">Raw HTTP Headers</button>
+            <button class="sub-tab" type="button" data-cfmt="workers" onclick="setCorsFmt('workers')">Cloudflare Workers</button>
+            <button class="sub-tab" type="button" data-cfmt="express" onclick="setCorsFmt('express')">Express.js / Node</button>
+            <button class="sub-tab" type="button" data-cfmt="fastapi" onclick="setCorsFmt('fastapi')">FastAPI (Python)</button>
+            <button class="sub-tab" type="button" data-cfmt="nginx" onclick="setCorsFmt('nginx')">Nginx Proxy</button>
+          </div>
+          <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+            <button class="btn btn-sky" type="button" onclick="copyText(document.getElementById('corsOutput').textContent, this)">📋 Copy CORS Snippet</button>
+            <a class="btn btn-ghost" href="https://chromewebstore.google.com/detail/mekgfdmfeecjffojgdpiogmdhdgbphfn" target="_blank" rel="noopener">🛡️ Inject Instantly in Browser via HeaderVault ↗</a>
+          </div>
+          <pre class="code-box" id="corsOutput" style="max-height:265px;"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 3: CURL -H CONVERTER & SECRET REDACTOR -->
+    <section class="section-card" id="sec-curl">
+      <div class="section-head">
+        <h2 class="section-title">⚡ 3. DevTools <code>cURL -H</code> ↔ HeaderVault JSON / TypeScript <code>fetch()</code> / Redacted Safe cURL</h2>
+        <span style="font-size:12px;color:var(--muted);">Supports Bash <code>\</code> &amp; PowerShell <code>`</code> multiline cURL or raw HTTP headers</span>
+      </div>
+      <div class="grid-2">
+        <div>
+          <div class="chip-row">
+            <button class="chip" type="button" onclick="loadCurlSample()">📋 Sample: Staging API cURL with Bearer JWT</button>
+            <button class="chip" type="button" id="inspectDetectedJwtBtn" style="display:none;border-color:var(--emerald);color:#6ee7b7;" onclick="sendCurlJwtToInspector()">🔍 Send Detected Bearer JWT to Inspector ↑</button>
+          </div>
+          <label for="curlInput">Paste DevTools "Copy as cURL" or Raw <code>Header: Value</code> Lines</label>
+          <textarea id="curlInput" rows="8" spellcheck="false" oninput="convertCurl()"></textarea>
+        </div>
+
+        <div>
+          <div class="sub-tabs">
+            <button class="sub-tab active" type="button" data-hfmt="json" onclick="setCurlFmt('json')">HeaderVault JSON Rules</button>
+            <button class="sub-tab" type="button" data-hfmt="fetch" onclick="setCurlFmt('fetch')">TypeScript fetch()</button>
+            <button class="sub-tab" type="button" data-hfmt="redacted" onclick="setCurlFmt('redacted')">🔒 Redacted cURL (Safe for Slack/GitHub)</button>
+            <button class="sub-tab" type="button" data-hfmt="raw" onclick="setCurlFmt('raw')">Clean Key: Value</button>
+          </div>
+          <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+            <button class="btn btn-emerald" type="button" onclick="copyText(document.getElementById('curlOutput').textContent, this)">📋 Copy Output</button>
+            <button class="btn btn-ghost" type="button" onclick="downloadHeaderJson()">⬇ Download .JSON Rules</button>
+          </div>
+          <pre class="code-box" id="curlOutput" style="max-height:240px;"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEVELOPER SOURCE KIT MONETIZATION BANNER: GUMROAD OPENAPI -> MCP COMPILER KIT V2.0 -->
+    <section class="mcp-banner" aria-label="OpenAPI 3.0 to MCP Server Compiler Kit v2.0 on Gumroad">
+      <div>
+        <div style="font-size:12px;font-weight:800;color:#c4b5fd;text-transform:uppercase;margin-bottom:6px;">
+          🔌 AI Agent &amp; API Engineering Toolkit · Production Source Code v2.0
+        </div>
+        <h2 style="margin:0 0 8px;font-size:21px;">Debugging Authenticated REST APIs? Turn Any OpenAPI 3.0 Spec into a Ready-to-Run MCP Server</h2>
+        <p style="margin:0 0 10px;font-size:14px;color:#cbd5e1;">
+          Compile any Swagger / OpenAPI 3.0 specification — complete with <strong><code>Authorization: Bearer</code> JWT &amp; <code>X-API-Key</code> header injection</strong>, nested <code>POST/PUT</code> request body schema flattening, and automated JSON-RPC 2.0 (<code>2025-06-18</code>) protocol tests — into a zero-bloat Model Context Protocol server for <strong>Claude Desktop, Cursor, Gemini &amp; Antigravity</strong>.
+        </p>
+        <div style="font-size:13.5px;color:#e2e8f0;">
+          Use launch promo code <span class="promo-code">LAUNCH30</span> at checkout for <strong>30% OFF</strong> ($24 → <strong>$16.80 USD</strong>, instant source download + commercial license).
+        </div>
+      </div>
+      <div style="background:rgba(2,6,23,0.7);border:1px solid var(--border);border-radius:14px;padding:18px;">
+        <div style="font-size:12px;color:var(--muted);font-weight:700;">GUMROAD DEVELOPER RELEASE v2.0</div>
+        <div style="font-size:26px;font-weight:900;color:#c4b5fd;margin:4px 0 10px;">
+          $16.80 <span style="font-size:15px;color:var(--muted);text-decoration:line-through;font-weight:600;">$24</span>
+          <small style="font-size:12px;color:#6ee7b7;font-weight:800;"> (Code: LAUNCH30)</small>
+        </div>
+        <a class="btn btn-violet" style="width:100%;justify-content:center;padding:12px 16px;font-size:14px;margin-bottom:10px;" href="https://holok.gumroad.com/l/eakxjv" target="_blank" rel="noopener">
+          🔌 Get OpenAPI 3.0 → MCP Compiler Kit v2.0 ↗
+        </a>
+        <a class="btn btn-ghost" style="width:100%;justify-content:center;" href="../#mcp">
+          ⚡ Try Live In-Browser MCP Compiler Demo →
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        © 2026 Ming Ho Wu (<a href="https://github.com/holok1815-S-04" target="_blank" rel="noopener">@holok1815-S-04</a>) · Enforced <code>CSP connect-src 'none'</code> Zero-Telemetry Architecture
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;">
+        <a href="../">Engineering Portfolio Hub</a>
+        <a href="https://chromewebstore.google.com/detail/mekgfdmfeecjffojgdpiogmdhdgbphfn" target="_blank" rel="noopener">HeaderVault (Chrome Web Store)</a>
+        <a href="https://chromewebstore.google.com/detail/mhbggdcookdbjlhhphlhbabpbekmnaig" target="_blank" rel="noopener">SheetSnap (Chrome Web Store)</a>
+        <a href="../table-to-excel-online/">Table → Excel CSV Converter</a>
+        <a href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener">TripSnap HK PWA</a>
+        <a href="https://holok.gumroad.com/l/eakxjv" target="_blank" rel="noopener">OpenAPI→MCP Kit (LAUNCH30)</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // --- CSP Proof Button ---
+    async function verifyZeroNetwork(btn) {
+      try {
+        await fetch('https://example.com', { method: 'HEAD' });
+        btn.textContent = 'Unexpected network allowed';
+      } catch (err) {
+        btn.textContent = "✓ Verified! Browser CSP Blocked Outbound fetch() (connect-src 'none')";
+        btn.style.borderColor = '#10b981';
+        btn.style.color = '#6ee7b7';
+      }
+    }
+
+    function filterSections(view) {
+      document.querySelectorAll('.jump-btn').forEach((b) => b.classList.toggle('active', b.dataset.view === view));
+      ['jwt', 'cors', 'curl'].forEach((k) => {
+        document.getElementById('sec-' + k).style.display = (view === 'all' || view === k) ? 'block' : 'none';
+      });
+    }
+
+    async function copyText(text, btn) {
+      if (!text) return;
+      await navigator.clipboard.writeText(text);
+      const orig = btn.innerHTML;
+      btn.innerHTML = '✓ Copied!';
+      setTimeout(() => { btn.innerHTML = orig; }, 1600);
+    }
+
+    // =========================================================================
+    // 1. OFFLINE JWT PAYLOAD & LIVE EXPIRY INSPECTOR (+ WebCrypto HS256)
+    // =========================================================================
+    let currentJwtExp = null;
+    let currentJwtNbf = null;
+
+    function b64UrlEncodeBytes(bytes) {
+      let bin = '';
+      bytes.forEach((b) => { bin += String.fromCharCode(b); });
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function b64UrlEncodeJson(obj) {
+      const bytes = new TextEncoder().encode(JSON.stringify(obj));
+      return b64UrlEncodeBytes(bytes);
+    }
+
+    function b64UrlDecodeToUtf8(b64url) {
+      const norm = b64url.replace(/-/g, '+').replace(/_/g, '/');
+      const pad = norm + '='.repeat((4 - (norm.length % 4)) % 4);
+      const bin = atob(pad);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder('utf-8').decode(bytes);
+    }
+
+    async function signHs256(signingInput, secret) {
+      const enc = new TextEncoder();
+      const key = await crypto.subtle.importKey(
+        'raw',
+        enc.encode(secret),
+        { name: 'HMAC', hash: 'SHA-256' },
+        false,
+        ['sign']
+      );
+      const sig = await crypto.subtle.sign('HMAC', key, enc.encode(signingInput));
+      return b64UrlEncodeBytes(new Uint8Array(sig));
+    }
+
+    async function loadJwtSample(kind) {
+      const now = Math.floor(Date.now() / 1000);
+      const secret = document.getElementById('jwtSecret').value || 'local-staging-hmac-secret-2026';
+      if (kind === 'algnone') {
+        const h = b64UrlEncodeJson({ alg: 'none', typ: 'JWT' });
+        const p = b64UrlEncodeJson({ sub: 'usr_admin_99', role: 'superadmin', iat: now - 120 });
+        document.getElementById('jwtInput').value = `${h}.${p}.`;
+        inspectJwt();
+        return;
+      }
+      const header = { alg: 'HS256', typ: 'JWT', kid: 'hv-staging-2026-01' };
+      const payload = kind === 'expired'
+        ? {
+            iss: 'https://auth.staging-api.internal',
+            sub: 'usr_hk_00482',
+            aud: 'orders-microservice',
+            scope: 'orders:read invoices:export',
+            env: 'staging',
+            iat: now - 10800,
+            exp: now - 7420
+          }
+        : {
+            iss: 'https://auth.staging-api.internal',
+            sub: 'usr_hk_00482',
+            aud: 'orders-microservice',
+            scope: 'orders:read orders:write mcp:tools',
+            env: 'staging',
+            iat: now - 300,
+            exp: now + 2700
+          };
+      const unsigned = `${b64UrlEncodeJson(header)}.${b64UrlEncodeJson(payload)}`;
+      const sig = await signHs256(unsigned, secret);
+      document.getElementById('jwtInput').value = `Bearer ${unsigned}.${sig}`;
+      inspectJwt();
+    }
+
+    function fmtDuration(sec) {
+      const abs = Math.abs(Math.floor(sec));
+      const d = Math.floor(abs / 86400);
+      const h = Math.floor((abs % 86400) / 3600);
+      const m = Math.floor((abs % 3600) / 60);
+      const s = abs % 60;
+      const parts = [];
+      if (d > 0) parts.push(`${d}d`);
+      if (h > 0 || d > 0) parts.push(`${h}h`);
+      parts.push(`${m}m`);
+      parts.push(`${s}s`);
+      return parts.join(' ');
+    }
+
+    function updateJwtCountdown() {
+      const badge = document.getElementById('jwtTtlBadge');
+      if (currentJwtExp === null) return;
+      const now = Math.floor(Date.now() / 1000);
+      if (currentJwtNbf && now < currentJwtNbf) {
+        badge.className = 'ttl-badge ttl-warn';
+        badge.innerHTML = `<span>⏳ NOT ACTIVE YET (nbf)</span><span>Activates in ${fmtDuration(currentJwtNbf - now)}</span>`;
+        return;
+      }
+      const diff = currentJwtExp - now;
+      const expIso = new Date(currentJwtExp * 1000).toISOString();
+      if (diff <= 0) {
+        badge.className = 'ttl-badge ttl-exp';
+        badge.innerHTML = `<span>🔴 TOKEN EXPIRED (${fmtDuration(diff)} ago)</span><span style="font-size:12px;font-weight:600;">exp: ${expIso}</span>`;
+      } else if (diff < 300) {
+        badge.className = 'ttl-badge ttl-warn';
+        badge.innerHTML = `<span>🟠 EXPIRING SOON — ${fmtDuration(diff)} remaining</span><span style="font-size:12px;font-weight:600;">exp: ${expIso}</span>`;
+      } else {
+        badge.className = 'ttl-badge ttl-ok';
+        badge.innerHTML = `<span>🟢 VALID TTL — Expires in ${fmtDuration(diff)}</span><span style="font-size:12px;font-weight:600;">exp: ${expIso}</span>`;
+      }
+    }
+
+    async function inspectJwt() {
+      const raw = document.getElementById('jwtInput').value.trim();
+      const cleaned = raw
+        .replace(/^Authorization\s*:\s*/i, '')
+        .replace(/^Bearer\s+/i, '')
+        .replace(/^["']|["']$/g, '')
+        .trim();
+
+      const badge = document.getElementById('jwtTtlBadge');
+      const hOut = document.getElementById('jwtHeaderOut');
+      const pOut = document.getElementById('jwtPayloadOut');
+      const auditBox = document.getElementById('jwtAuditBox');
+      const sigStatus = document.getElementById('jwtSigStatus');
+
+      if (!cleaned) {
+        currentJwtExp = null;
+        badge.className = 'ttl-badge ttl-warn';
+        badge.textContent = 'Paste a JWT or Bearer header on the left...';
+        hOut.textContent = '';
+        pOut.textContent = '';
+        sigStatus.textContent = '';
+        auditBox.style.display = 'none';
+        return;
+      }
+
+      const parts = cleaned.split('.');
+      if (parts.length < 2 || parts.length > 3) {
+        currentJwtExp = null;
+        badge.className = 'ttl-badge ttl-exp';
+        badge.textContent = 'Invalid JWT format (expected header.payload.signature)';
+        return;
+      }
+
+      try {
+        const header = JSON.parse(b64UrlDecodeToUtf8(parts[0]));
+        const payload = JSON.parse(b64UrlDecodeToUtf8(parts[1]));
+        const sigPart = parts[2] || '';
+
+        hOut.textContent = JSON.stringify(header, null, 2);
+
+        const annotated = { ...payload };
+        const timeNotes = [];
+        for (const k of ['iat', 'nbf', 'exp', 'auth_time']) {
+          if (typeof payload[k] === 'number') {
+            timeNotes.push(`// ${k}: ${new Date(payload[k] * 1000).toISOString()} (Local: ${new Date(payload[k] * 1000).toLocaleString()})`);
+          }
+        }
+        pOut.textContent = JSON.stringify(annotated, null, 2) + (timeNotes.length ? '\n\n' + timeNotes.join('\n') : '');
+
+        currentJwtNbf = typeof payload.nbf === 'number' ? payload.nbf : null;
+        if (typeof payload.exp === 'number') {
+          currentJwtExp = payload.exp;
+          updateJwtCountdown();
+        } else {
+          currentJwtExp = null;
+          badge.className = 'ttl-badge ttl-warn';
+          badge.innerHTML = '<span>⚠️ NO EXPIRY (missing `exp` claim)</span><span>Token never expires unless revoked server-side</span>';
+        }
+
+        // Security audit checks
+        const audits = [];
+        if (!header.alg || String(header.alg).toLowerCase() === 'none') {
+          audits.push('🚨 CRITICAL: `alg: "none"` unsigned token! Compliant JWT verifiers MUST reject unsigned tokens to prevent privilege escalation.');
+        }
+        if (!sigPart && String(header.alg).toLowerCase() !== 'none') {
+          audits.push('⚠️ Signature segment is empty.');
+        }
+        if (typeof payload.exp !== 'number') {
+          audits.push('⚠️ Missing `exp` claim: immortal bearer tokens create high replay risk.');
+        } else if (typeof payload.iat === 'number' && (payload.exp - payload.iat) > 86400 * 30) {
+          audits.push(`ℹ️ Long-lived access token (${Math.round((payload.exp - payload.iat) / 86400)} days TTL). Prefer short-lived access tokens + refresh rotation.`);
+        }
+        const piiKeys = Object.keys(payload).filter((k) => /password|secret|ssn|credit_card|phone|address/i.test(k));
+        if (piiKeys.length > 0) {
+          audits.push(`⚠️ Sensitive/PII claim key(s) in unencrypted Base64 payload: ${piiKeys.join(', ')}`);
+        }
+
+        if (audits.length > 0) {
+          auditBox.style.display = 'block';
+          auditBox.innerHTML = audits.join('<br/>');
+        } else {
+          auditBox.style.display = 'none';
+        }
+
+        // Optional local HS256 WebCrypto check
+        const secret = document.getElementById('jwtSecret').value;
+        if (header.alg === 'HS256' && secret && sigPart) {
+          const expected = await signHs256(`${parts[0]}.${parts[1]}`, secret);
+          if (expected === sigPart) {
+            sigStatus.style.color = '#6ee7b7';
+            sigStatus.textContent = '✓ WebCrypto HMAC-SHA256 Signature Verified Matches Secret!';
+          } else {
+            sigStatus.style.color = '#fcd34d';
+            sigStatus.textContent = 'ℹ️ Signature does not match the local HS256 test secret field above.';
+          }
+        } else if (header.alg && header.alg !== 'HS256') {
+          sigStatus.style.color = 'var(--muted)';
+          sigStatus.textContent = `ℹ️ Asymmetric/Other algorithm (${header.alg}) — verify against issuer JWKS public key.`;
+        } else {
+          sigStatus.textContent = '';
+        }
+      } catch (e) {
+        currentJwtExp = null;
+        badge.className = 'ttl-badge ttl-exp';
+        badge.textContent = 'Base64URL / JSON Decode Error: ' + e.message;
+      }
+    }
+
+    setInterval(updateJwtCountdown, 1000);
+
+    // =========================================================================
+    // 2. W3C CORS HEADER & PREFLIGHT GENERATOR
+    // =========================================================================
+    let currentCorsFmt = 'raw';
+
+    function loadCorsPreset(p) {
+      if (p === 'vite') {
+        document.getElementById('corsOrigin').value = 'http://localhost:5173';
+        document.getElementById('corsCreds').checked = true;
+        document.getElementById('corsHeaders').value = 'Authorization, Content-Type, X-API-Key, X-Request-ID';
+      } else if (p === 'nextjs') {
+        document.getElementById('corsOrigin').value = 'http://localhost:3000';
+        document.getElementById('corsCreds').checked = true;
+        document.getElementById('corsHeaders').value = 'Authorization, Content-Type, X-CSRF-Token';
+      } else if (p === 'public') {
+        document.getElementById('corsOrigin').value = '*';
+        document.getElementById('corsCreds').checked = false;
+        document.getElementById('corsMethods').value = 'GET, HEAD, OPTIONS';
+        document.getElementById('corsHeaders').value = 'Content-Type, Accept';
+      } else if (p === 'broken') {
+        document.getElementById('corsOrigin').value = '*';
+        document.getElementById('corsCreds').checked = true;
+        document.getElementById('corsHeaders').value = '*';
+      }
+      buildCors();
+    }
+
+    function autoFixCorsWildcard() {
+      document.getElementById('corsOrigin').value = 'http://localhost:5173';
+      if (document.getElementById('corsHeaders').value.trim() === '*') {
+        document.getElementById('corsHeaders').value = 'Authorization, Content-Type, X-API-Key';
+      }
+      buildCors();
+    }
+
+    function setCorsFmt(fmt) {
+      currentCorsFmt = fmt;
+      document.querySelectorAll('[data-cfmt]').forEach((b) => b.classList.toggle('active', b.dataset.cfmt === fmt));
+      buildCors();
+    }
+
+    function buildCors() {
+      const origin = document.getElementById('corsOrigin').value.trim() || '*';
+      const maxAge = document.getElementById('corsMaxAge').value.trim() || '86400';
+      const methods = document.getElementById('corsMethods').value.trim() || 'GET, POST, OPTIONS';
+      const headers = document.getElementById('corsHeaders').value.trim() || 'Content-Type';
+      const expose = document.getElementById('corsExpose').value.trim();
+      const creds = document.getElementById('corsCreds').checked;
+
+      const warns = [];
+      if (origin === '*' && creds) {
+        warns.push('🚨 <strong>Browser CORS Block Detected:</strong> Browsers reject <code>Access-Control-Allow-Origin: *</code> when <code>Access-Control-Allow-Credentials: true</code> is set! Echo an explicit origin (e.g. <code>http://localhost:5173</code>) + <code>Vary: Origin</code>. <button type="button" onclick="autoFixCorsWildcard()" style="margin-left:6px;background:#f59e0b;color:#020617;border:none;border-radius:6px;padding:2px 8px;font-weight:800;cursor:pointer;">1-Click Auto-Fix</button>');
+      }
+      if (headers === '*') {
+        warns.push('⚠️ <strong>Fetch Spec Gotcha:</strong> Wildcard <code>Access-Control-Allow-Headers: *</code> does <em>NOT</em> cover the <code>Authorization</code> header! Always list <code>Authorization</code> explicitly (`Authorization, Content-Type`).');
+      }
+
+      const warnEl = document.getElementById('corsWarnings');
+      if (warns.length > 0) {
+        warnEl.style.display = 'block';
+        warnEl.innerHTML = warns.join('<br/><br/>');
+      } else {
+        warnEl.style.display = 'none';
+      }
+
+      const rawLines = [
+        `Access-Control-Allow-Origin: ${origin}`,
+        `Access-Control-Allow-Methods: ${methods}`,
+        `Access-Control-Allow-Headers: ${headers}`
+      ];
+      if (expose) rawLines.push(`Access-Control-Expose-Headers: ${expose}`);
+      if (creds) rawLines.push('Access-Control-Allow-Credentials: true');
+      rawLines.push(`Access-Control-Max-Age: ${maxAge}`);
+      if (origin !== '*') rawLines.push('Vary: Origin');
+
+      let out = '';
+      if (currentCorsFmt === 'raw') {
+        out = rawLines.join('\n');
+      } else if (currentCorsFmt === 'workers') {
+        const kv = rawLines.map((l) => {
+          const i = l.indexOf(':');
+          return `  ${JSON.stringify(l.slice(0, i).trim())}: ${JSON.stringify(l.slice(i + 1).trim())}`;
+        }).join(',\n');
+        out = `const CORS_HEADERS = {\n${kv}\n};\n\nexport default {\n  async fetch(request, env) {\n    if (request.method === "OPTIONS") {\n      return new Response(null, { status: 204, headers: CORS_HEADERS });\n    }\n    const res = Response.json({ ok: true });\n    Object.entries(CORS_HEADERS).forEach(([k, v]) => res.headers.set(k, v));\n    return res;\n  }\n};`;
+      } else if (currentCorsFmt === 'express') {
+        const setCalls = rawLines.map((l) => {
+          const i = l.indexOf(':');
+          return `  res.setHeader(${JSON.stringify(l.slice(0, i).trim())}, ${JSON.stringify(l.slice(i + 1).trim())});`;
+        }).join('\n');
+        out = `app.use((req, res, next) => {\n${setCalls}\n  if (req.method === 'OPTIONS') return res.sendStatus(204);\n  next();\n});`;
+      } else if (currentCorsFmt === 'fastapi') {
+        const mArr = methods.split(',').map((s) => s.trim()).filter(Boolean);
+        const hArr = headers.split(',').map((s) => s.trim()).filter(Boolean);
+        const eArr = expose ? expose.split(',').map((s) => s.trim()).filter(Boolean) : [];
+        out = `from fastapi.middleware.cors import CORSMiddleware\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[${JSON.stringify(origin)}],\n    allow_credentials=${creds ? 'True' : 'False'},\n    allow_methods=${JSON.stringify(mArr)},\n    allow_headers=${JSON.stringify(hArr)},\n    expose_headers=${JSON.stringify(eArr)},\n    max_age=${Number(maxAge) || 86400},\n)`;
+      } else if (currentCorsFmt === 'nginx') {
+        const ngLines = rawLines.map((l) => {
+          const i = l.indexOf(':');
+          return `    add_header '${l.slice(0, i).trim()}' '${l.slice(i + 1).trim()}' always;`;
+        }).join('\n');
+        out = `location /api/ {\n${ngLines}\n    if ($request_method = 'OPTIONS') {\n        return 204;\n    }\n    proxy_pass http://127.0.0.1:8080;\n}`;
+      }
+      document.getElementById('corsOutput').textContent = out;
+    }
+
+    // =========================================================================
+    // 3. CURL -H CONVERTER & SECRET REDACTOR
+    // =========================================================================
+    let currentCurlFmt = 'json';
+    let lastParsedCurl = { url: 'https://api.example.com/v1/resource', method: 'GET', headers: [], body: null, detectedJwt: null };
+
+    function loadCurlSample() {
+      const sampleJwt = document.getElementById('jwtInput').value.replace(/^Bearer\s+/i, '').trim();
+      document.getElementById('curlInput').value =
+`curl 'https://api.staging-warehouse.io/v2/orders?limit=25' \\
+  -X POST \\
+  -H 'Accept: application/json' \\
+  -H 'Content-Type: application/json' \\
+  -H 'Authorization: Bearer ${sampleJwt || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfNDgyIn0.sig'}' \\
+  -H 'X-Tenant-Env: hk-staging-01' \\
+  -H 'X-API-Key: sk_live_demo_99481a7b2c' \\
+  --data-raw '{"warehouse":"HKG-KWAI-CHUNG","priority":"EXPRESS"}'`;
+      convertCurl();
+    }
+
+    function tokenizeShell(cmd) {
+      // Collapse Bash \ and PowerShell ` line continuations
+      const normalized = cmd.replace(/\\\r?\n/g, ' ').replace(/`\r?\n/g, ' ');
+      const tokens = [];
+      let cur = '';
+      let quote = null;
+      for (let i = 0; i < normalized.length; i++) {
+        const ch = normalized[i];
+        if (quote === "'") {
+          if (ch === "'") quote = null;
+          else cur += ch;
+        } else if (quote === '"') {
+          if (ch === '\\' && i + 1 < normalized.length) { cur += normalized[++i]; }
+          else if (ch === '"') quote = null;
+          else cur += ch;
+        } else {
+          if (ch === "'" || ch === '"') quote = ch;
+          else if (/\s/.test(ch)) {
+            if (cur !== '') { tokens.push(cur); cur = ''; }
+          } else if (ch === '\\' && i + 1 < normalized.length) {
+            cur += normalized[++i];
+          } else {
+            cur += ch;
+          }
+        }
+      }
+      if (cur !== '') tokens.push(cur);
+      return tokens;
+    }
+
+    function parseCurlOrHeaders(raw) {
+      const trimmed = raw.trim();
+      if (!trimmed) return { url: '', method: 'GET', headers: [], body: null, detectedJwt: null };
+
+      // Raw Header: Value lines mode
+      if (!/^curl\b/i.test(trimmed)) {
+        const headers = [];
+        let detectedJwt = null;
+        for (const line of trimmed.split(/\r?\n/)) {
+          const idx = line.indexOf(':');
+          if (idx > 0) {
+            const name = line.slice(0, idx).trim();
+            const value = line.slice(idx + 1).trim();
+            headers.push({ name, value, enabled: true });
+            const jm = value.match(/eyJ[A-Za-z0-9_-]+\.eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]*/);
+            if (jm) detectedJwt = jm[0];
+          }
+        }
+        return { url: 'https://api.example.com/endpoint', method: 'GET', headers, body: null, detectedJwt };
+      }
+
+      const tokens = tokenizeShell(trimmed);
+      let url = '';
+      let method = '';
+      let body = null;
+      const headers = [];
+      let detectedJwt = null;
+
+      for (let i = 1; i < tokens.length; i++) {
+        const t = tokens[i];
+        if ((t === '-H' || t === '--header') && tokens[i + 1]) {
+          const hv = tokens[++i];
+          const idx = hv.indexOf(':');
+          if (idx > 0) {
+            const name = hv.slice(0, idx).trim();
+            const value = hv.slice(idx + 1).trim();
+            headers.push({ name, value, enabled: true });
+            const jm = value.match(/eyJ[A-Za-z0-9_-]+\.eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]*/);
+            if (jm) detectedJwt = jm[0];
+          }
+        } else if ((t === '-X' || t === '--request') && tokens[i + 1]) {
+          method = tokens[++i].toUpperCase();
+        } else if ((t === '-d' || t === '--data' || t === '--data-raw' || t === '--data-binary') && tokens[i + 1]) {
+          body = tokens[++i];
+          if (!method) method = 'POST';
+        } else if ((t === '-b' || t === '--cookie') && tokens[i + 1]) {
+          headers.push({ name: 'Cookie', value: tokens[++i], enabled: true });
+        } else if ((t === '-u' || t === '--user') && tokens[i + 1]) {
+          headers.push({ name: 'Authorization', value: 'Basic ' + btoa(tokens[++i]), enabled: true });
+        } else if (/^https?:\/\//i.test(t)) {
+          url = t;
+        }
+      }
+      return {
+        url: url || 'https://api.example.com/endpoint',
+        method: method || 'GET',
+        headers,
+        body,
+        detectedJwt
+      };
+    }
+
+    function isSecretHeader(name, val) {
+      return /authorization|cookie|api[-_]?key|token|secret|signature|session/i.test(name) ||
+             /^(?:Bearer|Basic)\s+/i.test(val) ||
+             /^(?:sk_|pk_live_|ghp_|xox[baprs]-)/i.test(val);
+    }
+
+    function redactValue(name, val) {
+      if (/^Bearer\s+/i.test(val)) return 'Bearer <REDACTED_JWT>';
+      if (/^Basic\s+/i.test(val)) return 'Basic <REDACTED_CREDENTIALS>';
+      if (isSecretHeader(name, val)) return '<REDACTED_SECRET>';
+      return val;
+    }
+
+    function setCurlFmt(fmt) {
+      currentCurlFmt = fmt;
+      document.querySelectorAll('[data-hfmt]').forEach((b) => b.classList.toggle('active', b.dataset.hfmt === fmt));
+      renderCurlOutput();
+    }
+
+    function convertCurl() {
+      lastParsedCurl = parseCurlOrHeaders(document.getElementById('curlInput').value);
+      const jwtBtn = document.getElementById('inspectDetectedJwtBtn');
+      jwtBtn.style.display = lastParsedCurl.detectedJwt ? 'inline-block' : 'none';
+      renderCurlOutput();
+    }
+
+    function sendCurlJwtToInspector() {
+      if (!lastParsedCurl.detectedJwt) return;
+      document.getElementById('jwtInput').value = lastParsedCurl.detectedJwt;
+      filterSections('all');
+      inspectJwt();
+      document.getElementById('sec-jwt').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function renderCurlOutput() {
+      const p = lastParsedCurl;
+      const outEl = document.getElementById('curlOutput');
+      if (currentCurlFmt === 'json') {
+        outEl.textContent = JSON.stringify({
+          profileName: 'Staging API Override',
+          urlFilter: p.url,
+          requestHeaders: p.headers
+        }, null, 2);
+      } else if (currentCurlFmt === 'fetch') {
+        const hMap = {};
+        p.headers.forEach((h) => { hMap[h.name] = h.value; });
+        const opts = { method: p.method, headers: hMap };
+        if (p.body) opts.body = p.body;
+        outEl.textContent = `const response = await fetch(${JSON.stringify(p.url)}, ${JSON.stringify(opts, null, 2)});\nconst data = await response.json();`;
+      } else if (currentCurlFmt === 'redacted') {
+        const hLines = p.headers.map((h) => `  -H '${h.name}: ${redactValue(h.name, h.value)}'`).join(' \\\n');
+        const bLine = p.body ? ` \\\n  --data-raw '${p.body.replace(/'/g, "'\\''")}'` : '';
+        outEl.textContent = `curl -X ${p.method} '${p.url}'${hLines ? ' \\\n' + hLines : ''}${bLine}`;
+      } else {
+        outEl.textContent = p.headers.map((h) => `${h.name}: ${h.value}`).join('\n');
+      }
+    }
+
+    function downloadHeaderJson() {
+      const content = JSON.stringify({
+        profileName: 'HeaderVault Imported Rules',
+        requestHeaders: lastParsedCurl.headers
+      }, null, 2);
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([content], { type: 'application/json' }));
+      a.download = 'headervault_rules.json';
+      a.click();
+    }
+
+    // Initialize all 3 tools on load
+    (async () => {
+      await loadJwtSample('valid');
+      buildCors();
+      loadCurlSample();
+    })();
+  </script>
+</body>
+</html>

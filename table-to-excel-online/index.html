@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online HTML &amp; Accounting Table to Excel CSV, TSV, Markdown &amp; JSON Converter — SheetSnap Web Lab</title>
+  <meta name="description" content="Free 100% browser-local converter for messy HTML tables, React ARIA role='grid' dashboards, accounting negatives ($450.00), and leading-zero SKUs into clean UTF-8 BOM Excel CSV, TSV, Markdown, and typed JSON. Zero server upload." />
+  <meta name="keywords" content="html table to excel csv online, convert accounting table to excel, preserve leading zeros csv excel, colspan rowspan table to csv, aria role grid to csv, table to markdown json converter, shopify csv fixer, SheetSnap" />
+  <link rel="canonical" href="https://holok1815-s-04.github.io/engineering-demos/table-to-excel-online/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Instant Messy HTML / Accounting Table → Clean Excel CSV, Markdown &amp; JSON Converter" />
+  <meta property="og:description" content="Fix Excel 'Number Stored as Text', accounting negatives ($450.00), colspan/rowspan headers, and leading-zero SKUs (004821) 100% offline in your browser." />
+  <meta property="og:url" content="https://holok1815-s-04.github.io/engineering-demos/table-to-excel-online/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Table to Excel CSV, Markdown & JSON Online Converter (SheetSnap Engine)",
+        "url": "https://holok1815-s-04.github.io/engineering-demos/table-to-excel-online/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any (100% Client-Side Browser)",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Convert messy HTML tables, ARIA role=grid dashboards, accounting parentheses negatives, and e-commerce SKU tables into clean UTF-8 BOM Excel CSV, TSV, Markdown, and typed JSON with zero server uploads."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does Excel =SUM() return 0 after exporting web tables to CSV?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Web dashboards embed currency symbols ($1,240.50, HK$288), non-breaking spaces, and accounting negative parentheses ($450.00) that Excel treats as text strings. This converter normalizes accounting numbers into pure signed decimals (-450.00) while keeping leading-zero SKUs intact."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I keep leading zeros in SKUs, ZIP codes, and 15-digit tracking numbers in Excel CSV?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Enable 'Excel Leading-Zero & Waybill Formula Guard' before downloading CSV to wrap leading-zero codes (004821) and long barcodes as =\"004821\", or install the SheetSnap Chrome Extension to export native typed binary .xlsx workbooks directly."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #070d19;
+      --surface: #0f172a;
+      --card: #162033;
+      --border: #293850;
+      --primary: #38bdf8;
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.12);
+      --rose: #fb7185;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans HK", "Microsoft JhengHei", sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.55; }
+    a { color: var(--primary); }
+    .topbar {
+      background: #020617;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      font-size: 13px;
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-weight: 600; }
+    .nav-links a:hover { color: var(--text); }
+    .container { max-width: 1240px; margin: 0 auto; padding: 24px 20px 64px; }
+
+    /* Hero & SheetSnap Chrome Extension Banner */
+    .cws-banner {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18) 0%, rgba(56, 189, 248, 0.14) 100%);
+      border: 1.5px solid rgba(16, 185, 129, 0.55);
+      border-radius: 16px;
+      padding: 18px 22px;
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+    }
+    .cws-banner-left { max-width: 790px; }
+    .cws-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.22);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.2px;
+      text-transform: uppercase;
+    }
+    .cws-title { margin: 8px 0 4px; font-size: 18.5px; font-weight: 800; color: #fff; }
+    .cws-desc { margin: 0; font-size: 13.5px; color: #cbd5e1; }
+    .btn-cws {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--emerald);
+      color: #022c22;
+      font-weight: 900;
+      font-size: 14px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
+      transition: transform 0.12s, filter 0.12s;
+    }
+    .btn-cws:hover { transform: translateY(-1px); filter: brightness(1.07); }
+
+    h1 { font-size: 28px; font-weight: 900; letter-spacing: -0.5px; margin: 0 0 8px; }
+    .lead { color: var(--muted); font-size: 15px; max-width: 920px; margin: 0 0 20px; }
+
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .trust-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .workbench {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 960px) { .workbench { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+    }
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .panel-title { font-size: 15.5px; font-weight: 800; margin: 0; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+    .chip-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .chip-btn:hover { border-color: var(--primary); background: #1e293b; }
+
+    textarea#rawInput {
+      width: 100%;
+      height: 280px;
+      background: #020617;
+      color: #e2e8f0;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      resize: vertical;
+      outline: none;
+    }
+    textarea#rawInput:focus { border-color: var(--primary); }
+
+    .opts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 14px;
+      margin-top: 12px;
+      padding: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 12.5px;
+    }
+    @media (max-width: 560px) { .opts-grid { grid-template-columns: 1fr; } }
+    .opt-item { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; color: #e2e8f0; }
+    .opt-item input { margin-top: 3px; accent-color: var(--emerald); }
+
+    .stats-bar {
+      background: var(--emerald-soft);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #a7f3d0;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .sum-bar {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #bae6fd;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      margin-bottom: 12px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+
+    .out-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .out-tab {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .out-tab.active { background: var(--primary); color: #020617; border-color: var(--primary); }
+
+    .action-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--emerald); color: #022c22; }
+    .btn-sky { background: var(--primary); color: #020617; }
+    .btn-ghost { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .btn:hover { filter: brightness(1.08); }
+
+    .table-wrap {
+      max-height: 310px;
+      overflow: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #020617;
+    }
+    table.preview-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    table.preview-tbl th {
+      position: sticky;
+      top: 0;
+      background: #1e293b;
+      color: #f8fafc;
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    table.preview-tbl td {
+      padding: 7px 10px;
+      border-bottom: 1px solid #1e293b;
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+    table.preview-tbl td.cell-num { color: #6ee7b7; text-align: right; font-family: ui-monospace, Consolas, monospace; }
+    table.preview-tbl td.cell-neg { color: var(--rose); text-align: right; font-family: ui-monospace, Consolas, monospace; font-weight: 700; }
+    table.preview-tbl td.cell-sku { color: #fde68a; font-family: ui-monospace, Consolas, monospace; }
+    .type-tag {
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      margin-left: 5px;
+      font-weight: 700;
+      opacity: 0.85;
+    }
+    .tag-sku { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+
+    pre#codeOutput {
+      background: #020617;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin: 0;
+      max-height: 310px;
+      overflow: auto;
+      font-size: 12.5px;
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      white-space: pre;
+    }
+
+    /* High-Ticket Done-For-You Rescue Section */
+    .rescue-banner {
+      margin-top: 26px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14) 0%, rgba(15, 23, 42, 0.96) 100%);
+      border: 1.5px solid rgba(245, 158, 11, 0.5);
+      border-radius: 16px;
+      padding: 22px 24px;
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    @media (max-width: 860px) { .rescue-banner { grid-template-columns: 1fr; } }
+    .rescue-pill {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.2);
+      color: #fcd34d;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .rescue-price {
+      font-size: 26px;
+      font-weight: 900;
+      color: #fbbf24;
+      margin: 4px 0 8px;
+    }
+    .rescue-actions {
+      background: rgba(2, 6, 23, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .btn-amber {
+      background: var(--amber);
+      color: #020617;
+      width: 100%;
+      justify-content: center;
+      padding: 12px 16px;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .seo-grid {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .seo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .seo-card h3 { margin: 0 0 8px; font-size: 15.5px; color: #f8fafc; }
+    .seo-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div style="font-weight:800;color:#f8fafc;">
+        📊 SheetSnap Web Lab <span style="color:var(--muted);font-weight:500;">by Ming Ho Wu</span>
+      </div>
+      <div class="nav-links">
+        <a href="../">← All Engineering Demos</a>
+        <a href="../cors-header-jwt-debugger/">🔒 CORS &amp; JWT Offline Debugger</a>
+        <a href="../csv-freight-rescue/">📦 12h CSV &amp; Freight Rescue</a>
+        <a href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener">✈️ TripSnap HK PWA ↗</a>
+        <a href="https://chromewebstore.google.com/detail/mhbggdcookdbjlhhphlhbabpbekmnaig" target="_blank" rel="noopener" style="color:#6ee7b7;font-weight:800;">🧩 SheetSnap Chrome Extension ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- TOP CONVERSION BANNER: OFFICIAL CHROME WEB STORE -->
+    <section class="cws-banner" aria-label="SheetSnap Official Chrome Extension">
+      <div class="cws-banner-left">
+        <span class="cws-pill">✓ Official Chrome Web Store · Manifest V3 · Zero Cloud Upload</span>
+        <div class="cws-title">Tired of copying &amp; pasting messy HTML tables manually? Get the 1-Click Chrome Extension — SheetSnap</div>
+        <p class="cws-desc">
+          Extract any live ERP <code>&lt;table&gt;</code>, merged <code>colspan/rowspan</code> report, or modern React <code>div[role="grid"]</code> straight from your browser in 1 click. Unlimited free CSV/TSV rows forever — plus native typed <code>.xlsx</code> &amp; multi-page batch merging in Pro.
+        </p>
+      </div>
+      <div>
+        <a class="btn-cws" href="https://chromewebstore.google.com/detail/mhbggdcookdbjlhhphlhbabpbekmnaig" target="_blank" rel="noopener">
+          🧩 Add SheetSnap to Chrome — Free ↗
+        </a>
+      </div>
+    </section>
+
+    <h1>Messy HTML, Accounting &amp; E-Commerce Table → Clean Excel CSV / Markdown / JSON</h1>
+    <p class="lead">
+      Paste any raw HTML <code>&lt;table&gt;</code>, React ARIA <code>role="grid"</code> markup, or Ctrl+V copy-paste straight from an ERP, invoice, or Shopify product sheet. Automatically fixes <strong>Excel "Number Stored as Text"</strong> bugs (<code>"$1,240.50"</code> &amp; accounting negatives <code>"($450.00)"</code>) while protecting <strong>leading-zero SKUs, ZIP codes &amp; 15-digit carrier waybills</strong> (<code>"004821"</code>).
+    </p>
+
+    <div class="trust-strip">
+      <span class="trust-chip">🔒 100% Client-Side JS (Financial Data Never Leaves Your Browser)</span>
+      <span class="trust-chip">🧮 Auto-Fixes Accounting ($450.00) → -450.00 for Excel =SUM()</span>
+      <span class="trust-chip">🏷️ Protects Leading-Zero SKUs &amp; Barcodes (004821)</span>
+      <span class="trust-chip">🌏 UTF-8 BOM Included (Zero Garbled Chinese / CJK in Excel)</span>
+    </div>
+
+    <div class="workbench">
+      <!-- LEFT: INPUT & OPTIONS -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">1. Paste Table (Ctrl+V from Webpage, HTML, ARIA Grid, or TSV/CSV)</h2>
+          <select id="tableSelector" style="display:none;background:#020617;color:#fff;border:1px solid var(--border);border-radius:8px;padding:4px 8px;font-size:12px;" onchange="runConvert()"></select>
+        </div>
+
+        <div class="preset-row">
+          <button class="chip-btn" type="button" onclick="loadPreset('accounting')">🧾 Sample: ERP Accounting (colspan + ($450.00) + 004821 SKU)</button>
+          <button class="chip-btn" type="button" onclick="loadPreset('ariagrid')">⚛️ Sample: React ARIA role="grid"</button>
+          <button class="chip-btn" type="button" onclick="loadPreset('shopify')">🛍️ Sample: Messy Shopify / Carrier TSV</button>
+          <button class="chip-btn" type="button" onclick="clearInput()">🗑️ Clear</button>
+        </div>
+
+        <textarea id="rawInput" spellcheck="false" aria-label="Paste messy HTML table, ARIA grid, TSV, CSV, or Markdown table" oninput="onInputChanged()"></textarea>
+        <div id="pasteNotice" style="display:none;margin-top:6px;font-size:12px;color:#6ee7b7;font-weight:700;">
+          ✨ Rich clipboard HTML table detected &amp; captured automatically!
+        </div>
+
+        <div class="opts-grid">
+          <label class="opt-item">
+            <input type="checkbox" id="optCurrency" checked onchange="runConvert()" />
+            <span><strong>Fix Currencies &amp; Accounting Negatives</strong><br/><small style="color:var(--muted)"><code>"$1,240.50"</code> → <code>1240.5</code> · <code>"($450.00)"</code> → <code>-450</code></small></span>
+          </label>
+          <label class="opt-item">
+            <input type="checkbox" id="optSku" checked onchange="runConvert()" />
+            <span><strong>Protect Leading-Zero SKUs &amp; Barcodes</strong><br/><small style="color:var(--muted)">Keeps <code>004821</code>, ZIPs &amp; 12+ digit waybills as text</small></span>
+          </label>
+          <label class="opt-item">
+            <input type="checkbox" id="optSpan" checked onchange="runConvert()" />
+            <span><strong>Expand <code>colspan</code> / <code>rowspan</code> Headers</strong><br/><small style="color:var(--muted)">Unmerges multi-column HTML cells cleanly</small></span>
+          </label>
+          <label class="opt-item">
+            <input type="checkbox" id="optExcelFormulaGuard" onchange="runConvert()" />
+            <span><strong>Excel CSV Formula Guard (<code>="004821"</code>)</strong><br/><small style="color:var(--muted)">Stops Excel double-click from stripping <code>00..</code></small></span>
+          </label>
+          <label class="opt-item">
+            <input type="checkbox" id="optRichPaste" checked />
+            <span><strong>Smart Rich Ctrl+V Clipboard Capture</strong><br/><small style="color:var(--muted)">Reads hidden HTML table when pasting from sites</small></span>
+          </label>
+          <label class="opt-item">
+            <input type="checkbox" id="optFirstRowHeader" checked onchange="runConvert()" />
+            <span><strong>Treat Row 1 as Column Headers</strong><br/><small style="color:var(--muted)">Used for JSON keys &amp; Markdown alignment</small></span>
+          </label>
+        </div>
+      </section>
+
+      <!-- RIGHT: LIVE PREVIEW & EXPORT -->
+      <section class="panel">
+        <div class="stats-bar" id="statsBar">
+          <span>Ready to convert...</span>
+          <span id="statsBadges"></span>
+        </div>
+        <div class="sum-bar" id="sumBar">Column =SUM() verification will appear here...</div>
+
+        <div class="out-tabs" role="tablist">
+          <button class="out-tab active" type="button" data-fmt="preview" onclick="setOutFmt('preview')">👁️ Typed Grid Preview</button>
+          <button class="out-tab" type="button" data-fmt="csv" onclick="setOutFmt('csv')">📗 Excel CSV (UTF-8 BOM)</button>
+          <button class="out-tab" type="button" data-fmt="tsv" onclick="setOutFmt('tsv')">📋 Excel Direct Paste (TSV)</button>
+          <button class="out-tab" type="button" data-fmt="md" onclick="setOutFmt('md')">📝 Markdown Table</button>
+          <button class="out-tab" type="button" data-fmt="json" onclick="setOutFmt('json')">{ } Typed JSON</button>
+        </div>
+
+        <div class="action-bar">
+          <button class="btn btn-primary" type="button" onclick="downloadCsv()">⬇ Download Excel .CSV (UTF-8 BOM)</button>
+          <button class="btn btn-sky" type="button" onclick="copyFormat('tsv', this)">📋 1-Click Copy for Excel / Sheets (TSV)</button>
+          <button class="btn btn-ghost" type="button" onclick="copyCurrentOutput(this)">📄 Copy Current Tab</button>
+          <button class="btn btn-ghost" type="button" onclick="downloadJson()">⬇ .JSON</button>
+        </div>
+
+        <div id="previewContainer" class="table-wrap"></div>
+        <pre id="codeOutput" style="display:none;"></pre>
+
+        <div style="margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(16,185,129,0.09);border:1px solid rgba(16,185,129,0.35);font-size:12.5px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div>
+            <strong style="color:#6ee7b7;">⚡ Need native binary <code>.xlsx</code> workbooks + multi-page paginated table merging?</strong><br/>
+            <span style="color:#cbd5e1;">Install <strong>SheetSnap</strong> from the Official Chrome Web Store — <code>activeTab</code> only, no row caps, zero telemetry.</span>
+          </div>
+          <a href="https://chromewebstore.google.com/detail/mhbggdcookdbjlhhphlhbabpbekmnaig" target="_blank" rel="noopener" style="background:var(--emerald);color:#022c22;padding:8px 14px;border-radius:9px;font-weight:800;text-decoration:none;white-space:nowrap;">Get SheetSnap on Chrome ↗</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- HIGH-TICKET DONE-FOR-YOU SERVICE CTA: HK$480 / US$65 -->
+    <section class="rescue-banner" aria-label="12-Hour Messy Shopify WooCommerce CSV and Carrier Invoice Rescue Service">
+      <div>
+        <span class="rescue-pill">🛠️ Done-For-You Data Engineering · 12-Hour Turnaround · Zero Store Admin Login Needed</span>
+        <h2 style="margin:4px 0 6px;font-size:21px;">Messy 10,000-Row Shopify / WooCommerce CSV Import Failing? Or Carrier Freight Invoices Overcharging You?</h2>
+        <p style="margin:0 0 10px;font-size:14px;color:#cbd5e1;">
+          Don't burn a full weekend fighting broken multi-variant handles, garbled Big5/UTF-8 Chinese characters, multiline HTML description breaks, or reconciling SF Express / DHL / FedEx monthly weight-tier surcharges against store orders.
+        </p>
+        <ul style="margin:0;padding-left:18px;font-size:13.5px;color:#e2e8f0;">
+          <li><strong>Track A — E-Commerce Product CSV Rescue:</strong> Clean &amp; validate Shopify / Shopline / WooCommerce product &amp; variant CSVs so they import with zero errors.</li>
+          <li><strong>Track B — Carrier Freight Invoice × Order Audit:</strong> Automated waybill matching to flag duplicate billing, ghost tracking numbers &amp; weight-tier overcharges.</li>
+          <li><strong>網店 CSV 報錯急救 ＆ 順豐／跨境物流月結對帳：</strong>免費先試修頭 5 行樣本，支援<strong>香港 FPS 轉數快</strong>或 <strong>Stripe</strong>，收齊檔案後 12 小時極速交付！</li>
+        </ul>
+      </div>
+      <div class="rescue-actions">
+        <div style="font-size:12.5px;color:var(--muted);font-weight:700;">FLAT-RATE TURNKEY SERVICE (單次明碼實價)</div>
+        <div class="rescue-price">HK$480 <span style="font-size:16px;color:#e2e8f0;font-weight:700;">/ US$65</span> <small style="font-size:12.5px;color:var(--muted);font-weight:600;">per batch · 12h delivery</small></div>
+        <a class="btn btn-amber" href="../csv-freight-rescue/">
+          📦 View 12-Hour CSV &amp; Freight Rescue Details →
+        </a>
+        <a class="btn btn-ghost" style="width:100%;justify-content:center;" href="mailto:holok1411@gmail.com?subject=12-Hour%20CSV%20%2F%20Carrier%20Invoice%20Rescue%20(HK%24480%20%2F%20US%2465)&body=Hi%20Ming%20Ho%2C%0A%0AI%20need%20help%20with%3A%20%5BShopify%2FWooCommerce%20CSV%20Import%20OR%20Carrier%20Invoice%20Reconciliation%5D%0AApproximate%20row%20count%3A%20%0A%0A(Attach%20or%20paste%20first%205%20sample%20rows%20for%20a%20free%20preview%20fix)">
+          ✉️ Email 5 Sample Rows for Free Preview Fix
+        </a>
+      </div>
+    </section>
+
+    <!-- SEO & USE-CASE KNOWLEDGE CARDS -->
+    <section class="seo-grid">
+      <article class="seo-card">
+        <h3>Why Excel <code>=SUM()</code> Returns <code>0</code> on Web Exports</h3>
+        <p>ERP portals and SaaS dashboards format numbers with currency prefixes (<code>$1,240.50</code>, <code>HK$ 288.0</code>), non-breaking spaces (<code>&amp;nbsp;</code>), and accounting parentheses (<code>($450.00)</code>). Our parser strips formatting artifacts into clean IEEE decimals while leaving real text untouched.</p>
+      </article>
+      <article class="seo-card">
+        <h3>Leading-Zero SKU &amp; 15-Digit Waybill Protection</h3>
+        <p>Naive CSV converters turn SKU <code>004821</code> into <code>4821</code> and corrupt 15-digit carrier waybills or EAN barcodes into <code>1.23457E+14</code>. Toggle <em>Excel CSV Formula Guard</em> above or use <a href="https://chromewebstore.google.com/detail/mhbggdcookdbjlhhphlhbabpbekmnaig" target="_blank" rel="noopener">SheetSnap Chrome Extension</a> to preserve exact identifier strings.</p>
+      </article>
+      <article class="seo-card">
+        <h3>Modern React <code>div[role="grid"]</code> &amp; Merged Headers</h3>
+        <p>Modern SaaS tools (Airtable-style views, AG Grid, MUI DataGrid) don't even render <code>&lt;table&gt;</code> tags. Paste any <code>role="grid"</code> DOM snippet here — or click SheetSnap directly on the live dashboard — to flatten <code>colspan</code>, <code>rowspan</code>, and ARIA grid cells cleanly.</p>
+      </article>
+    </section>
+
+    <footer>
+      <div>
+        © 2026 Ming Ho Wu (<a href="https://github.com/holok1815-S-04" target="_blank" rel="noopener">@holok1815-S-04</a>) · 100% Zero-Backend Browser Tool
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;">
+        <a href="../">Interactive CAD / VBA / WCAG / MCP Hub</a>
+        <a href="https://chromewebstore.google.com/detail/mhbggdcookdbjlhhphlhbabpbekmnaig" target="_blank" rel="noopener">SheetSnap (Chrome Web Store)</a>
+        <a href="https://chromewebstore.google.com/detail/mekgfdmfeecjffojgdpiogmdhdgbphfn" target="_blank" rel="noopener">HeaderVault (Chrome Web Store)</a>
+        <a href="../cors-header-jwt-debugger/">CORS &amp; JWT Debugger</a>
+        <a href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener">TripSnap HK PWA</a>
+        <a href="https://holok.gumroad.com/l/eakxjv" target="_blank" rel="noopener">OpenAPI→MCP Kit (LAUNCH30)</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const PRESETS = {
+      accounting: `<table class="erp-ledger">
+  <thead>
+    <tr>
+      <th rowspan="2">SKU / Barcode</th>
+      <th rowspan="2">Product &amp; Region</th>
+      <th rowspan="2">Dest ZIP</th>
+      <th colspan="3">Q4 Settlement (USD)</th>
+    </tr>
+    <tr>
+      <th>Gross Sales</th>
+      <th>Refunds / Chargebacks</th>
+      <th>Net Payout</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>004821</td>
+      <td>CNC 6061 Aluminum Enclosure</td>
+      <td>07030</td>
+      <td>$4,280.50</td>
+      <td>($450.00)</td>
+      <td>$3,830.50</td>
+    </tr>
+    <tr>
+      <td>000915</td>
+      <td>Laser-Cut SUS304 Mounting Bracket</td>
+      <td>02115</td>
+      <td>$1,920.00</td>
+      <td>($125.75)</td>
+      <td>$1,794.25</td>
+    </tr>
+    <tr>
+      <td>885019283746512</td>
+      <td>Industrial RS485 Gateway Kit</td>
+      <td>08540</td>
+      <td>$6,450.00</td>
+      <td>$0.00</td>
+      <td>$6,450.00</td>
+    </tr>
+    <tr>
+      <td>007340</td>
+      <td> USB-C Isolated Debugger (Promo Return) </td>
+      <td>01801</td>
+      <td>$310.00</td>
+      <td>($395.00)</td>
+      <td>($85.00)</td>
+    </tr>
+  </tbody>
+</table>`,
+      ariagrid: `<div role="grid" aria-label="SaaS Revenue Cohort Grid">
+  <div role="row">
+    <div role="columnheader">Tenant ID</div>
+    <div role="columnheader">Account Name</div>
+    <div role="columnheader">MRR</div>
+    <div role="columnheader">Adjustment</div>
+    <div role="columnheader">Waybill Ref</div>
+  </div>
+  <div role="row">
+    <div role="gridcell">00194</div>
+    <div role="gridcell">Kowloon Precision Ltd.</div>
+    <div role="gridcell">HK$ 12,800.00</div>
+    <div role="gridcell">(HK$ 640.00)</div>
+    <div role="gridcell">00852987654321</div>
+  </div>
+  <div role="row">
+    <div role="gridcell">00208</div>
+    <div role="gridcell">Harbour Logistics Group</div>
+    <div role="gridcell">HK$ 8,450.50</div>
+    <div role="gridcell">HK$ 0.00</div>
+    <div role="gridcell">00852123498765</div>
+  </div>
+</div>`,
+      shopify: `SKU\tTitle\tPostal_Zone\tUnit_Price\tCarrier_Surcharge\tWaybill_No
+00318\t手工奶油曲奇禮盒 (24入企業版)\t00852\tHK$ 520.00\t(HK$ 38.50)\t852001928374655
+00319\t宇治抹茶蝴蝶酥禮盒\t00852\tHK$ 368.00\t(HK$ 24.00)\t852001928374901
+00402\t聖誕限定松露朱古力禮盒\t07030\t$68.90\t($6.50)\t9400111899223456789`
+    };
+
+    let currentFmt = 'preview';
+    let lastState = { headers: [], rows: [], csv: '', tsv: '', md: '', json: '[]' };
+
+    // Intercept rich HTML paste from web dashboards when enabled
+    document.getElementById('rawInput').addEventListener('paste', (e) => {
+      if (!document.getElementById('optRichPaste').checked) return;
+      const cd = e.clipboardData || window.clipboardData;
+      if (!cd) return;
+      const html = cd.getData('text/html') || '';
+      const plain = cd.getData('text/plain') || '';
+      // If clipboard has an actual HTML table / ARIA grid and plain text isn't already HTML source
+      if ((/<table[\s>]/i.test(html) || /role=["'](?:grid|table)["']/i.test(html)) && !/^\s*<(?:table|div|!doctype|html)/i.test(plain)) {
+        e.preventDefault();
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const target = doc.querySelector('table, [role="grid"], [role="table"]');
+        if (target) {
+          document.getElementById('rawInput').value = target.outerHTML;
+          const notice = document.getElementById('pasteNotice');
+          notice.style.display = 'block';
+          setTimeout(() => { notice.style.display = 'none'; }, 4000);
+          onInputChanged();
+        }
+      }
+    });
+
+    function loadPreset(key) {
+      document.getElementById('rawInput').value = PRESETS[key] || PRESETS.accounting;
+      onInputChanged();
+    }
+
+    function clearInput() {
+      document.getElementById('rawInput').value = '';
+      onInputChanged();
+    }
+
+    function onInputChanged() {
+      const raw = document.getElementById('rawInput').value;
+      const sel = document.getElementById('tableSelector');
+      if (/<table[\s>]/i.test(raw)) {
+        const doc = new DOMParser().parseFromString(raw, 'text/html');
+        const tables = Array.from(doc.querySelectorAll('table'));
+        if (tables.length > 1) {
+          const prev = Number(sel.value || 0);
+          sel.innerHTML = tables.map((t, i) => {
+            const rCount = t.querySelectorAll('tr').length;
+            return `<option value="${i}">Table #${i + 1} (${rCount} rows)</option>`;
+          }).join('');
+          sel.value = String(prev < tables.length ? prev : 0);
+          sel.style.display = 'inline-block';
+        } else {
+          sel.style.display = 'none';
+          sel.value = '0';
+        }
+      } else {
+        sel.style.display = 'none';
+      }
+      runConvert();
+    }
+
+    function cleanWhitespace(s) {
+      return String(s == null ? '' : s)
+        .replace(/[\u200B-\u200D\uFEFF]/g, '')
+        .replace(/\u00A0/g, ' ')
+        .replace(/\r\n|\r|\n/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function parseHtmlTableElement(tableEl, expandSpan) {
+      const trList = Array.from(tableEl.querySelectorAll('tr'));
+      const grid = [];
+      for (let r = 0; r < trList.length; r++) {
+        if (!grid[r]) grid[r] = [];
+        const cells = Array.from(trList[r].children).filter((el) => el.tagName === 'TD' || el.tagName === 'TH');
+        let c = 0;
+        for (const cell of cells) {
+          while (grid[r][c] !== undefined) c++;
+          const text = cleanWhitespace(cell.textContent);
+          const colspan = Math.max(1, Math.min(50, parseInt(cell.getAttribute('colspan') || '1', 10) || 1));
+          const rowspan = Math.max(1, Math.min(200, parseInt(cell.getAttribute('rowspan') || '1', 10) || 1));
+          for (let dr = 0; dr < rowspan; dr++) {
+            for (let dc = 0; dc < colspan; dc++) {
+              if (!grid[r + dr]) grid[r + dr] = [];
+              grid[r + dr][c + dc] = (dr === 0 && dc === 0) ? text : (expandSpan ? text : '');
+            }
+          }
+          c += colspan;
+        }
+      }
+      const maxCols = grid.reduce((m, row) => Math.max(m, row ? row.length : 0), 0);
+      return grid
+        .map((row) => Array.from({ length: maxCols }, (_, i) => (row && row[i] !== undefined ? row[i] : '')))
+        .filter((row) => row.some((v) => v !== ''));
+    }
+
+    function parseAriaGridElement(gridEl) {
+      const rowEls = Array.from(gridEl.querySelectorAll('[role="row"]'));
+      const rows = [];
+      for (const rEl of rowEls) {
+        let cellEls = Array.from(rEl.querySelectorAll('[role="columnheader"], [role="rowheader"], [role="gridcell"], [role="cell"]'));
+        if (cellEls.length === 0) cellEls = Array.from(rEl.children);
+        const row = cellEls.map((c) => cleanWhitespace(c.textContent));
+        if (row.some((v) => v !== '')) rows.push(row);
+      }
+      const maxCols = rows.reduce((m, r) => Math.max(m, r.length), 0);
+      return rows.map((r) => Array.from({ length: maxCols }, (_, i) => r[i] || ''));
+    }
+
+    function parseDelimited(text, delimiter) {
+      const rows = [];
+      let row = [];
+      let cur = '';
+      let inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && next === '"') { cur += '"'; i++; }
+          else if (ch === '"') { inQuotes = false; }
+          else { cur += ch; }
+        } else {
+          if (ch === '"' && cur === '') { inQuotes = true; }
+          else if (ch === delimiter) { row.push(cleanWhitespace(cur)); cur = ''; }
+          else if (ch === '\r' && next === '\n') { row.push(cleanWhitespace(cur)); rows.push(row); row = []; cur = ''; i++; }
+          else if (ch === '\n' || ch === '\r') { row.push(cleanWhitespace(cur)); rows.push(row); row = []; cur = ''; }
+          else { cur += ch; }
+        }
+      }
+      if (cur !== '' || row.length > 0) {
+        row.push(cleanWhitespace(cur));
+        rows.push(row);
+      }
+      const nonEmpty = rows.filter((r) => r.some((c) => c !== ''));
+      const maxCols = nonEmpty.reduce((m, r) => Math.max(m, r.length), 0);
+      return nonEmpty.map((r) => Array.from({ length: maxCols }, (_, i) => r[i] || ''));
+    }
+
+    function parseMarkdownTable(text) {
+      const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      const rows = [];
+      for (const line of lines) {
+        if (!line.includes('|')) continue;
+        const stripped = line.replace(/^\|/, '').replace(/\|$/, '');
+        const parts = stripped.split(/(?<!\\)\|/).map((c) => cleanWhitespace(c.replace(/\\\|/g, '|')));
+        if (parts.every((p) => /^:?-{2,}:?$/.test(p) || p === '')) continue;
+        rows.push(parts);
+      }
+      const maxCols = rows.reduce((m, r) => Math.max(m, r.length), 0);
+      return rows.map((r) => Array.from({ length: maxCols }, (_, i) => r[i] || ''));
+    }
+
+    function parseRawMatrix(raw, expandSpan, tableIdx) {
+      const trimmed = raw.trim();
+      if (!trimmed) return [];
+      if (/<table[\s>]/i.test(trimmed) || /<(?:tr|td|th)[\s>]/i.test(trimmed)) {
+        const wrapped = /<table[\s>]/i.test(trimmed) ? trimmed : `<table>${trimmed}</table>`;
+        const doc = new DOMParser().parseFromString(wrapped, 'text/html');
+        const tables = Array.from(doc.querySelectorAll('table'));
+        if (tables.length > 0) {
+          return parseHtmlTableElement(tables[Math.min(tableIdx, tables.length - 1)], expandSpan);
+        }
+      }
+      if (/role=["'](?:grid|table|treegrid)["']/i.test(trimmed) || /role=["']gridcell["']/i.test(trimmed)) {
+        const doc = new DOMParser().parseFromString(trimmed, 'text/html');
+        const g = doc.querySelector('[role="grid"], [role="table"], [role="treegrid"]') || doc.body;
+        const res = parseAriaGridElement(g);
+        if (res.length > 0) return res;
+      }
+      const sampleLines = trimmed.split(/\r?\n/).filter(Boolean).slice(0, 6);
+      if (sampleLines.length >= 2 && sampleLines.every((l) => l.includes('|'))) {
+        const md = parseMarkdownTable(trimmed);
+        if (md.length > 0) return md;
+      }
+      const tabCount = (trimmed.match(/\t/g) || []).length;
+      const commaCount = (trimmed.match(/,/g) || []).length;
+      const semiCount = (trimmed.match(/;/g) || []).length;
+      if (tabCount > 0 && tabCount >= sampleLines.length - 1) return parseDelimited(trimmed, '\t');
+      if (semiCount > commaCount && semiCount >= sampleLines.length) return parseDelimited(trimmed, ';');
+      return parseDelimited(trimmed, ',');
+    }
+
+    function classifyCell(val, opts) {
+      const s = cleanWhitespace(val);
+      if (s === '') return { text: '', jsonVal: '', type: 'empty' };
+
+      // 1. Protect Leading-Zero SKUs/ZIPs (e.g. 004821, 07030) and 12+ digit barcodes/waybills
+      if (opts.protectSku) {
+        if (/^0\d+$/.test(s) || /^\d{12,}$/.test(s)) {
+          return { text: s, jsonVal: s, type: 'sku' };
+        }
+      }
+
+      // 2. Accounting negatives & Currency values: ($450.00), (HK$ 640.00), -$1,240.50, HK$ 520.00, €89.90
+      if (opts.cleanCurrency) {
+        let work = s;
+        let isParenNeg = false;
+        if (/^\(\s*[^)]+\s*\)$/.test(work)) {
+          const inner = work.slice(1, -1).trim();
+          if (/^(?:[A-Z]{0,3}\$|HK\$|US\$|CA\$|AU\$|NT\$|S\$|[€£¥₹₩])?\s*[\d,]+(?:\.\d+)?$/.test(inner)) {
+            isParenNeg = true;
+            work = inner;
+          }
+        }
+        const currMatch = work.match(/^([+-])?\s*(?:(?:[A-Z]{1,3}\$|HK\$|US\$|CA\$|AU\$|NT\$|S\$|USD|HKD|EUR|GBP|[€£¥₹₩])\s*)?([\d,]+(?:\.\d+)?|\.\d+)\s*(?:USD|HKD|EUR|GBP)?$/i);
+        if (currMatch) {
+          const rawDigits = currMatch[2].replace(/,/g, '');
+          // Guard if protectSku is off or if not leading zero integer
+          if (!(opts.protectSku && /^0\d+$/.test(rawDigits)) && !(opts.protectSku && /^\d{12,}$/.test(rawDigits))) {
+            let num = Number(rawDigits);
+            if (!Number.isNaN(num)) {
+              if (currMatch[1] === '-' || isParenNeg) num = -Math.abs(num);
+              const hadCurrencyOrCommaOrParen = isParenNeg || /[$€£¥₹₩,]|USD|HKD|EUR|GBP/i.test(s);
+              const decimals = (rawDigits.split('.')[1] || '').length;
+              const formatted = decimals > 0 ? num.toFixed(decimals) : String(num);
+              return {
+                text: formatted,
+                jsonVal: num,
+                type: num < 0 ? 'neg' : 'num',
+                fixedCurrency: hadCurrencyOrCommaOrParen,
+                fixedNeg: isParenNeg
+              };
+            }
+          }
+        }
+      }
+
+      // Plain signed number
+      if (/^[+-]?(?:[1-9]\d*|0)(?:\.\d+)?$/.test(s)) {
+        if (!(opts.protectSku && /^\d{12,}$/.test(s))) {
+          const n = Number(s);
+          return { text: s, jsonVal: n, type: n < 0 ? 'neg' : 'num' };
+        }
+      }
+
+      return { text: s, jsonVal: s, type: 'text' };
+    }
+
+    function escapeCsvCell(cellObj, formulaGuard) {
+      let v = cellObj.text;
+      if (formulaGuard && cellObj.type === 'sku') {
+        return `="${v.replace(/"/g, '""')}"`;
+      }
+      if (/[",\r\n]/.test(v)) {
+        return `"${v.replace(/"/g, '""')}"`;
+      }
+      return v;
+    }
+
+    function buildMarkdown(headers, typedRows) {
+      const all = [headers, ...typedRows.map((r) => r.map((c) => c.text))];
+      if (all.length === 0) return '';
+      const cols = headers.length;
+      const widths = Array.from({ length: cols }, (_, c) =>
+        Math.max(3, ...all.map((r) => String(r[c] || '').replace(/\|/g, '\\|').length))
+      );
+      const isNumCol = Array.from({ length: cols }, (_, c) => {
+        const nonEmpty = typedRows.map((r) => r[c]).filter((cell) => cell && cell.type !== 'empty');
+        return nonEmpty.length > 0 && nonEmpty.every((cell) => cell.type === 'num' || cell.type === 'neg');
+      });
+      const fmtRow = (arr) => '| ' + arr.map((v, c) => {
+        const safe = String(v || '').replace(/\|/g, '\\|');
+        return isNumCol[c] ? safe.padStart(widths[c], ' ') : safe.padEnd(widths[c], ' ');
+      }).join(' | ') + ' |';
+      const sep = '| ' + widths.map((w, c) => isNumCol[c] ? '-'.repeat(w - 1) + ':' : '-'.repeat(w)).join(' | ') + ' |';
+      return [fmtRow(headers), sep, ...typedRows.map((r) => fmtRow(r.map((c) => c.text)))].join('\n');
+    }
+
+    function deduplicateHeaders(rawHeaders) {
+      const seen = new Map();
+      return rawHeaders.map((h, idx) => {
+        const base = h || `Column_${idx + 1}`;
+        const count = seen.get(base) || 0;
+        seen.set(base, count + 1);
+        return count === 0 ? base : `${base}_${count + 1}`;
+      });
+    }
+
+    function runConvert() {
+      const raw = document.getElementById('rawInput').value;
+      const opts = {
+        cleanCurrency: document.getElementById('optCurrency').checked,
+        protectSku: document.getElementById('optSku').checked,
+        expandSpan: document.getElementById('optSpan').checked,
+        formulaGuard: document.getElementById('optExcelFormulaGuard').checked,
+        firstRowHeader: document.getElementById('optFirstRowHeader').checked
+      };
+      const tableIdx = Number(document.getElementById('tableSelector').value || 0);
+      const matrix = parseRawMatrix(raw, opts.expandSpan, tableIdx);
+
+      if (matrix.length === 0) {
+        document.getElementById('statsBar').innerHTML = '<span>Paste a table on the left to convert immediately.</span><span></span>';
+        document.getElementById('sumBar').textContent = 'No numeric columns detected yet.';
+        document.getElementById('previewContainer').innerHTML = '<div style="padding:24px;color:var(--muted);text-align:center;">Waiting for table input...</div>';
+        document.getElementById('codeOutput').textContent = '';
+        lastState = { headers: [], rows: [], csv: '', tsv: '', md: '', json: '[]' };
+        return;
+      }
+
+      // If 2-row merged thead exists (e.g. Q4 Settlement -> Gross Sales), smart-merge if row 0 & row 1 came from multi-row header
+      let rawHeaders;
+      let bodyMatrix;
+      if (opts.firstRowHeader) {
+        if (matrix.length >= 3 && matrix[0].some((v, idx) => idx > 0 && v === matrix[0][idx - 1]) && matrix[0].some((v, idx) => v === matrix[1][idx])) {
+          rawHeaders = matrix[0].map((h0, idx) => {
+            const h1 = matrix[1][idx] || '';
+            return (h0 && h1 && h0 !== h1) ? `${h0} - ${h1}` : (h1 || h0);
+          });
+          bodyMatrix = matrix.slice(2);
+        } else {
+          rawHeaders = matrix[0];
+          bodyMatrix = matrix.slice(1);
+        }
+      } else {
+        rawHeaders = matrix[0].map((_, i) => `Column_${i + 1}`);
+        bodyMatrix = matrix;
+      }
+
+      const headers = deduplicateHeaders(rawHeaders);
+      let currencyFixed = 0;
+      let negFixed = 0;
+      let skuProtected = 0;
+
+      const typedRows = bodyMatrix.map((r) => r.map((val) => {
+        const c = classifyCell(val, opts);
+        if (c.fixedCurrency) currencyFixed++;
+        if (c.fixedNeg) negFixed++;
+        if (c.type === 'sku') skuProtected++;
+        return c;
+      }));
+
+      // Calculate column =SUM() verification
+      const colSums = [];
+      for (let c = 0; c < headers.length; c++) {
+        let sum = 0;
+        let numCount = 0;
+        for (const r of typedRows) {
+          if (r[c] && (r[c].type === 'num' || r[c].type === 'neg')) {
+            sum += r[c].jsonVal;
+            numCount++;
+          }
+        }
+        if (numCount > 0) {
+          colSums.push(`${headers[c]}: ${sum.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`);
+        }
+      }
+
+      document.getElementById('statsBar').innerHTML =
+        `<span>✓ Parsed ${typedRows.length} data row(s) × ${headers.length} column(s)</span>` +
+        `<span>${currencyFixed} currency cells normalized · ${negFixed} accounting negatives · ${skuProtected} leading-zero/waybill IDs protected</span>`;
+
+      document.getElementById('sumBar').textContent = colSums.length > 0
+        ? `✓ Verified Excel =SUM() Totals →  ${colSums.join('   |   ')}`
+        : 'ℹ️ No numeric columns detected (all columns preserved as clean text).';
+
+      // Build CSV, TSV, Markdown, JSON
+      const csvHeader = headers.map((h) => /[",\r\n]/.test(h) ? `"${h.replace(/"/g, '""')}"` : h).join(',');
+      const csvLines = [csvHeader, ...typedRows.map((r) => r.map((c) => escapeCsvCell(c, opts.formulaGuard)).join(','))];
+      const csv = csvLines.join('\r\n');
+
+      const tsvLines = [headers.join('\t'), ...typedRows.map((r) => r.map((c) => c.text.replace(/\t/g, ' ')).join('\t'))];
+      const tsv = tsvLines.join('\n');
+
+      const md = buildMarkdown(headers, typedRows);
+
+      const jsonArr = typedRows.map((r) => {
+        const obj = {};
+        headers.forEach((h, idx) => { obj[h] = r[idx] ? r[idx].jsonVal : ''; });
+        return obj;
+      });
+      const json = JSON.stringify(jsonArr, null, 2);
+
+      lastState = { headers, rows: typedRows, csv, tsv, md, json };
+      renderOutput();
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderOutput() {
+      const prevEl = document.getElementById('previewContainer');
+      const codeEl = document.getElementById('codeOutput');
+      if (currentFmt === 'preview') {
+        prevEl.style.display = 'block';
+        codeEl.style.display = 'none';
+        if (lastState.headers.length === 0) return;
+        const ths = lastState.headers.map((h) => `<th>${escapeHtml(h)}</th>`).join('');
+        const trs = lastState.rows.map((r) => {
+          const tds = r.map((c) => {
+            if (c.type === 'sku') return `<td class="cell-sku">${escapeHtml(c.text)}<span class="type-tag tag-sku">TEXT ID</span></td>`;
+            if (c.type === 'neg') return `<td class="cell-neg">${escapeHtml(c.text)}</td>`;
+            if (c.type === 'num') return `<td class="cell-num">${escapeHtml(c.text)}</td>`;
+            return `<td>${escapeHtml(c.text)}</td>`;
+          }).join('');
+          return `<tr>${tds}</tr>`;
+        }).join('');
+        prevEl.innerHTML = `<table class="preview-tbl"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>`;
+      } else {
+        prevEl.style.display = 'none';
+        codeEl.style.display = 'block';
+        codeEl.textContent = lastState[currentFmt] || '';
+      }
+    }
+
+    function setOutFmt(fmt) {
+      currentFmt = fmt;
+      document.querySelectorAll('.out-tab').forEach((b) => b.classList.toggle('active', b.dataset.fmt === fmt));
+      renderOutput();
+    }
+
+    function downloadCsv() {
+      if (!lastState.csv) return;
+      // Prepend UTF-8 BOM (\uFEFF) so Microsoft Excel opens Chinese/Unicode & symbols cleanly
+      const blob = new Blob(['\uFEFF' + lastState.csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'sheetsnap_clean_table.csv';
+      a.click();
+    }
+
+    function downloadJson() {
+      if (!lastState.json) return;
+      const blob = new Blob([lastState.json], { type: 'application/json;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'sheetsnap_typed_table.json';
+      a.click();
+    }
+
+    async function copyFormat(fmt, btn) {
+      const text = lastState[fmt] || '';
+      if (!text) return;
+      await navigator.clipboard.writeText(text);
+      const orig = btn.innerHTML;
+      btn.innerHTML = '✓ Copied to Clipboard!';
+      setTimeout(() => { btn.innerHTML = orig; }, 1800);
+    }
+
+    async function copyCurrentOutput(btn) {
+      const fmt = currentFmt === 'preview' ? 'csv' : currentFmt;
+      await copyFormat(fmt, btn);
+    }
+
+    // Boot with rich ERP Accounting table preset
+    loadPreset('accounting');
+  </script>
+</body>
+</html>

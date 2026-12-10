@@ -14,7 +14,13 @@
   </url>
   <url>
     <loc>https://holok1815-s-04.github.io/engineering-demos/meta-ads-cpm-checker/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://holok1815-s-04.github.io/engineering-demos/amazon-book-meta-attribution/</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>

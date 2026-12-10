@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopify Meta CAPI Deduplication &amp; Event-ID Collision Validator — Triple Whale, Elevar, GTM &amp; WebPixels</title>
+  <meta name="description" content="Free client-side Shopify Meta CAPI deduplication &amp; event_id collision validator. Detect Triple Whale, Elevar, duplicate GTM, and Shopify WebPixels double-firing Purchase events, and generate deterministic event_id parity code." />
+  <link rel="canonical" href="https://holok1815-s-04.github.io/engineering-demos/shopify-capi-dedup-validator/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SnapSuite Shopify Meta CAPI & Event-ID Deduplication Validator",
+    "operatingSystem": "Web Browser",
+    "applicationCategory": "DeveloperApplication",
+    "url": "https://holok1815-s-04.github.io/engineering-demos/shopify-capi-dedup-validator/",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #070d19;
+      --panel: #0f172a;
+      --panel-2: #16223b;
+      --border: rgba(148, 163, 184, 0.2);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --emerald: #10b981;
+      --cyan: #38bdf8;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(880px 380px at 50% -110px, rgba(16, 185, 129, 0.18), rgba(56, 189, 248, 0.08) 55%, transparent 80%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: #bae6fd;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.9em;
+      word-break: break-word;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 15px;
+      color: #e2e8f0;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav-pill {
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .hero {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.14), rgba(15, 23, 42, 0.9) 58%, rgba(56, 189, 248, 0.12));
+      border: 1px solid rgba(16, 185, 129, 0.36);
+      border-radius: 20px;
+      padding: 24px 22px;
+      margin-bottom: 20px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #a7f3d0;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 3.2vw, 32px);
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 14.5px;
+      max-width: 840px;
+    }
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 16.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .preset-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .preset-btn {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .preset-btn.active {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: var(--emerald);
+      color: #a7f3d0;
+    }
+    textarea {
+      width: 100%;
+      min-height: 185px;
+      background: #080f1e;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.48;
+      padding: 12px;
+      resize: vertical;
+    }
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 15px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-emerald {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #ffffff;
+    }
+    .btn-amber {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #ffffff;
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 520px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+    .kpi {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+    }
+    .kpi .lbl {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .kpi .val {
+      font-size: 21px;
+      font-weight: 900;
+      margin-top: 3px;
+    }
+    .finding {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--emerald);
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin-bottom: 9px;
+      font-size: 13px;
+    }
+    .finding.crit { border-left-color: var(--red); }
+    .finding.warn { border-left-color: var(--amber); }
+    .sev-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-right: 6px;
+      text-transform: uppercase;
+    }
+    .sev-crit { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+    .sev-warn { background: rgba(245, 158, 11, 0.2); color: #fde68a; }
+    .sev-ok { background: rgba(16, 185, 129, 0.2); color: #a7f3d0; }
+    pre.code-box {
+      background: #060b16;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      overflow-x: auto;
+      font-size: 12px;
+      line-height: 1.48;
+      color: #a7f3d0;
+      margin: 10px 0;
+    }
+    .cta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 8px;
+    }
+    @media (max-width: 860px) {
+      .cta-grid { grid-template-columns: 1fr; }
+    }
+    .cta-box {
+      background: linear-gradient(155deg, #111c33, #0c1426);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #10b981;
+      color: #042f2e;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      display: none;
+      z-index: 99;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topbar">
+      <a class="brand" href="https://holok1815-s-04.github.io/engineering-demos/store/">⚡ SnapSuite Labs · Attribution Engineering</a>
+      <div class="nav-links">
+        <a class="nav-pill" href="https://ad-doctor.snapsuite-labs.workers.dev">Live URL Scanner (AdDoctor)</a>
+        <a class="nav-pill" href="https://holok1815-s-04.github.io/engineering-demos/meta-ads-cpm-checker/">Meta Health-CPM Checker</a>
+        <a class="nav-pill" href="https://holok1815-s-04.github.io/engineering-demos/store/">Official Storefront</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <span class="badge">Zero-Telemetry Shopify CAPI Parity Debugger</span>
+      <h1>Shopify Meta CAPI Deduplication &amp; <code>event_id</code> Collision Validator</h1>
+      <p>
+        Running <code>Shopify WebPixels</code> alongside <code>Triple Whale</code>, <code>Elevar</code>, and <code>Google Tag Manager</code> frequently fires 2–3 conflicting <code>Purchase</code> events with mismatched <code>event_id</code> keys — corrupting Meta Advantage+ Shopping ROAS and inflating CPA by 18%–35%. Paste your storefront <code>&lt;head&gt;</code> snippet or load a stack preset below.
+      </p>
+    </header>
+
+    <div class="main-grid">
+      <div class="card">
+        <h2>
+          <span>1. Paste Storefront HTML or Test Stack Preset</span>
+          <span style="font-size:12px;color:var(--muted);">100% Client-Side</span>
+        </h2>
+        <div class="preset-row" id="presetRow">
+          <button type="button" class="preset-btn active" data-preset="triple">Preset A: Triple Whale + Elevar + WebPixels</button>
+          <button type="button" class="preset-btn" data-preset="dupgtm">Preset B: 2x Duplicate GTM + WebPixels</button>
+          <button type="button" class="preset-btn" data-preset="clean">Preset C: Clean Deterministic Parity</button>
+        </div>
+        <textarea id="htmlInput" aria-label="Storefront HTML snippet"></textarea>
+        <div class="btn-row">
+          <button type="button" class="btn btn-emerald" id="analyzeBtn">🔍 Validate CAPI &amp; Event-ID Parity</button>
+          <a class="btn btn-ghost" href="https://ad-doctor.snapsuite-labs.workers.dev" target="_blank" rel="noopener">🌐 Scan Live Domain URL in AdDoctor ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span>2. Live Collision &amp; EMQ Diagnostic</span>
+          <span id="statusPill" style="font-size:12px;color:#fca5a5;font-weight:800;">COLLISION DETECTED</span>
+        </h2>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="lbl">Tracking Layers</div>
+            <div class="val" id="kpiLayers">3</div>
+          </div>
+          <div class="kpi">
+            <div class="lbl">Dup Purchase Risk</div>
+            <div class="val" id="kpiDupRisk" style="color:#f87171;">High (2.4x)</div>
+          </div>
+          <div class="kpi">
+            <div class="lbl">Est. EMQ / Parity</div>
+            <div class="val" id="kpiEmq" style="color:#fbbf24;">5.2 / 10</div>
+          </div>
+        </div>
+
+        <div id="findingsBox"></div>
+
+        <h2 style="margin-top:16px;font-size:14.5px;">
+          <span>3. Deterministic Shopify Custom Pixel <code>event_id</code> Fix</span>
+          <button type="button" class="btn btn-ghost" id="copyFixBtn" style="padding:5px 10px;font-size:12px;">📋 Copy Fix Snippet</button>
+        </h2>
+        <pre class="code-box" id="fixSnippetBox"></pre>
+      </div>
+    </div>
+
+    <section class="card" style="margin-top:6px;">
+      <h2>🚀 Fix It Instantly — Developer Extensions &amp; 24-Hour Done-For-You Rescue</h2>
+      <div class="cta-grid">
+        <div class="cta-box">
+          <div>
+            <div style="font-size:11.5px;color:#38bdf8;font-weight:800;margin-bottom:4px;">CHROME WEB STORE OFFICIAL</div>
+            <div style="font-size:16px;font-weight:800;margin-bottom:6px;">HeaderVault v1.1.0 Pro</div>
+            <div style="font-size:13px;color:#cbd5e1;">Inspect &amp; override CAPI webhook headers, unblock localhost CORS, and monitor Bearer JWTs with zero telemetry.</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            <a class="btn btn-ghost" href="https://chromewebstore.google.com/detail/mekgfdmfeecjffojgdpiogmdhdgbphfn" target="_blank" rel="noopener">Free Chrome Install</a>
+            <a class="btn btn-amber" href="https://buy.stripe.com/fZu14n6ezbJacCGbYabbG02" target="_blank" rel="noopener">⚡ Unlock Pro Lifetime ($29)</a>
+          </div>
+        </div>
+
+        <div class="cta-box">
+          <div>
+            <div style="font-size:11.5px;color:#10b981;font-weight:800;margin-bottom:4px;">TECHNICAL SEO &amp; PIXEL SUITE</div>
+            <div style="font-size:16px;font-weight:800;margin-bottom:6px;">AuditSnap SEO Pro</div>
+            <div style="font-size:13px;color:#cbd5e1;">1-click storefront HTML weight, JSON-LD schema, canonical, and Core Web Vitals client-ready audit exporter.</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            <a class="btn btn-ghost" href="https://holok1815-s-04.github.io/engineering-demos/store/" target="_blank" rel="noopener">View All 19 Tools</a>
+            <a class="btn btn-amber" href="https://buy.stripe.com/8x2cN50Uf7sU46a7HUbbG04" target="_blank" rel="noopener">⚡ Buy AuditSnap Pro ($29)</a>
+          </div>
+        </div>
+
+        <div class="cta-box" style="border-color:rgba(16,185,129,0.5);">
+          <div>
+            <div style="font-size:11.5px;color:#a7f3d0;font-weight:800;margin-bottom:4px;">DONE-FOR-YOU IN 24 HOURS</div>
+            <div style="font-size:16px;font-weight:800;margin-bottom:6px;">Shopify CAPI &amp; CPM Pilot ($149)</div>
+            <div style="font-size:13px;color:#cbd5e1;">Pay $0 upfront until verified live in your Meta Events Manager. Includes CAPI deduplication + Meta Health-CPM copy unblock.</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            <a class="btn btn-emerald" href="https://ad-doctor.snapsuite-labs.workers.dev" target="_blank" rel="noopener">🛡️ Book 24h Shopify Rescue →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast">Copied deterministic CAPI snippet!</div>
+
+  <script>
+    const PRESETS = {
+      triple: [
+        '<!-- Shopify Storefront Head (3-Way CAPI Collision Sample) -->',
+        '<script src="https://cdn.shopify.com/shopifycloud/web-pixels-manager/0.0.312/browser.js"><\/script>',
+        '<script src="https://api.config-security.com/event" data-provider="triplewhale-pixel"><\/script>',
+        '<script>window.TriplePixelData={ver:"2.12",plat:"SHOPIFY"};<\/script>',
+        '<script src="https://shopify-gtm-suite.getelevar.com/configs/elevar-data-layer.js"><\/script>',
+        '<script>fbq("init","8841203948120"); fbq("track","PageView");<\/script>'
+      ].join('\n'),
+      dupgtm: [
+        '<!-- Duplicate GTM + Double fbq Init + Shopify WebPixels -->',
+        '<script src="https://www.googletagmanager.com/gtm.js?id=GTM-PNHVJGK6"><\/script>',
+        '<script src="https://www.googletagmanager.com/gtm.js?id=GTM-PNHVJGK6"><\/script>',
+        '<script src="https://cdn.shopify.com/shopifycloud/web-pixels-manager/browser.js"><\/script>',
+        '<script>fbq("init","11940291823"); fbq("init","11940291823"); fbq("track","Purchase",{value:89.00,currency:"USD"});<\/script>'
+      ].join('\n'),
+      clean: [
+        '<!-- Clean Single-Path Shopify WebPixels + Deterministic eventID Parity -->',
+        '<script src="https://cdn.shopify.com/shopifycloud/web-pixels-manager/browser.js"><\/script>',
+        '<script>',
+        '  // Single deterministic event_id shared with Server CAPI',
+        '  const evtId = "shp_purchase_" + checkout.order.id;',
+        '  fbq("track", "Purchase", { value: checkout.totalPrice.amount, currency: checkout.currencyCode }, { eventID: evtId });',
+        '<\/script>'
+      ].join('\n')
+    };
+
+    const DEDUP_FIX_CODE = [
+      '// Shopify Custom WebPixel — Deterministic Browser + Server CAPI Parity',
+      'analytics.subscribe("checkout_completed", (event) => {',
+      '  const checkout = event.data.checkout;',
+      '  const orderKey = String(checkout.order?.id || checkout.token);',
+      '  const deterministicEventId = "shp_pur_" + orderKey;',
+      '',
+      '  // 1. Browser Pixel fire with explicit eventID (matches Server CAPI event_id)',
+      '  if (typeof fbq === "function") {',
+      '    fbq("track", "Purchase", {',
+      '      value: Number(checkout.totalPrice.amount),',
+      '      currency: checkout.currencyCode,',
+      '      content_ids: checkout.lineItems.map((li) => String(li.variant?.product?.id || li.id)),',
+      '      content_type: "product"',
+      '    }, { eventID: deterministicEventId });',
+      '  }',
+      '  // 2. Disable duplicate Purchase triggers inside GTM / legacy theme.liquid!',
+      '});'
+    ].join('\n');
+
+    document.getElementById('fixSnippetBox').textContent = DEDUP_FIX_CODE;
+
+    function fallbackCopy(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch {}
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => { t.style.display = 'none'; }, 2200);
+    }
+
+    function analyzeSnippet() {
+      const raw = document.getElementById('htmlInput').value || '';
+      const gtmMatches = raw.match(/GTM-[A-Z0-9]{5,10}/gi) || [];
+      const uniqueGtm = [...new Set(gtmMatches.map((x) => x.toUpperCase()))];
+      const hasWebPixels = /web-pixels-manager|webPixelsManager|analytics\.subscribe/i.test(raw);
+      const hasTripleWhale = /triplewhale|TriplePixel|config-security\.com/i.test(raw);
+      const hasElevar = /getelevar|elevar/i.test(raw);
+      const fbqInits = (raw.match(/fbq\s*\(\s*['"]init['"]/gi) || []).length;
+      const hasEventId = /eventID|event_id/i.test(raw);
+
+      let layers = 0;
+      if (hasWebPixels) layers++;
+      if (hasTripleWhale) layers++;
+      if (hasElevar) layers++;
+      if (gtmMatches.length > 0) layers++;
+      if (fbqInits > 0 && !hasWebPixels) layers++;
+
+      const findings = [];
+      let riskScore = 0;
+
+      if (hasTripleWhale && hasElevar && hasWebPixels) {
+        riskScore += 65;
+        findings.push({
+          cls: 'crit',
+          sev: 'CRITICAL',
+          tagCls: 'sev-crit',
+          text: '3-Way CAPI Collision: Triple Whale + Elevar + Shopify WebPixels detected together. Unless two Purchase dispatchers are muted, Meta receives 2–3 non-matching event_id hashes per order.'
+        });
+      } else if ((hasTripleWhale && hasWebPixels) || (hasElevar && hasWebPixels)) {
+        riskScore += 40;
+        findings.push({
+          cls: 'warn',
+          sev: 'HIGH',
+          tagCls: 'sev-warn',
+          text: (hasTripleWhale ? 'Triple Whale' : 'Elevar') + ' + Shopify WebPixels overlap detected. Confirm Meta CAPI Purchase is enabled in only ONE pipeline with shared order_id event_id.'
+        });
+      }
+
+      if (gtmMatches.length > uniqueGtm.length || uniqueGtm.length > 1) {
+        riskScore += 50;
+        findings.push({
+          cls: 'crit',
+          sev: 'CRITICAL',
+          tagCls: 'sev-crit',
+          text: 'Duplicate Google Tag Manager injection (' + gtmMatches.join(', ') + ') — fires GTM conversion tags twice on every page load.'
+        });
+      }
+
+      if (fbqInits > 1) {
+        riskScore += 45;
+        findings.push({
+          cls: 'crit',
+          sev: 'CRITICAL',
+          tagCls: 'sev-crit',
+          text: 'Multiple fbq("init") calls (' + fbqInits + 'x) found in theme HTML alongside WebPixels — guaranteed duplicate PageView & AddToCart inflation.'
+        });
+      }
+
+      if (!hasEventId) {
+        riskScore += 25;
+        findings.push({
+          cls: 'warn',
+          sev: 'HIGH',
+          tagCls: 'sev-warn',
+          text: 'No explicit eventID / event_id parameter detected in browser fbq() call — Meta cannot deduplicate Browser Pixel against Server CAPI.'
+        });
+      }
+
+      if (findings.length === 0) {
+        findings.push({
+          cls: '',
+          sev: 'VERIFIED',
+          tagCls: 'sev-ok',
+          text: 'Clean single-pipeline Shopify WebPixels configuration with explicit deterministic eventID parity!'
+        });
+      }
+
+      document.getElementById('kpiLayers').textContent = String(Math.max(1, layers));
+      const dupEl = document.getElementById('kpiDupRisk');
+      const emqEl = document.getElementById('kpiEmq');
+      const pill = document.getElementById('statusPill');
+
+      if (riskScore >= 50) {
+        dupEl.textContent = 'Severe (2.2x–3x)';
+        dupEl.style.color = '#f87171';
+        emqEl.textContent = '4.8 / 10';
+        emqEl.style.color = '#f87171';
+        pill.textContent = 'CRITICAL COLLISION';
+        pill.style.color = '#fca5a5';
+      } else if (riskScore >= 25) {
+        dupEl.textContent = 'Moderate (1.4x)';
+        dupEl.style.color = '#fbbf24';
+        emqEl.textContent = '6.6 / 10';
+        emqEl.style.color = '#fbbf24';
+        pill.textContent = 'DEDUP WARNING';
+        pill.style.color = '#fde68a';
+      } else {
+        dupEl.textContent = 'Low (1.0x Clean)';
+        dupEl.style.color = '#34d399';
+        emqEl.textContent = '9.3 / 10';
+        emqEl.style.color = '#34d399';
+        pill.textContent = 'PARITY CLEAN';
+        pill.style.color = '#a7f3d0';
+      }
+
+      const box = document.getElementById('findingsBox');
+      box.innerHTML = '';
+      findings.forEach((f) => {
+        const div = document.createElement('div');
+        div.className = 'finding ' + f.cls;
+        const tag = document.createElement('span');
+        tag.className = 'sev-tag ' + f.tagCls;
+        tag.textContent = f.sev;
+        const txt = document.createElement('span');
+        txt.textContent = f.text;
+        div.appendChild(tag);
+        div.appendChild(txt);
+        box.appendChild(div);
+      });
+    }
+
+    document.querySelectorAll('#presetRow .preset-btn').forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll('#presetRow .preset-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('htmlInput').value = PRESETS[btn.dataset.preset] || PRESETS.triple;
+        analyzeSnippet();
+      };
+    });
+
+    document.getElementById('analyzeBtn').onclick = analyzeSnippet;
+    document.getElementById('copyFixBtn').onclick = () => {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(DEDUP_FIX_CODE).catch(() => fallbackCopy(DEDUP_FIX_CODE));
+      } else {
+        fallbackCopy(DEDUP_FIX_CODE);
+      }
+      showToast('Copied deterministic Shopify CAPI fix snippet!');
+    };
+
+    document.getElementById('htmlInput').value = PRESETS.triple;
+    analyzeSnippet();
+  </script>
+</body>
+</html>

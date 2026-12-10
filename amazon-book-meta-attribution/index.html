@@ -3,29 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BookPulse — Meta Ads to Amazon Review Attribution &amp; Health-CPM Shield for Publishers</title>
-  <meta name="description" content="Turn blind Meta-to-Amazon book ads into Ad-Set-attributed reader conversations, sub-$8 voluntary review funnels, and Health-Safe Shopify landing pages — at 80% less than US agency retainers." />
+  <title>BookPulse — 2-Ad-Set Meta-to-Amazon Purchase Attribution &amp; Health-CPM Shield for Publishers</title>
+  <meta name="description" content="Compare 2 Meta Ad Sets down to official Amazon Detail Page Views (DPV) and 14-day attributed Amazon book purchases while eliminating 2x–3x Meta Health &amp; Wellness CPM penalties. $149 Single-Book Pilot." />
   <link rel="canonical" href="https://holok1815-s-04.github.io/engineering-demos/amazon-book-meta-attribution/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="BookPulse — Meta Ads to Amazon Review Attribution &amp; Health-CPM Shield for Book Publishers" />
-  <meta property="og:description" content="Interactive unit-economics &amp; Ad-Set Messenger attribution demo for multi-book Amazon &amp; Shopify publishers. $149 Single-Book Pilot · $299/mo Catalog Retainer." />
+  <meta property="og:title" content="BookPulse — 2-Ad-Set Meta-to-Amazon Purchase Attribution &amp; Health-CPM Shield" />
+  <meta property="og:description" content="Interactive sample simulator &amp; direct engineering service for Amazon &amp; Shopify book publishers. Track per-Ad-Set Amazon Detail Page Views &amp; Purchases ($149 Single-Book Pilot)." />
   <meta property="og:url" content="https://holok1815-s-04.github.io/engineering-demos/amazon-book-meta-attribution/" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Service",
-    "name": "BookPulse — Meta-to-Amazon Reader Attribution & Health-CPM Optimization for Publishers",
+    "name": "BookPulse — 2-Ad-Set Meta-to-Amazon Purchase Attribution & Health-CPM Optimization for Publishers",
     "provider": {
       "@type": "Organization",
       "name": "SnapSuite Labs",
       "url": "https://holok1815-s-04.github.io/engineering-demos/store/",
       "email": "holok1411@gmail.com"
     },
-    "serviceType": "Book Publisher Meta Ads Attribution & Conversion Engineering",
+    "serviceType": "Book Publisher Meta Ads to Amazon Purchase Attribution & Conversion Engineering",
     "offers": [
       {
         "@type": "Offer",
-        "name": "Single-Book Attribution & CPM De-Flagging Pilot",
+        "name": "Single-Book 2-Ad-Set Amazon Purchase Attribution & CPM Pilot",
         "price": "149.00",
         "priceCurrency": "USD"
       },
@@ -50,7 +50,6 @@
       --sky: #38bdf8;
       --amber: #f59e0b;
       --rose: #fb7185;
-      --violet: #a78bfa;
     }
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
@@ -86,18 +85,25 @@
     .nav-links a:hover, .nav-links a.active { color: var(--text); }
 
     .container { max-width: 1180px; margin: 0 auto; padding: 28px 16px 64px; }
+    .eyebrow-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .eyebrow {
       display: inline-flex; align-items: center; gap: 6px;
       padding: 4px 11px; border-radius: 999px;
       background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.36);
-      color: #6ee7b7; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
+      color: #6ee7b7; font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .sample-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.42);
+      color: #fde68a; font-size: 0.73rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em;
     }
     h1 {
-      font-size: clamp(1.55rem, 3.8vw, 2.55rem); line-height: 1.16;
-      letter-spacing: -0.025em; margin: 12px 0 12px; max-width: 920px;
+      font-size: clamp(1.55rem, 3.7vw, 2.45rem); line-height: 1.17;
+      letter-spacing: -0.025em; margin: 12px 0 12px; max-width: 940px;
     }
     .lead {
-      color: #cbd5e1; font-size: 1rem; max-width: 850px; margin: 0 0 20px;
+      color: #cbd5e1; font-size: 0.98rem; max-width: 870px; margin: 0 0 20px;
     }
     .preset-row {
       display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 18px;
@@ -114,10 +120,10 @@
     }
 
     .sim-grid {
-      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 18px;
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr); gap: 18px;
       align-items: start;
     }
-    @media (max-width: 900px) {
+    @media (max-width: 920px) {
       .sim-grid { grid-template-columns: 1fr; }
     }
     .panel {
@@ -126,10 +132,10 @@
       box-shadow: 0 16px 38px rgba(0, 0, 0, 0.36); min-width: 0;
     }
     .panel-title {
-      font-size: 1.02rem; font-weight: 800; margin: 0 0 4px;
+      font-size: 1.01rem; font-weight: 800; margin: 0 0 4px;
       display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
     }
-    .panel-sub { font-size: 0.82rem; color: var(--muted); margin: 0 0 16px; }
+    .panel-sub { font-size: 0.81rem; color: var(--muted); margin: 0 0 15px; }
 
     .ctrl-group { margin-bottom: 14px; }
     .ctrl-top {
@@ -142,7 +148,7 @@
     }
 
     .compare-cards {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px;
     }
     @media (max-width: 540px) {
       .compare-cards { grid-template-columns: 1fr; }
@@ -158,17 +164,17 @@
       border-color: rgba(16, 185, 129, 0.5);
     }
     .cmp-tag {
-      display: inline-block; font-size: 0.69rem; font-weight: 800; text-transform: uppercase;
+      display: inline-block; font-size: 0.68rem; font-weight: 800; text-transform: uppercase;
       padding: 2px 8px; border-radius: 6px; margin-bottom: 6px;
     }
     .cmp-blind .cmp-tag { background: rgba(251, 113, 133, 0.2); color: #fda4af; }
     .cmp-pulse .cmp-tag { background: rgba(16, 185, 129, 0.24); color: #6ee7b7; }
-    .big-num { font-size: 1.65rem; font-weight: 900; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .big-num { font-size: 1.62rem; font-weight: 900; line-height: 1.1; font-variant-numeric: tabular-nums; }
     .cmp-meta { font-size: 0.78rem; color: #cbd5e1; margin-top: 6px; display: grid; gap: 3px; }
 
     .flow-box {
       background: #080e1c; border: 1px solid #20304e; border-radius: 13px; padding: 13px;
-      margin-bottom: 14px; font-size: 0.81rem;
+      margin-bottom: 10px; font-size: 0.8rem;
     }
     .flow-step {
       display: flex; align-items: flex-start; gap: 9px; padding: 6px 0;
@@ -181,6 +187,16 @@
       display: inline-flex; align-items: center; justify-content: center;
       font-size: 0.72rem; font-weight: 800; margin-top: 1px;
     }
+    .scope-note {
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.76rem;
+      color: #fde68a;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
 
     .table-wrap {
       width: 100%; overflow-x: auto; border: 1px solid #20304e; border-radius: 12px; background: #070c18;
@@ -190,16 +206,22 @@
       width: 100%; border-collapse: collapse; font-size: 0.74rem; font-variant-numeric: tabular-nums;
     }
     th, td {
-      padding: 7px 6px; text-align: left; border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      padding: 7px 5px; text-align: left; border-bottom: 1px solid rgba(148, 163, 184, 0.12);
       white-space: nowrap; vertical-align: middle;
     }
     td:nth-child(2) {
-      white-space: normal; min-width: 115px; max-width: 170px; line-height: 1.3;
+      white-space: normal; min-width: 100px; max-width: 148px; line-height: 1.28;
     }
     th { color: var(--muted); font-weight: 700; background: rgba(15, 23, 42, 0.85); }
-    tr:last-child td { border-bottom: none; }
-    .pill-ok { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; padding: 2px 7px; border-radius: 999px; font-weight: 700; font-size: 0.7rem; }
-    .pill-pend { background: rgba(245, 158, 11, 0.18); color: #fcd34d; padding: 2px 7px; border-radius: 999px; font-weight: 700; font-size: 0.7rem; }
+    tfoot td {
+      background: rgba(16, 185, 129, 0.09);
+      border-top: 1px solid rgba(16, 185, 129, 0.35);
+      border-bottom: none;
+      font-weight: 800;
+      color: #e2e8f0;
+    }
+    .pill-ok { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; padding: 2px 7px; border-radius: 999px; font-weight: 700; font-size: 0.69rem; }
+    .pill-pend { background: rgba(245, 158, 11, 0.18); color: #fcd34d; padding: 2px 7px; border-radius: 999px; font-weight: 700; font-size: 0.69rem; }
 
     .btn-row { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 12px; }
     .btn {
@@ -246,7 +268,7 @@
     <div class="topbar-inner">
       <a class="brand" href="../">
         <span class="brand-dot"></span>
-        <span>BookPulse · Publisher Attribution &amp; CPM Clinic</span>
+        <span>BookPulse · Publisher Amazon Attribution &amp; CPM Clinic</span>
       </a>
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="../">Engineering Hub</a>
@@ -259,14 +281,17 @@
   </header>
 
   <main class="container">
-    <span class="eyebrow">Built for Multi-Book Amazon &amp; Shopify Publishers</span>
-    <h1>Stop Running Blind Meta-to-Amazon Book Ads &amp; Paying 3x Mental-Health Penalty CPMs</h1>
+    <div class="eyebrow-row">
+      <span class="eyebrow">Built for Multi-Book Amazon &amp; Shopify Publishers</span>
+      <span class="sample-badge">Sample Simulation Data · Official Amazon Attribution Metrics</span>
+    </div>
+    <h1>Compare Meta Ad Sets by Real Amazon Purchases &amp; Stop Paying 3x Health-Penalty CPMs</h1>
     <p class="lead">
-      Amazon blocks your Meta Pixel, while clinical words on therapy, parenting, ADHD, and wellness workbooks trigger Meta's 2025/2026 <strong>Health &amp; Wellness Core-Setup CPM tax</strong>. BookPulse stamps every Messenger or Reader-Magnet lead with its exact originating Ad Set ID, filters out freebie hoarders, and tracks real <strong>Cost per Reported Amazon Review</strong> — without a $2,500/mo agency retainer.
+      Un-tagged Meta-to-Amazon links hide which creative angle actually sells books, while clinical words on therapy, parenting, ADHD, and wellness workbooks trigger Meta's 2025/2026 <strong>Health &amp; Wellness Core-Setup CPM tax</strong>. BookPulse pairs per-Ad-Set <strong>Amazon Attribution tags (<code>maas</code>)</strong> with a compliant bridge/CAPI layer so you see exact <strong>Clicks, Amazon Detail Page Views (DPV), and 14-Day Amazon Purchases</strong> per Ad Set — without a $2,500/mo agency retainer.
     </p>
 
     <div class="preset-row" role="group" aria-label="Select Book Genre Preset">
-      <span class="preset-lbl">Publisher Catalog Preset:</span>
+      <span class="preset-lbl">Sample Genre Scenario:</span>
       <button type="button" class="chip-btn active" data-preset="cbt">🧠 CBT, Anxiety &amp; Therapy Workbooks</button>
       <button type="button" class="chip-btn" data-preset="kids">👨‍👩‍👧 Kids SEL &amp; Parenting Journals</button>
       <button type="button" class="chip-btn" data-preset="biz">📈 Business &amp; Productivity Toolbooks</button>
@@ -276,114 +301,120 @@
       <!-- LEFT: INTERACTIVE FUNNEL CONTROLS -->
       <section class="panel" aria-label="Publisher Campaign Parameters">
         <div class="panel-title">
-          <span>1. Your Monthly Book Ad Funnel Inputs</span>
-          <span style="font-size:0.75rem;color:#6ee7b7;font-weight:700;" id="presetBadge">CBT / Wellness Preset</span>
+          <span>1. Two-Ad-Set Test Parameters (Sample Model)</span>
+          <span style="font-size:0.75rem;color:#6ee7b7;font-weight:700;" id="presetBadge">CBT / Wellness Sample</span>
         </div>
-        <p class="panel-sub">Adjust your monthly Meta test spend and reader follow-through assumptions to compare unit economics.</p>
+        <p class="panel-sub">Adjust sample Meta test budget, bridge-page click cost, and Amazon Detail-Page-to-Purchase conversion rate.</p>
 
         <div class="ctrl-group">
           <div class="ctrl-top">
-            <label for="spendRange">Monthly Meta Ad Spend (Across Catalog)</label>
-            <span class="ctrl-val" id="spendVal">$1,200 / mo</span>
+            <label for="spendRange">Test Budget Across 2 Meta Ad Sets</label>
+            <span class="ctrl-val" id="spendVal">$1,200</span>
           </div>
           <input type="range" id="spendRange" min="300" max="6000" step="100" value="1200" />
         </div>
 
         <div class="ctrl-group">
           <div class="ctrl-top">
-            <label for="convCostRange">Qualified Click-to-Messenger Conversation Cost</label>
-            <span class="ctrl-val" id="convCostVal">$1.15 / reader</span>
+            <label for="cpcRange">Compliant Bridge-Page / Outbound Click Cost</label>
+            <span class="ctrl-val" id="cpcVal">$0.80 / click</span>
           </div>
-          <input type="range" id="convCostRange" min="0.60" max="3.00" step="0.05" value="1.15" />
+          <input type="range" id="cpcRange" min="0.40" max="2.50" step="0.05" value="0.80" />
         </div>
 
         <div class="ctrl-group">
           <div class="ctrl-top">
-            <label for="qualRateRange">Reader Qualification Rate (Filters Freebie Clickers)</label>
-            <span class="ctrl-val" id="qualRateVal">68% download book</span>
+            <label for="dpvRateRange">Click &rarr; Amazon Detail Page View (DPV) Rate</label>
+            <span class="ctrl-val" id="dpvRateVal">76% reach Amazon DPV</span>
           </div>
-          <input type="range" id="qualRateRange" min="35" max="90" step="1" value="68" />
+          <input type="range" id="dpvRateRange" min="45" max="95" step="1" value="76" />
         </div>
 
         <div class="ctrl-group">
           <div class="ctrl-top">
-            <label for="revRateRange">Day-7 Voluntary Amazon Review Completion Rate</label>
-            <span class="ctrl-val" id="revRateVal">14% leave review</span>
+            <label for="buyRateRange">Amazon DPV &rarr; 14-Day Purchase Conversion Rate</label>
+            <span class="ctrl-val" id="buyRateVal">12% purchase book</span>
           </div>
-          <input type="range" id="revRateRange" min="5" max="25" step="1" value="14" />
+          <input type="range" id="buyRateRange" min="4" max="25" step="1" value="12" />
         </div>
 
         <div class="flow-box">
-          <div style="font-weight:800;color:#f1f5f9;margin-bottom:4px;">How BookPulse Solves Ad-Set Attribution (Zero Guesswork):</div>
+          <div style="font-weight:800;color:#f1f5f9;margin-bottom:4px;">What Official Amazon Attribution + BookPulse Measures:</div>
           <div class="flow-step">
             <span class="step-num">1</span>
-            <div><strong>Ad-Set Icebreaker Stamp:</strong> Each Ad Set carries a native pre-filled Messenger greeting tag (e.g. <code>[Ref: C2-Parents]</code>) plus webhook <code>ads_context_data.ad_id</code> — visible immediately inside Meta Business Suite Inbox.</div>
+            <div><strong>Per-Ad-Set Amazon Attribution Tags:</strong> Distinct <code>maas=...</code> publisher/author attribution links map each Meta Ad Set directly to official Amazon <strong>Clicks, Detail Page Views (DPV), Add-to-Carts, and 14-Day Purchases</strong>.</div>
           </div>
           <div class="flow-step">
             <span class="step-num">2</span>
-            <div><strong>1-Tap Qualification + CAPI Signal:</strong> Firing <code>action_source: "business_messaging"</code> CAPI events ONLY after a reader answers 1 intent prompt trains Meta away from $0.70 freebie hoarders.</div>
+            <div><strong>Bridge Page CAPI Deduplication:</strong> Optional fast pre-sell bridge page fires clean Meta CAPI <code>ViewContent</code> / high-intent outbound signals with deterministic <code>event_id</code> parity so Meta optimizes for book buyers, not accidental clickers.</div>
           </div>
           <div class="flow-step">
             <span class="step-num">3</span>
-            <div><strong>Health-Classifier CPM Shield:</strong> Refactoring clinical landing-page &amp; ad tokens (<code>cure</code>, <code>PTSD</code>, <code>anxiety treatment</code>) into everyday resilience skills prevents 2x–3x Health Core-Setup CPM inflation.</div>
+            <div><strong>Health-Classifier CPM Shield:</strong> Refactoring clinical copy triggers (<code>PTSD</code>, <code>anxiety treatment</code>, <code>cure</code>) into everyday skill-building language avoids Meta's 2x–3x Health &amp; Wellness CPM penalty.</div>
           </div>
         </div>
       </section>
 
       <!-- RIGHT: LIVE ATTRIBUTION & UNIT ECONOMICS -->
-      <section class="panel" aria-label="Live Attribution Ledger and Cost Per Review">
+      <section class="panel" aria-label="Sample 2-Ad-Set Amazon Purchase Attribution Report">
         <div class="panel-title">
-          <span>2. Projected Monthly Reader &amp; Review Output</span>
-          <span style="font-size:0.76rem;color:var(--sky);font-weight:800;" id="savingsPill">Saves ~$2,200/mo vs US Agency</span>
+          <span>2. Sample 2-Ad-Set Amazon Purchase Report</span>
+          <span class="sample-badge" style="font-size:0.68rem;">Illustrative Sample Data</span>
         </div>
-        <p class="panel-sub">Real-time comparison between unattributed direct-to-Amazon link clicks and an Ad-Set-stamped Messenger/Reader system.</p>
+        <p class="panel-sub">Top summary cards reconcile 100% with the Ad-Set breakdown rows below (exact integer sums).</p>
 
         <div class="compare-cards">
           <div class="cmp-card cmp-blind">
-            <span class="cmp-tag">Blind Direct-to-Amazon Ads</span>
-            <div class="big-num" style="color:#fda4af;" id="blindCprVal">$34.20</div>
-            <div style="font-size:0.77rem;color:#fecdd3;font-weight:700;">Est. Cost per Organic Review</div>
+            <span class="cmp-tag">Untagged Direct-to-Amazon Ads</span>
+            <div class="big-num" style="color:#fda4af;" id="blindCpaVal">$21.82</div>
+            <div style="font-size:0.77rem;color:#fecdd3;font-weight:700;">Est. Blended Cost / Book Sale</div>
             <div class="cmp-meta">
-              <span>• Ad-Set Attribution: <strong>0% (Black Box)</strong></span>
-              <span>• Health-Flagged CPM: <strong id="blindCpmVal">$95–$145 CPM</strong></span>
-              <span>• Est. Monthly Reviews: <strong id="blindRevsVal">~35 reviews</strong></span>
+              <span>• Ad-Set Sales Breakdown: <strong>0% (Unattributed)</strong></span>
+              <span>• Health-Flagged CPM: <strong id="blindCpmVal">$110–$165 CPM</strong></span>
+              <span>• Est. Unattributed Sales: <strong id="blindSalesVal">~55 books</strong></span>
             </div>
           </div>
 
           <div class="cmp-card cmp-pulse">
-            <span class="cmp-tag">BookPulse Attributed Funnel</span>
-            <div class="big-num" style="color:#6ee7b7;" id="pulseCprVal">$12.08</div>
-            <div style="font-size:0.77rem;color:#a7f3d0;font-weight:700;">Tracked Cost per Reported Review</div>
+            <span class="cmp-tag">BookPulse 2-Ad-Set Setup (Sample)</span>
+            <div class="big-num" style="color:#6ee7b7;" id="pulseCpaVal">$8.76</div>
+            <div style="font-size:0.77rem;color:#a7f3d0;font-weight:700;">Tracked Cost / Amazon Purchase</div>
             <div class="cmp-meta">
-              <span>• Qualified Readers/mo: <strong id="pulseReadersVal">709 readers</strong></span>
-              <span>• Reported Reviews/mo: <strong id="pulseRevsVal">99 reviews</strong></span>
-              <span>• Ad-Set Visibility: <strong>100% Stamped</strong></span>
+              <span>• Amazon Detail Page Views: <strong id="pulseDpvVal">1,148 DPVs</strong></span>
+              <span>• Verified 14d Purchases: <strong id="pulseSalesVal">137 books</strong></span>
+              <span>• Row-to-Total Reconciliation: <strong>100% Exact</strong></span>
             </div>
           </div>
         </div>
 
+        <div class="scope-note">
+          <strong>Reporting Scope Transparency:</strong> Official Amazon Attribution reports <strong>Clicks, Detail Page Views (DPV), Add-to-Carts, and 14-day Purchases</strong> by Ad Set (Amazon does not report which Ad Set generated book reviews). All numbers below are <strong>sample simulation figures</strong> for budget modeling.
+        </div>
+
         <div style="font-size:0.8rem;font-weight:800;margin-bottom:7px;color:#e2e8f0;">
-          Live Assistant &amp; Webhook Attribution Ledger Preview (Per Ad Set):
+          Sample Two-Ad-Set Amazon Attribution Breakdown (Reconciled):
         </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th>Ad Set</th>
-                <th>Hook Angle</th>
+                <th>Sample Angle</th>
                 <th>Spend</th>
-                <th>Readers</th>
-                <th>Reviews</th>
-                <th>$/Rev</th>
-                <th>Decision</th>
+                <th>Clicks</th>
+                <th>DPV</th>
+                <th>Sales</th>
+                <th>$/Sale</th>
+                <th>Action</th>
               </tr>
             </thead>
             <tbody id="ledgerBody"></tbody>
+            <tfoot id="ledgerFoot"></tfoot>
           </table>
         </div>
 
         <div class="btn-row">
-          <button type="button" class="btn btn-emerald" id="dlTrackerBtn">📊 Download Publisher Attribution CSV Template</button>
+          <button type="button" class="btn btn-emerald" id="dlTrackerBtn">📊 Download 2-Ad-Set Amazon Attribution CSV Sample</button>
           <a class="btn btn-sky" href="https://ad-doctor.snapsuite-labs.workers.dev" target="_blank" rel="noopener">🩺 Scan Your Bookstore URL Free in AdDoctor ↗</a>
         </div>
       </section>
@@ -392,25 +423,25 @@
     <!-- DIRECT FLAT-FEE PUBLISHER PACKAGES -->
     <section class="pricing-sec" id="packages">
       <span class="eyebrow">Direct Engineering Pricing · No Agency Bloat</span>
-      <h2 style="font-size:1.45rem;margin:10px 0 6px;">Start With One Book for $149 — Scale Across Your Catalog Only After Numbers Prove Out</h2>
-      <p style="color:var(--muted);font-size:0.92rem;margin:0;max-width:780px;">
-        Work directly with the systems engineer building the attribution pipeline, CAPI deduplication, and Meta Health-CPM compliance layer.
+      <h2 style="font-size:1.45rem;margin:10px 0 6px;">Test a 2-Ad-Set Amazon Purchase Report on One Book for US$149</h2>
+      <p style="color:var(--muted);font-size:0.92rem;margin:0;max-width:800px;">
+        Work directly with the attribution &amp; CAPI engineer configuring your Amazon Attribution tags, bridge-page deduplication, and Meta Health-CPM copy compliance.
       </p>
 
       <div class="pricing-grid">
         <article class="price-card">
           <div>
             <div class="strike-agency">Typical US Book Marketing Agency Setup: $1,500+</div>
-            <h3 style="margin:6px 0 2px;font-size:1.12rem;">Single-Book Attribution &amp; CPM Pilot</h3>
+            <h3 style="margin:6px 0 2px;font-size:1.12rem;">Single-Book 2-Ad-Set Amazon Purchase Pilot</h3>
             <div class="price-big">US$149 <span>One-Time Fixed Pilot (7 Days)</span></div>
             <ul class="feat-ul">
-              <li>Audit 1 active book/workbook funnel + Shopify storefront HTML for Meta Health &amp; Wellness high-CPM triggers &amp; duplicate GTM/Pixel tags.</li>
-              <li>Deploy Ad-Set Icebreaker Stamps (<code>[Ref: AdSet]</code>) + ready-to-use Assistant Review Attribution Sheet (calculates Cost per Qualified Reader &amp; Cost per Reported Review automatically).</li>
-              <li>Deliver 3 Meta-compliant, high-intent creative hook variants designed to filter out freebie hoarders.</li>
+              <li>Configure <strong>2 Meta Ad Sets</strong> with distinct per-Ad-Set <strong>Amazon Attribution tags</strong> so you can compare official Amazon Clicks, Detail Page Views, Add-to-Carts, and 14-day Purchases side by side.</li>
+              <li>Audit 1 active book landing page / Shopify storefront HTML for Meta Health &amp; Wellness high-CPM clinical triggers &amp; duplicate GTM/Pixel tags.</li>
+              <li>Deliver a clean reconciled <strong>2-Ad-Set Amazon Purchase Report</strong> + scale/pause threshold worksheet.</li>
             </ul>
           </div>
           <div style="display:grid;gap:8px;">
-            <a class="btn btn-emerald" id="emailPilotBtn" href="mailto:holok1411@gmail.com?subject=BookPulse%20%24149%20Single-Book%20Attribution%20Pilot&body=Hi%20Ming%20Ho%2C%0A%0AWe%20publish%20books%2Fworkbooks%20at%20%5BYOUR%20WEBSITE%5D%20and%20would%20like%20to%20test%20the%20%24149%20Single-Book%20Meta-to-Review%20Attribution%20Pilot.%0A%0ATitle%20to%20test%3A%20">✉️ Request $149 Single-Book Pilot →</a>
+            <a class="btn btn-emerald" id="emailPilotBtn" href="mailto:holok1411@gmail.com?subject=BookPulse%20US%24149%202-Ad-Set%20Amazon%20Purchase%20Pilot&body=Hi%20Ming%20Ho%2C%0A%0AWe%20publish%20books%2Fworkbooks%20at%20%5BYOUR%20WEBSITE%5D%20and%20would%20like%20to%20test%20the%20US%24149%202-Ad-Set%20Amazon%20Purchase%20Attribution%20Pilot.%0A%0ATitle%20to%20test%3A%20">✉️ Request US$149 Single-Book Pilot →</a>
             <button type="button" class="btn btn-ghost" id="copyBriefBtn">📋 Copy 3-Line Pilot Scope to Clipboard</button>
           </div>
         </article>
@@ -421,14 +452,14 @@
             <h3 style="margin:6px 0 2px;font-size:1.12rem;">Long-Term Multi-Book Catalog Partner</h3>
             <div class="price-big">US$299 <span>/ month · Cancel Anytime (Up to 15 Titles)</span></div>
             <ul class="feat-ul">
-              <li>Full ongoing Meta Click-to-Messenger &amp; Shopify CAPI (<code>action_source: "business_messaging"</code>) optimization across your entire backlist &amp; new book launches.</li>
-              <li>Continuous 2–3 variable weekly creative/audience experiments with strict Cost-per-Qualified-Reader &amp; Cost-per-Reported-Review cutoffs.</li>
-              <li>Monthly storefront HTML &amp; ad-copy compliance pre-flight checks so new wellness/parenting titles never trigger Meta Health CPM penalties.</li>
-              <li>Direct async Slack/Email/WhatsApp access — zero junior account managers, zero long-term lock-in contracts.</li>
+              <li>Ongoing per-Ad-Set Amazon Attribution &amp; Shopify Meta CAPI deduplication across your backlist and new book launches.</li>
+              <li>Structured weekly 2-Ad-Set creative/audience tests judged strictly on verified Amazon Detail Page Views &amp; Cost per Amazon Purchase.</li>
+              <li>Monthly storefront HTML &amp; ad-copy compliance pre-flight checks so wellness/parenting titles avoid Meta Health Core-Setup CPM spikes.</li>
+              <li>Direct async Email/Slack/WhatsApp access — zero junior account managers, cancel anytime.</li>
             </ul>
           </div>
           <div style="display:grid;gap:8px;">
-            <a class="btn btn-emerald" href="mailto:holok1411@gmail.com?subject=BookPulse%20%24299%2Fmo%20Catalog%20Partner%20Inquiry&body=Hi%20Ming%20Ho%2C%0A%0AWe%20publish%20%5BNUMBER%5D%20titles%20at%20%5BYOUR%20WEBSITE%5D%20and%20want%20to%20discuss%20long-term%20Meta%20attribution%20%26%20CPM%20optimization.">🚀 Inquire About $299/mo Catalog Retainer →</a>
+            <a class="btn btn-emerald" href="mailto:holok1411@gmail.com?subject=BookPulse%20US%24299%2Fmo%20Catalog%20Partner%20Inquiry&body=Hi%20Ming%20Ho%2C%0A%0AWe%20publish%20%5BNUMBER%5D%20titles%20at%20%5BYOUR%20WEBSITE%5D%20and%20want%20to%20discuss%20ongoing%20Meta-to-Amazon%20purchase%20attribution%20%26%20CPM%20optimization.">🚀 Inquire About US$299/mo Catalog Retainer →</a>
             <a class="btn btn-sky" href="../store/">🛒 Or Grab Self-Serve AuditSnap SEO Pro ($29)</a>
           </div>
         </article>
@@ -436,7 +467,7 @@
     </section>
 
     <footer>
-      <strong>BookPulse by SnapSuite Labs</strong> · Direct Engineering for Independent Book &amp; Workbook Publishers · <a href="mailto:holok1411@gmail.com">holok1411@gmail.com</a>
+      <strong>BookPulse by SnapSuite Labs</strong> · Direct Attribution &amp; CAPI Engineering for Book Publishers · Sample data shown for illustration · <a href="mailto:holok1411@gmail.com">holok1411@gmail.com</a>
     </footer>
   </main>
 
@@ -446,50 +477,49 @@
     (function () {
       var PRESETS = {
         cbt: {
-          badge: "CBT / Wellness Workbooks",
+          badge: "CBT / Wellness Sample",
           spend: 1200,
-          convCost: 1.15,
-          qualRate: 68,
-          revRate: 14,
+          cpc: 0.80,
+          dpvRate: 76,
+          buyRate: 12,
           blindCpm: "$110–$165 CPM",
-          blindFactor: 2.85,
+          blindFactor: 2.45,
           rows: [
-            { code: "[C1-Parents]", hook: "Teen Overthinking & Resilience Exercises", share: 0.42, cMult: 0.92, rMult: 1.22 },
-            { code: "[C2-Counselors]", hook: "School Counselor & Therapist Worksheet Preview", share: 0.33, cMult: 1.08, rMult: 1.12 },
-            { code: "[C3-FreebieCtrl]", hook: "Generic 'Free Ebook Download' Control", share: 0.25, cMult: 0.78, rMult: 0.34 }
+            { code: "AdSet-A", hook: "Compliant Everyday Resilience Chapter Preview", share: 0.55, cpcMult: 0.92, dpvMult: 1.04, buyMult: 1.18 },
+            { code: "AdSet-B", hook: "Broad Cold-Traffic Workbook Cover Ad", share: 0.45, cpcMult: 1.12, dpvMult: 0.94, buyMult: 0.76 }
           ]
         },
         kids: {
-          badge: "Kids SEL & Parenting Journals",
-          spend: 1800,
-          convCost: 0.95,
-          qualRate: 72,
-          revRate: 15,
+          badge: "Kids SEL & Parenting Sample",
+          spend: 1600,
+          cpc: 0.70,
+          dpvRate: 80,
+          buyRate: 13,
           blindCpm: "$75–$115 CPM",
-          blindFactor: 2.5,
+          blindFactor: 2.25,
           rows: [
-            { code: "[K1-Bedtime]", hook: "10-Minute Parent-Child Confidence Ritual", share: 0.45, cMult: 0.9, rMult: 1.2 },
-            { code: "[K2-Homeschool]", hook: "Printable Growth-Mindset Chapter Sample", share: 0.35, cMult: 1.05, rMult: 1.1 },
-            { code: "[K3-BroadGiveaway]", hook: "Broad 'Free Kids Activity PDF' Ad", share: 0.20, cMult: 0.75, rMult: 0.38 }
+            { code: "AdSet-A", hook: "10-Min Parent-Child Bedtime Journal Routine", share: 0.55, cpcMult: 0.90, dpvMult: 1.03, buyMult: 1.16 },
+            { code: "AdSet-B", hook: "Generic 'Kids Activity Book' Product Link", share: 0.45, cpcMult: 1.14, dpvMult: 0.95, buyMult: 0.78 }
           ]
         },
         biz: {
-          badge: "Business & Leadership Toolbooks",
+          badge: "Business Toolbooks Sample",
           spend: 1500,
-          convCost: 1.45,
-          qualRate: 74,
-          revRate: 16,
+          cpc: 1.05,
+          dpvRate: 78,
+          buyRate: 14,
           blindCpm: "$65–$95 CPM",
-          blindFactor: 2.35,
+          blindFactor: 2.15,
           rows: [
-            { code: "[B1-Founders]", hook: "1-Page Executive Framework + Chapter 1", share: 0.48, cMult: 0.95, rMult: 1.18 },
-            { code: "[B2-TeamLeads]", hook: "Manager Coaching Checklist Messenger Flow", share: 0.32, cMult: 1.06, rMult: 1.08 },
-            { code: "[B3-ColdLink]", hook: "Unqualified Free Book Offer", share: 0.20, cMult: 0.82, rMult: 0.40 }
+            { code: "AdSet-A", hook: "Founder 1-Page Framework + Look-Inside Bridge", share: 0.55, cpcMult: 0.94, dpvMult: 1.04, buyMult: 1.15 },
+            { code: "AdSet-B", hook: "Cold Direct-Link Leadership Book Cover", share: 0.45, cpcMult: 1.10, dpvMult: 0.94, buyMult: 0.80 }
           ]
         }
       };
 
       var curKey = "cbt";
+      var lastComputedRows = [];
+      var lastSummary = { spend: 0, clicks: 0, dpv: 0, purchases: 0, cpa: 0 };
 
       function showToast(msg) {
         var t = document.getElementById("toast");
@@ -502,52 +532,94 @@
       function recalc() {
         var preset = PRESETS[curKey];
         var spend = Number(document.getElementById("spendRange").value) || 1200;
-        var convCost = Number(document.getElementById("convCostRange").value) || 1.15;
-        var qualPct = Number(document.getElementById("qualRateRange").value) || 68;
-        var revPct = Number(document.getElementById("revRateRange").value) || 14;
+        var cpc = Number(document.getElementById("cpcRange").value) || 0.80;
+        var dpvPct = Number(document.getElementById("dpvRateRange").value) || 76;
+        var buyPct = Number(document.getElementById("buyRateRange").value) || 12;
 
-        document.getElementById("spendVal").textContent = "$" + spend.toLocaleString() + " / mo";
-        document.getElementById("convCostVal").textContent = "$" + convCost.toFixed(2) + " / conv";
-        document.getElementById("qualRateVal").textContent = qualPct + "% download book";
-        document.getElementById("revRateVal").textContent = revPct + "% leave review";
+        document.getElementById("spendVal").textContent = "$" + spend.toLocaleString();
+        document.getElementById("cpcVal").textContent = "$" + cpc.toFixed(2) + " / click";
+        document.getElementById("dpvRateVal").textContent = dpvPct + "% reach Amazon DPV";
+        document.getElementById("buyRateVal").textContent = buyPct + "% purchase book";
         document.getElementById("presetBadge").textContent = preset.badge;
         document.getElementById("blindCpmVal").textContent = preset.blindCpm;
 
-        var totalConvs = spend / convCost;
-        var qualReaders = Math.max(1, Math.round(totalConvs * (qualPct / 100)));
-        var totalRevs = Math.max(1, Math.round(qualReaders * (revPct / 100)));
-        var cpr = spend / totalRevs;
+        // Allocate exact integer row budgets so row spends ALWAYS sum 100% to total spend
+        var spendA = Math.round(spend * preset.rows[0].share);
+        var rowSpends = [spendA, spend - spendA];
 
-        var blindCpr = cpr * preset.blindFactor;
-        var blindRevs = Math.max(1, Math.round(spend / blindCpr));
+        var sumSpend = 0;
+        var sumClicks = 0;
+        var sumDpv = 0;
+        var sumPurchases = 0;
+        var computedRows = [];
 
-        document.getElementById("pulseCprVal").textContent = "$" + cpr.toFixed(2);
-        document.getElementById("pulseReadersVal").textContent = qualReaders.toLocaleString() + " readers";
-        document.getElementById("pulseRevsVal").textContent = totalRevs.toLocaleString() + " reviews";
-        document.getElementById("blindCprVal").textContent = "$" + blindCpr.toFixed(2);
-        document.getElementById("blindRevsVal").textContent = "~" + blindRevs.toLocaleString() + " reviews";
-
-        var tbody = document.getElementById("ledgerBody");
-        var html = "";
         for (var i = 0; i < preset.rows.length; i++) {
           var r = preset.rows[i];
-          var rSpend = Math.round(spend * r.share);
-          var rConvs = rSpend / (convCost * r.cMult);
-          var rQual = Math.max(1, Math.round(rConvs * (qualPct / 100)));
-          var rRev = Math.max(1, Math.round(rQual * ((revPct / 100) * r.rMult)));
-          var rCpr = rSpend / rRev;
-          var keep = rCpr <= 14.0;
+          var rSpend = rowSpends[i];
+          var rClicks = Math.max(1, Math.round(rSpend / (cpc * r.cpcMult)));
+          var rDpvRate = Math.min(0.98, (dpvPct / 100) * r.dpvMult);
+          var rDpv = Math.max(1, Math.round(rClicks * rDpvRate));
+          var rBuyRate = Math.min(0.95, (buyPct / 100) * r.buyMult);
+          var rPurchases = Math.max(1, Math.round(rDpv * rBuyRate));
+          var rCpa = rSpend / rPurchases;
+
+          sumSpend += rSpend;
+          sumClicks += rClicks;
+          sumDpv += rDpv;
+          sumPurchases += rPurchases;
+
+          computedRows.push({
+            code: r.code,
+            hook: r.hook,
+            spend: rSpend,
+            clicks: rClicks,
+            dpv: rDpv,
+            purchases: rPurchases,
+            cpa: rCpa
+          });
+        }
+
+        // Top KPI cards use the EXACT integer sums from the Ad-Set rows (0 rounding mismatch ever!)
+        var totalCpa = sumSpend / sumPurchases;
+        lastComputedRows = computedRows;
+        lastSummary = { spend: sumSpend, clicks: sumClicks, dpv: sumDpv, purchases: sumPurchases, cpa: totalCpa };
+        var blindCpa = totalCpa * preset.blindFactor;
+        var blindSales = Math.max(1, Math.round(sumSpend / blindCpa));
+
+        document.getElementById("pulseCpaVal").textContent = "$" + totalCpa.toFixed(2);
+        document.getElementById("pulseDpvVal").textContent = sumDpv.toLocaleString() + " DPVs";
+        document.getElementById("pulseSalesVal").textContent = sumPurchases.toLocaleString() + " books";
+        document.getElementById("blindCpaVal").textContent = "$" + blindCpa.toFixed(2);
+        document.getElementById("blindSalesVal").textContent = "~" + blindSales.toLocaleString() + " books";
+
+        var html = "";
+        for (var j = 0; j < computedRows.length; j++) {
+          var cr = computedRows[j];
+          var isWinner = j === 0 || cr.cpa <= totalCpa;
           html += "<tr>" +
-            "<td><code>" + r.code + "</code></td>" +
-            "<td>" + r.hook + "</td>" +
-            "<td>$" + rSpend.toLocaleString() + "</td>" +
-            "<td>" + rQual.toLocaleString() + "</td>" +
-            "<td><strong>" + rRev.toLocaleString() + "</strong></td>" +
-            "<td style='color:" + (keep ? "#6ee7b7" : "#fda4af") + ";font-weight:800;'>$" + rCpr.toFixed(2) + "</td>" +
-            "<td><span class='" + (keep ? "pill-ok" : "pill-pend") + "'>" + (keep ? "SCALE WINNER" : "KILL FREEBIE AD") + "</span></td>" +
+            "<td><code>" + cr.code + "</code></td>" +
+            "<td>" + cr.hook + "</td>" +
+            "<td>$" + cr.spend.toLocaleString() + "</td>" +
+            "<td>" + cr.clicks.toLocaleString() + "</td>" +
+            "<td>" + cr.dpv.toLocaleString() + "</td>" +
+            "<td><strong>" + cr.purchases.toLocaleString() + "</strong></td>" +
+            "<td style='color:" + (isWinner ? "#6ee7b7" : "#fda4af") + ";font-weight:800;'>$" + cr.cpa.toFixed(2) + "</td>" +
+            "<td><span class='" + (isWinner ? "pill-ok" : "pill-pend") + "'>" + (isWinner ? "SCALE" : "SHIFT") + "</span></td>" +
           "</tr>";
         }
-        tbody.innerHTML = html;
+        document.getElementById("ledgerBody").innerHTML = html;
+
+        document.getElementById("ledgerFoot").innerHTML =
+          "<tr>" +
+            "<td>Total</td>" +
+            "<td>Reconciled 2-Ad-Set Sum</td>" +
+            "<td>$" + sumSpend.toLocaleString() + "</td>" +
+            "<td>" + sumClicks.toLocaleString() + "</td>" +
+            "<td>" + sumDpv.toLocaleString() + "</td>" +
+            "<td>" + sumPurchases.toLocaleString() + "</td>" +
+            "<td style='color:#6ee7b7;'>$" + totalCpa.toFixed(2) + "</td>" +
+            "<td>100%</td>" +
+          "</tr>";
       }
 
       document.querySelectorAll(".chip-btn").forEach(function (btn) {
@@ -557,28 +629,41 @@
           curKey = btn.getAttribute("data-preset") || "cbt";
           var p = PRESETS[curKey];
           document.getElementById("spendRange").value = p.spend;
-          document.getElementById("convCostRange").value = p.convCost;
-          document.getElementById("qualRateRange").value = p.qualRate;
-          document.getElementById("revRateRange").value = p.revRate;
+          document.getElementById("cpcRange").value = p.cpc;
+          document.getElementById("dpvRateRange").value = p.dpvRate;
+          document.getElementById("buyRateRange").value = p.buyRate;
           recalc();
         });
       });
 
-      ["spendRange", "convCostRange", "qualRateRange", "revRateRange"].forEach(function (id) {
+      ["spendRange", "cpcRange", "dpvRateRange", "buyRateRange"].forEach(function (id) {
         document.getElementById(id).addEventListener("input", recalc);
       });
 
       document.getElementById("dlTrackerBtn").addEventListener("click", function () {
-        var csv = "\uFEFFAd_Set_Stamp,Campaign_Book_Title,Messenger_Thread_ID,Reader_First_Name,Qualified_Intent_Pass,Book_Sent_Date,Day7_FollowUp_Sent,Self_Reported_Review,Verified_Amazon_Review_URL,Ad_Set_Spend_USD\n" +
-          "[C1-Parents],Teen CBT Workbook,psid_998412,Sarah M.,YES,2026-12-10,2026-12-17,YES,https://www.amazon.com/gp/customer-reviews/R2SAMPLE1,1.08\n" +
-          "[C2-Counselors],Teen CBT Workbook,psid_998449,David K.,YES,2026-12-10,2026-12-17,PENDING,,1.24\n" +
-          "[C3-FreebieCtrl],Teen CBT Workbook,psid_998502,Guest_11,NO (Filtered),,,NO,,0.85\n";
+        var lines = [
+          "Data_Label,Meta_Ad_Set,Creative_Angle_Sample,Amazon_Attribution_Tag,Spend_USD,Clicks,Amazon_Detail_Page_Views_14d,Amazon_Purchases_14d,Cost_Per_Purchase_USD"
+        ];
+        for (var i = 0; i < lastComputedRows.length; i++) {
+          var r = lastComputedRows[i];
+          var safeHook = '"' + String(r.hook).replace(/"/g, '""') + '"';
+          lines.push(
+            "SAMPLE_DATA," + r.code + "," + safeHook + ",maas_" + r.code.toLowerCase().replace(/[^a-z0-9]/g, "_") + "_" + curKey + "," +
+            r.spend + "," + r.clicks + "," + r.dpv + "," + r.purchases + "," + r.cpa.toFixed(2)
+          );
+        }
+        lines.push(
+          "SAMPLE_TOTAL,Total_Reconciled,\"Reconciled 2-Ad-Set Sum\",--," +
+          lastSummary.spend + "," + lastSummary.clicks + "," + lastSummary.dpv + "," + lastSummary.purchases + "," + lastSummary.cpa.toFixed(2)
+        );
+        var csv = "\uFEFF" + lines.join("\r\n") + "\r\n";
+        window.__lastBookPulseCsv = csv;
         var blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
         var a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
-        a.download = "BookPulse_AdSet_to_Amazon_Review_Tracker.csv";
+        a.download = "BookPulse_2AdSet_Amazon_Purchase_Report_Sample.csv";
         a.click();
-        showToast("Downloaded UTF-8 Excel Attribution Tracker CSV!");
+        showToast("Downloaded Reconciled Sample 2-Ad-Set CSV!");
       });
 
       function fallbackCopy(txt) {
@@ -588,14 +673,14 @@
         ta.select();
         try { document.execCommand("copy"); } catch (e) {}
         ta.remove();
-        showToast("Copied $149 Pilot Scope to clipboard!");
+        showToast("Copied US$149 2-Ad-Set Pilot Scope!");
       }
 
       document.getElementById("copyBriefBtn").addEventListener("click", function () {
-        var txt = "BookPulse $149 Single-Book Pilot Scope (SnapSuite Labs):\n1) Storefront & Ad-Copy Meta Health/CPM Penalty De-Flagging + GTM/Pixel Deduplication Audit;\n2) Ad-Set Icebreaker Stamps ([Ref: AdSet]) + Automated Cost-per-Reported-Review Attribution Sheet;\n3) 3 High-Intent Reader-Qualification Hooks to cut freebie clickers & lower Cost/Review.";
+        var txt = "BookPulse US$149 Single-Book 2-Ad-Set Pilot (SnapSuite Labs):\n1) Per-Ad-Set Official Amazon Attribution tags comparing Clicks, Detail Page Views (DPV) & 14-day Amazon Purchases across 2 Meta Ad Sets;\n2) Storefront & Ad-Copy Meta Health/CPM Penalty De-Flagging + GTM/Pixel Deduplication Audit;\n3) Reconciled 2-Ad-Set Amazon Purchase Report & scale/shift worksheet.";
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(txt).then(function () {
-            showToast("Copied $149 Pilot Scope to clipboard!");
+            showToast("Copied US$149 2-Ad-Set Pilot Scope!");
           }).catch(function () {
             fallbackCopy(txt);
           });

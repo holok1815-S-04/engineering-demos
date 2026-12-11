@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Commerce Table &amp; Leading-Zero SKU to Clean CSV / SQL / Markdown Cleaner — SheetSnap Lab</title>
+  <meta name="description" content="Convert messy Shopify, Shopline, Rakuten (税込), Olive Young (원), and supplier HTML/TSV price tables into clean UTF-8 Excel CSV, ANSI SQL INSERT, and Markdown while preserving 00-prefixed SKUs and tracking numbers." />
+  <link rel="canonical" href="https://holok1815-s-04.github.io/engineering-demos/ecommerce-sku-csv-excel-cleaner/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SheetSnap E-Commerce SKU & Multi-Currency Table Cleaner",
+    "operatingSystem": "Web Browser, Chrome Extension",
+    "applicationCategory": "BusinessApplication",
+    "url": "https://holok1815-s-04.github.io/engineering-demos/ecommerce-sku-csv-excel-cleaner/",
+    "offers": [
+      { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "SheetSnap Pro Lifetime", "price": "29.00", "priceCurrency": "USD", "url": "https://buy.stripe.com/6oUeVd1YjcNe6eiaU6bbG00" }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #070d19;
+      --panel: #0f172a;
+      --panel-2: #16223b;
+      --border: rgba(148, 163, 184, 0.2);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --sky: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; overflow-x: hidden;
+      background:
+        radial-gradient(860px 360px at 50% -100px, rgba(245, 158, 11, 0.16), rgba(56, 189, 248, 0.08) 55%, transparent 80%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.26);
+      color: #bae6fd;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.88em;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 22px 16px 56px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    .brand { font-weight: 800; font-size: 15px; color: #f8fafc; text-decoration: none; }
+    .nav-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-pill { text-decoration: none; font-size: 12.5px; font-weight: 700; color: #cbd5e1; background: rgba(255,255,255,0.06); border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px; }
+    .hero {
+      background: linear-gradient(145deg, rgba(245, 158, 11, 0.14), rgba(15, 23, 42, 0.92) 58%, rgba(16, 185, 129, 0.12));
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 9px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(21px, 3.1vw, 31px); line-height: 1.22; }
+    .hero p { margin: 0; color: #cbd5e1; font-size: 14.5px; max-width: 860px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 18px; margin-bottom: 16px; min-width: 0; }
+    .card h2 { margin: 0 0 10px; font-size: 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .chips { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 10px; }
+    .chip { background: var(--panel-2); border: 1px solid var(--border); color: #e2e8f0; font-size: 12px; font-weight: 700; padding: 6px 11px; border-radius: 8px; cursor: pointer; }
+    .chip.active { background: rgba(16, 185, 129, 0.2); border-color: var(--emerald); color: #a7f3d0; }
+    textarea, pre {
+      width: 100%;
+      min-height: 195px;
+      background: #060b15;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12.2px;
+      line-height: 1.48;
+      padding: 12px;
+      margin: 0;
+    }
+    pre { overflow-x: auto; color: #a7f3d0; white-space: pre-wrap; word-break: break-word; scrollbar-width: thin; scrollbar-color: #334155 #060b15; }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .btn {
+      border: 0; border-radius: 10px; padding: 10px 14px; font-size: 13px; font-weight: 800;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-emerald { background: linear-gradient(135deg, #059669, #10b981); color: #fff; }
+    .btn-amber { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; }
+    .btn-ghost { background: rgba(255,255,255,0.07); border: 1px solid var(--border); color: #e2e8f0; }
+    .stats-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-bottom: 12px; }
+    .stat { background: var(--panel-2); border: 1px solid var(--border); border-radius: 11px; padding: 9px 11px; }
+    .stat .k { font-size: 10.5px; color: var(--muted); text-transform: uppercase; }
+    .stat .v { font-size: 18px; font-weight: 900; margin-top: 2px; }
+    .cta-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 860px) { .cta-grid { grid-template-columns: 1fr; } }
+    .cta-box { background: var(--panel-2); border: 1px solid var(--border); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .toast { position: fixed; bottom: 20px; right: 20px; background: #10b981; color: #032219; font-weight: 800; font-size: 13px; padding: 9px 15px; border-radius: 999px; display: none; z-index: 90; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topbar">
+      <a class="brand" href="../store/">⚡ SheetSnap Lab · SnapSuite Store</a>
+      <div class="nav-row">
+        <a class="nav-pill" href="https://chromewebstore.google.com/detail/mhbggdcookdbjlhhphlhbabpbekmnaig" target="_blank" rel="noopener">Official Chrome Extension</a>
+        <a class="nav-pill" href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener">TripSnap Travel &amp; Daigou App</a>
+        <a class="nav-pill" href="../store/">All 19 Products</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <span class="badge">Zero-Telemetry SheetSnap v1.2 Engine Preview</span>
+      <h1>Clean Messy E-Commerce Price Tables Without Losing <code>00</code>-Prefixed SKUs</h1>
+      <p>
+        Standard spreadsheet imports turn <code>HK$1,280.50</code>, <code>¥5,500 (税込)</code>, and <code>28,000원</code> into un-summable text while silently stripping leading zeros from SKUs like <code>004821</code> and tracking IDs. Paste any TSV/CSV or load an Asian/Shopify supplier sample below to export typed <strong>Excel CSV (UTF-8 BOM)</strong>, <strong>ANSI SQL INSERT</strong>, or <strong>JSON</strong>.
+      </p>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2>
+          <span>1. Input Supplier / Storefront Table</span>
+          <span style="font-size:12px;color:var(--muted);">100% Local Browser Engine</span>
+        </h2>
+        <div class="chips" id="sampleRow">
+          <button type="button" class="chip active" data-sample="daigou">Sample A: JP Rakuten (税込) &amp; KR Olive Young (원)</button>
+          <button type="button" class="chip" data-sample="shopify">Sample B: Shopify / SF Express Reconciliation</button>
+        </div>
+        <textarea id="rawInput" aria-label="Raw table data"></textarea>
+        <div class="btn-row">
+          <button type="button" class="btn btn-emerald" id="cleanBtn">✨ Clean Currencies &amp; Protect SKUs</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>
+          <span>2. Typed Clean Output</span>
+          <div class="chips" id="fmtRow" style="margin:0;">
+            <button type="button" class="chip active" data-fmt="sql">ANSI SQL</button>
+            <button type="button" class="chip" data-fmt="csv">Excel CSV</button>
+            <button type="button" class="chip" data-fmt="json">Typed JSON</button>
+          </div>
+        </h2>
+        <div class="stats-bar">
+          <div class="stat"><div class="k">Protected 0-SKUs</div><div class="v" id="stSkus" style="color:#38bdf8;">3</div></div>
+          <div class="stat"><div class="k">Cleaned Prices</div><div class="v" id="stPrices" style="color:#34d399;">3</div></div>
+          <div class="stat"><div class="k">Rows Parsed</div><div class="v" id="stRows">3</div></div>
+        </div>
+        <pre id="outBox"></pre>
+        <div class="btn-row">
+          <button type="button" class="btn btn-emerald" id="copyBtn">📋 Copy Clean Output</button>
+          <button type="button" class="btn btn-ghost" id="dlCsvBtn">📥 Download UTF-8 BOM Excel CSV</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>🚀 Scrape Live Web Tables in 1 Click With SheetSnap Official Chrome Extension</h2>
+      <div class="cta-grid">
+        <div class="cta-box">
+          <div>
+            <div style="font-size:11.5px;color:#38bdf8;font-weight:800;margin-bottom:4px;">GOOGLE CHROME WEB STORE</div>
+            <div style="font-size:16px;font-weight:800;margin-bottom:6px;">SheetSnap Free Edition</div>
+            <div style="font-size:13px;color:#cbd5e1;">1-click HTML table &amp; ARIA grid to native typed Excel (<code>.xlsx</code>), CSV, Markdown, and JSON directly on any webpage.</div>
+          </div>
+          <a class="btn btn-ghost" href="https://chromewebstore.google.com/detail/mhbggdcookdbjlhhphlhbabpbekmnaig" target="_blank" rel="noopener">💻 Install Free from Chrome Store</a>
+        </div>
+
+        <div class="cta-box" style="border-color:rgba(245,158,11,0.5);">
+          <div>
+            <div style="font-size:11.5px;color:#fde68a;font-weight:800;margin-bottom:4px;">PRO LIFETIME LICENSE</div>
+            <div style="font-size:16px;font-weight:800;margin-bottom:6px;">SheetSnap Pro ($29 One-Time)</div>
+            <div style="font-size:13px;color:#cbd5e1;">Unlock multi-page batch table merging, custom cleanup recipes, native multi-sheet <code>.xlsx</code> workbooks &amp; upcoming SQL export.</div>
+          </div>
+          <a class="btn btn-amber" href="https://buy.stripe.com/6oUeVd1YjcNe6eiaU6bbG00" target="_blank" rel="noopener">⚡ Buy Lifetime Pro ($29 Stripe)</a>
+        </div>
+
+        <div class="cta-box">
+          <div>
+            <div style="font-size:11.5px;color:#34d399;font-weight:800;margin-bottom:4px;">12-HOUR DONE-FOR-YOU SERVICE</div>
+            <div style="font-size:16px;font-weight:800;margin-bottom:6px;">CSV &amp; Freight Audit (HK$480)</div>
+            <div style="font-size:13px;color:#cbd5e1;">Got 10,000+ garbled Shopify/Shopline rows or SF Express monthly freight bills? Fixed-fee 12h reconciliation without backend login.</div>
+          </div>
+          <a class="btn btn-emerald" href="../csv-freight-rescue/">📦 View 12h CSV Rescue →</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast">Copied!</div>
+
+  <script>
+    const SAMPLES = {
+      daigou: [
+        'SKU_Code\tProduct_Name\tSupplier_Price\tQty\tPhone_Contact',
+        '004821\tSalomon XT-6 JP27.5cm\t¥28,600 (税込)\t4 pcs\t+852 9123 4567',
+        '009104\tOlive Young Collagen Set\t34,500원\t12 pcs\t+82 10-4421-8890',
+        '000772\tChiikawa Limited Plush\t2,420円（税抜）\t10 pcs\t+81 3-5555-0199'
+      ].join('\n'),
+      shopify: [
+        'Barcode_SKU\tWaybill_No\tNet_Settlement\tFee_Adjustment\tMargin_Pct',
+        '00881204\tSF1429901823\tHK$1,480.50\t(HK$42.00)\t24.5%',
+        '00194022\tSF1429901899\tNT$4,200 (含稅)\t(NT$120)\t19.8%',
+        '00031950\tSF1429901950\tUS$329.00\t$0.00\t31.0%'
+      ].join('\n')
+    };
+
+    let curFmt = 'sql';
+    let latestCsv = '';
+
+    function parseCell(raw) {
+      const s = String(raw || '').trim();
+      if (!s) return { kind: 'empty', value: null, hadPrice: false, hadZeroSku: false };
+      if (/^0\d+$/.test(s)) return { kind: 'text', value: s, hadPrice: false, hadZeroSku: true };
+      if (/^\+\d[\d\s()-]{6,22}\d$/.test(s)) return { kind: 'text', value: s, hadPrice: false, hadZeroSku: false };
+
+      let neg = false;
+      let w = s;
+      if (/^\(.*\)$/.test(w)) { neg = true; w = w.slice(1, -1).trim(); }
+      if (w.startsWith('-')) { neg = true; w = w.slice(1).trim(); }
+      if (w.endsWith('%')) {
+        const n = Number(w.slice(0, -1).replace(/,/g, ''));
+        if (Number.isFinite(n)) return { kind: 'percent', value: Number(((neg ? -1 : 1) * n / 100).toFixed(6)), hadPrice: false, hadZeroSku: false };
+      }
+      w = w.replace(/\s*(?:[\(\uFF08]\s*(?:税込|税抜|稅込|稅拔|含稅|未稅)\s*[\)\uFF09]|(?:税込|税抜|含稅))$/i, '').trim();
+      w = w.replace(/\s+(?:pcs?\.?|units?|items?)$/i, '').trim();
+      const priceRe = /^(?:HK\$|NT\$|US\$|S\$|[$¥￥₩€£฿])\s*|(?:\s*(?:円|원|元|บาท|HKD|USD|JPY|KRW|TWD))$/gi;
+      const hadPrice = priceRe.test(w);
+      w = w.replace(/^(?:HK\$|NT\$|US\$|S\$|[$¥￥₩€£฿])\s*/i, '').replace(/\s*(?:円|원|元|บาท|HKD|USD|JPY|KRW|TWD)$/i, '').trim();
+      if (/^\(.*\)$/.test(w)) { neg = true; w = w.slice(1, -1).trim(); }
+      if (/^\d{1,3}(?:,\d{3})*(?:\.\d+)?$/.test(w) || /^[1-9]\d*(?:\.\d+)?$/.test(w) || w === '0' || /^0\.\d+$/.test(w)) {
+        const num = (neg ? -1 : 1) * Number(w.replace(/,/g, ''));
+        return { kind: hadPrice ? 'currency' : (Number.isInteger(num) ? 'integer' : 'decimal'), value: num === 0 ? 0 : num, hadPrice, hadZeroSku: false };
+      }
+      return { kind: 'text', value: s, hadPrice: false, hadZeroSku: false };
+    }
+
+    function fallbackCopy(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch {}
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window.__tm);
+      window.__tm = setTimeout(() => { t.style.display = 'none'; }, 2200);
+    }
+
+    function renderOutput() {
+      const lines = (document.getElementById('rawInput').value || '').split(/\r?\n/).filter((l) => l.trim().length > 0);
+      if (lines.length < 2) return;
+      const sep = lines[0].includes('\t') ? '\t' : ',';
+      const headers = lines[0].split(sep).map((h, i) => h.trim() || ('col_' + (i + 1)));
+      const rows = lines.slice(1).map((l) => l.split(sep));
+
+      let zeroSkus = 0;
+      let prices = 0;
+      const parsedGrid = rows.map((r) => headers.map((_, i) => {
+        const p = parseCell(r[i] || '');
+        if (p.hadZeroSku) zeroSkus++;
+        if (p.hadPrice) prices++;
+        return p;
+      }));
+
+      document.getElementById('stSkus').textContent = String(zeroSkus);
+      document.getElementById('stPrices').textContent = String(prices);
+      document.getElementById('stRows').textContent = String(rows.length);
+
+      const csvEsc = (v) => {
+        const s = v === null || v === undefined ? '' : String(v);
+        return /[",\r\n]/.test(s) ? ('"' + s.replace(/"/g, '""') + '"') : s;
+      };
+      latestCsv = [headers.map(csvEsc).join(','), ...parsedGrid.map((r) => r.map((c) => csvEsc(c.value)).join(','))].join('\r\n');
+
+      if (curFmt === 'csv') {
+        document.getElementById('outBox').textContent = latestCsv;
+      } else if (curFmt === 'json') {
+        const objs = parsedGrid.map((r) => {
+          const o = {};
+          headers.forEach((h, i) => { o[h] = r[i].value; });
+          return o;
+        });
+        document.getElementById('outBox').textContent = JSON.stringify(objs, null, 2);
+      } else {
+        const cols = headers.map((h) => h.toLowerCase().replace(/[^a-z0-9_]+/g, '_').replace(/^_+|_+$/g, '') || 'col');
+        const colTypes = cols.map((_, i) => {
+          const kinds = parsedGrid.map((r) => r[i].kind).filter((k) => k !== 'empty');
+          if (kinds.length && kinds.every((k) => k === 'integer')) return 'BIGINT';
+          if (kinds.length && kinds.every((k) => k === 'currency' || k === 'decimal' || k === 'percent' || k === 'integer')) return 'NUMERIC';
+          return 'TEXT';
+        });
+        const createSql = 'CREATE TABLE IF NOT EXISTS "supplier_items" (\n' +
+          cols.map((c, i) => '  "' + c + '" ' + colTypes[i]).join(',\n') + '\n);';
+        const tuples = parsedGrid.map((r) => '  (' + r.map((c) => {
+          if (c.value === null) return 'NULL';
+          if (typeof c.value === 'number') return String(c.value);
+          return "'" + String(c.value).replace(/'/g, "''") + "'";
+        }).join(', ') + ')').join(',\n');
+        document.getElementById('outBox').textContent = createSql + '\n\nINSERT INTO "supplier_items" (' + cols.map((c) => '"' + c + '"').join(', ') + ')\nVALUES\n' + tuples + ';';
+      }
+    }
+
+    document.querySelectorAll('#sampleRow .chip').forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll('#sampleRow .chip').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('rawInput').value = SAMPLES[btn.dataset.sample] || SAMPLES.daigou;
+        renderOutput();
+      };
+    });
+
+    document.querySelectorAll('#fmtRow .chip').forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll('#fmtRow .chip').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        curFmt = btn.dataset.fmt;
+        renderOutput();
+      };
+    });
+
+    document.getElementById('cleanBtn').onclick = renderOutput;
+    document.getElementById('rawInput').oninput = renderOutput;
+
+    document.getElementById('copyBtn').onclick = () => {
+      const txt = document.getElementById('outBox').textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).catch(() => fallbackCopy(txt));
+      } else {
+        fallbackCopy(txt);
+      }
+      showToast('Copied clean output!');
+    };
+
+    document.getElementById('dlCsvBtn').onclick = () => {
+      const blob = new Blob(['\uFEFF' + latestCsv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'sheetsnap-cleaned-skus.csv';
+      a.click();
+      showToast('Downloaded UTF-8 BOM Excel CSV!');
+    };
+
+    document.getElementById('rawInput').value = SAMPLES.daigou;
+    renderOutput();
+  </script>
+</body>
+</html>

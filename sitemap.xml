@@ -66,4 +66,16 @@
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
+  <url>
+    <loc>https://holok1815-s-04.github.io/engineering-demos/hk-express-carryon-japan-customs-checker/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://holok1815-s-04.github.io/engineering-demos/ecommerce-sku-csv-excel-cleaner/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
 </urlset>

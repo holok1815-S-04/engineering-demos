@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>HK Express 7kg 手提行李超重計算機＋日本海關尿袋 Wh・無線直髮夾・半熟芝士撻登機秒查｜旅神 TripSnap</title>
+  <meta name="description" content="香港人飛日本韓國必備防罰款工具！即時試算 HK Express (UO) 隨心飛／輕便飛及樂桃航空 2 件合共 7.0kg 手提＋寄艙戰利品重量分配（免登機閘口罰 HK$800），附 20000mAh 尿袋 Wh 換算、日本出境無線直髮夾、半熟芝士撻布甸、清酒免稅額及肉乾海關違禁品 10 秒自檢。" />
+  <meta name="keywords" content="HK Express 7kg, UO 隨心飛 手提行李, HK Express 超重罰款 800, 樂桃航空 7kg, 日本出境 無線直髮夾, 20000mAh 尿袋 Wh 上機, 半熟芝士撻 手提行李, 日本海關 違禁品, 旅神 TripSnap" />
+  <link rel="canonical" href="https://holok1815-s-04.github.io/engineering-demos/hk-express-carryon-japan-customs-checker/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="zh_HK" />
+  <meta property="og:title" content="HK Express 7kg 手提行李超重計算機＋日本海關尿袋 Wh・無線直髮夾・半熟芝士撻登機秒查｜旅神 TripSnap" />
+  <meta property="og:description" content="10 秒計清 UO 隨心飛／樂桃 7.0kg 手提＋寄艙戰利品配重，自動將清酒與半熟芝士撻撥入寄艙，一鍵智能搬位免登機口罰 HK$800！" />
+  <meta property="og:url" content="https://holok1815-s-04.github.io/engineering-demos/hk-express-carryon-japan-customs-checker/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "HK Express 7kg 手提行李防超重計算機＆日本海關手信尿袋 Wh 秒查（旅神 TripSnap）",
+        "operatingSystem": "iOS, Android, Web Browser (Offline PWA)",
+        "applicationCategory": "TravelApplication",
+        "inLanguage": "zh-HK",
+        "url": "https://holok1815-s-04.github.io/engineering-demos/hk-express-carryon-japan-customs-checker/",
+        "installUrl": "https://tripsnap-hk.snapsuite-labs.workers.dev",
+        "description": "專為香港自由行旅客設計的廉航（HK Express / Peach / 大灣區航空）7kg 手提與寄艙行李戰利品重量分配防罰款秒算器，內置民航局尿袋 mAh 轉 Wh 換算及日本／韓國海關違禁品（無線直髮夾、半熟芝士撻、清酒免稅額）即時查詢。",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "HKD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://tripsnap-hk.snapsuite-labs.workers.dev"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "HK Express 隨心飛 7kg 包唔包隨身袋？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "包括在內！根據 HK Express（UO）最新行李新制，「隨心飛 Lite」允許攜帶 1 件登機行李加 1 件隨身物品（如背囊、斜孭袋或相機袋），但兩件合共總重量嚴格不得超過 7.0 kg（而「輕便飛 Ultra Lite」則僅限 1 件隨身物品 ≤7.0 kg）。若去到登機閘口（Boarding Gate）被地勤磅出超重，即場改寄艙每件閘口行李費高達 HK$800！"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "日本出境無線直髮夾可以寄艙嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "唔可以！根據日本國土交通省民航安檢規定（適用於羽田、成田、關西、福岡、新千歲等所有日本機場），凡內置「不可拆出式鋰電池」的無線直髮夾或捲髮器，手提上機與寄艙托運一律嚴禁攜帶，過安檢必被沒收！只有「插電式有線直髮夾」或「可完全拆出鋰電池（電池 ≤160Wh 跟身手提、機身寄艙）」款式先可以帶上飛機。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "20000mAh 尿袋幾多 Wh 可以上機？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "民航局以瓦時（Wh = mAh × 電芯電壓 V ÷ 1000）計算。一般 20,000mAh 行動電源（標準 3.7V 電壓）折合為 74Wh（若為 3.85V 快充電芯則為 77Wh），遠低於國際民航局 100Wh 免申報上限（約 27,000mAh），可以免申報跟身手提上機！切記尿袋嚴禁寄艙，機身必須印有清晰容量標示，且航程中禁止放於頭頂行李架充電。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "半熟芝士撻同布甸可以手提上機嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "唔可以手提過安檢！日本半熟芝士撻、布甸、果凍、蒟蒻啫喱（ゼリー）、明太子、樽裝泡菜及味噌均被機場安檢歸類為「液體、凝膠及噴霧類（LAGs）」。只要單一容器或禮盒超過 100ml（或 100g），放手提行李過安檢必被沒收！必須放入已購買額度的寄艙行李托運，或通過出境安檢後在禁區免稅店購買。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "日本買清酒、梅酒同威士忌返香港海關免稅額幾多？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "年滿 18 歲旅客入境香港，凡酒精濃度高於 30% 的烈酒（如部分威士忌、高濃度燒酎）免稅上限為 1 公升；而酒精濃度 30% 或以下的餐酒、一般日本酒（清酒通常約 15%–16%）及梅酒，香港目前豁免酒稅（惟須為合理自用數量）。注意所有超過 100ml 的酒類均不可手提過安檢（禁區免稅店密封袋除外），必須妥善包好放入寄艙行李。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --canvas: linear-gradient(180deg, #EFF6FF 0%, #F8FAFC 42%, #FFF7ED 100%);
+      --card: #FFFFFF;
+      --card-2: #F8FAFC;
+      --surface-2: #F1F5F9;
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --ink: #0F172A;
+      --ink-2: #334155;
+      --muted: #475569;
+      --brand: #FF4757;
+      --brand-2: #FF6B81;
+      --brand-soft: #FFF1F2;
+      --brand-ink: #BE123C;
+      --sky: #0284C7;
+      --sky-2: #38BDF8;
+      --sky-soft: #E0F2FE;
+      --sky-ink: #0369A1;
+      --ok: #059669;
+      --ok-soft: #ECFDF5;
+      --ok-border: rgba(5, 150, 105, 0.30);
+      --ok-ink: #047857;
+      --warn: #D97706;
+      --warn-soft: #FFFBEB;
+      --warn-border: rgba(217, 119, 6, 0.34);
+      --warn-ink: #B45309;
+      --ban: #E11D48;
+      --ban-soft: #FFF1F2;
+      --ban-border: rgba(225, 29, 72, 0.30);
+      --ban-ink: #BE123C;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.06), 0 2px 8px rgba(15, 23, 42, 0.03);
+      --bp-shadow: 0 16px 38px rgba(2, 132, 199, 0.11), 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--canvas);
+      background-attachment: fixed;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.52;
+      overflow-x: hidden;
+    }
+    .wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 16px 14px 64px;
+    }
+
+    /* Top Nav */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 15px;
+      color: var(--ink);
+    }
+    .top-badge {
+      background: var(--brand-soft);
+      color: var(--brand-ink);
+      border: 1px solid rgba(255, 71, 87, 0.28);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .nav-pills {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .nav-pill {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink-2);
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      padding: 6px 11px;
+      border-radius: 999px;
+    }
+    .nav-pill.cta {
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      color: #FFFFFF;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(255, 71, 87, 0.25);
+    }
+
+    /* Boarding Pass Hero */
+    .bp-hero {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--bp-shadow);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .bp-stripe {
+      height: 5px;
+      background: linear-gradient(90deg, #FF4757 0%, #FF6B81 36%, #0284C7 70%, #38BDF8 100%);
+    }
+    .bp-body {
+      padding: 20px 20px 16px;
+    }
+    .bp-flight-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(90deg, #F0F9FF 0%, #FFF1F2 100%);
+      border: 1px solid rgba(2, 132, 199, 0.18);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+    .iata {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      line-height: 1.05;
+      color: var(--ink);
+    }
+    .iata.dest {
+      background: linear-gradient(135deg, var(--brand), var(--sky));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .city-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .flight-mid {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 70px;
+    }
+    .flight-dash-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .flight-dash {
+      flex: 1;
+      border-top: 1.5px dashed rgba(2, 132, 199, 0.42);
+    }
+    .plane-pill {
+      background: var(--sky-soft);
+      color: var(--sky-ink);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .bp-hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(20px, 3vw, 29px);
+      font-weight: 900;
+      line-height: 1.26;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .bp-hero p {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: var(--ink-2);
+      max-width: 920px;
+    }
+    .bp-perf {
+      position: relative;
+      height: 14px;
+      display: flex;
+      align-items: center;
+      background: var(--card);
+    }
+    .bp-perf-line {
+      width: 100%;
+      border-top: 1.5px dashed var(--border-strong);
+      margin: 0 14px;
+    }
+    .bp-notch {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #F1F6FD;
+      border: 1px solid var(--border);
+    }
+    .bp-notch.l { left: -10px; }
+    .bp-notch.r { right: -10px; }
+    .bp-stub {
+      background: linear-gradient(90deg, #F0F9FF 0%, #FFF1F2 100%);
+      padding: 12px 20px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .cta-hero-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      background: linear-gradient(135deg, #FF4757 0%, #EA580C 100%);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 900;
+      padding: 12px 18px;
+      border-radius: 13px;
+      box-shadow: 0 8px 20px rgba(255, 71, 87, 0.28);
+      text-align: center;
+      line-height: 1.35;
+    }
+    .cta-hero-btn:hover { opacity: 0.95; }
+
+    /* Two-Column Interactive Workspace */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 16px;
+      align-items: start;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 920px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 19px;
+      box-shadow: var(--shadow);
+      padding: 16px;
+      margin-bottom: 16px;
+      min-width: 0;
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .card-head h2 {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .sub-pill {
+      background: var(--sky-soft);
+      color: var(--sky-ink);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .lbl {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      margin: 9px 0 5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .sel, .inp {
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 8.5px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      text-overflow: ellipsis;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 8px;
+    }
+    .meter-panel {
+      background: var(--card-2);
+      border: 1px solid var(--border-strong);
+      border-radius: 15px;
+      padding: 12px;
+      margin: 10px 0;
+    }
+    .bar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+    .track {
+      width: 100%;
+      height: 10px;
+      background: rgba(15, 23, 42, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .fill {
+      height: 100%;
+      width: 0%;
+      transition: width 0.24s ease;
+      border-radius: 999px;
+    }
+    .fill-ok { background: linear-gradient(90deg, #0284C7, #059669); }
+    .fill-warn { background: linear-gradient(90deg, #F59E0B, #EA580C); }
+    .fill-ban { background: linear-gradient(90deg, #FF4757, #E11D48); }
+
+    .verdict {
+      border-radius: 11px;
+      padding: 9px 11px;
+      font-size: 12.5px;
+      font-weight: 800;
+      line-height: 1.42;
+      margin-top: 7px;
+      word-break: break-word;
+    }
+    .verdict-ok { background: var(--ok-soft); border: 1px solid var(--ok-border); color: var(--ok-ink); }
+    .verdict-warn { background: var(--warn-soft); border: 1px solid var(--warn-border); color: var(--warn-ink); }
+    .verdict-ban { background: var(--ban-soft); border: 1px solid var(--ban-border); color: var(--ban-ink); }
+
+    .btn-primary {
+      width: 100%;
+      border: 0;
+      border-radius: 11px;
+      padding: 10px 13px;
+      font-size: 13px;
+      font-weight: 900;
+      color: #FFFFFF;
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      box-shadow: 0 4px 12px rgba(255, 71, 87, 0.24);
+      cursor: pointer;
+    }
+    .btn-sky {
+      background: linear-gradient(135deg, #0284C7, #0EA5E9);
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.22);
+    }
+    .mini-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-2);
+      border-radius: 7px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      margin-bottom: 9px;
+    }
+    .preset-btn {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 9px;
+      text-align: left;
+      cursor: pointer;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .preset-btn:hover { border-color: var(--sky); }
+    .preset-btn.liq {
+      background: var(--warn-soft);
+      border-color: var(--warn-border);
+    }
+    .preset-btn .pt { font-size: 12px; font-weight: 800; color: var(--ink); line-height: 1.28; }
+    .preset-btn .ps { font-size: 10.5px; font-weight: 700; color: var(--muted); line-height: 1.24; }
+    .preset-btn.liq .ps { color: var(--warn-ink); }
+
+    .loot-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .loot-row {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12px;
+    }
+    .bag-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .bag-tag.carry { background: var(--sky-soft); color: var(--sky-ink); border: 1px solid rgba(2, 132, 199, 0.26); }
+    .bag-tag.checked { background: var(--ok-soft); color: var(--ok-ink); border: 1px solid var(--ok-border); }
+    .bag-tag.forced { background: var(--warn-soft); color: var(--warn-ink); border: 1px solid var(--warn-border); }
+
+    .chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 6px 0;
+    }
+    .chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--ink-2);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--sky-soft);
+      border-color: var(--sky);
+      color: var(--sky-ink);
+    }
+
+    .seg {
+      display: flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+    }
+    .seg button {
+      flex: 1;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 6px 4px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .seg button.active {
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+    }
+
+    .rule-scroll {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 330px;
+      overflow-y: auto;
+      padding-right: 2px;
+      margin-top: 8px;
+    }
+    .rule-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 11px;
+      font-size: 12.5px;
+    }
+
+    /* 12-in-1 TripSnap Funnel Grid */
+    .dock-showcase {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      margin: 12px 0 14px;
+    }
+    @media (max-width: 780px) {
+      .dock-showcase { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (max-width: 380px) {
+      .dock-showcase { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+      .bp-body { padding: 14px 13px 12px; }
+      .bp-stub { padding: 11px 13px 13px; }
+      .card { padding: 13px; }
+      .iata { font-size: 19px; }
+      .plane-pill { font-size: 10px; padding: 2px 6px; }
+    }
+    .dock-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      text-decoration: none;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 9px 4px;
+      color: var(--ink);
+      font-size: 11.5px;
+      font-weight: 800;
+      text-align: center;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .dock-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--brand);
+    }
+    .dock-tile .ico {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      background: var(--sky-soft);
+    }
+
+    /* FAQ Grid */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 780px) {
+      .faq-grid { grid-template-columns: 1fr; }
+    }
+    .faq-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+    }
+    .faq-box h3 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .faq-box p {
+      margin: 0;
+      font-size: 12.8px;
+      color: var(--ink-2);
+      line-height: 1.52;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      background: #0F172A;
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: 999px;
+      display: none;
+      z-index: 99;
+      max-width: 92vw;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.28);
+    }
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 22px;
+    }
+    footer a { color: var(--sky-ink); font-weight: 700; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topbar" aria-label="頂部導航">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a class="brand-link" href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener">✈️ 旅神 TripSnap · 香港自由行實驗室</a>
+        <span class="top-badge">2026 最新 UO / 日本安檢規則</span>
+      </div>
+      <div class="nav-pills">
+        <a class="nav-pill" href="../store/">SnapSuite 官方商店</a>
+        <a class="nav-pill cta" href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener">📲 開啟完整版 TripSnap PWA ↗</a>
+      </div>
+    </nav>
+
+    <!-- BOARDING PASS HERO -->
+    <header class="bp-hero">
+      <div class="bp-stripe"></div>
+      <div class="bp-body">
+        <div class="bp-flight-strip">
+          <div>
+            <div class="iata">HKG</div>
+            <div class="city-lbl">🇭🇰 香港赤鱲角出發</div>
+          </div>
+          <div class="flight-mid">
+            <div class="flight-dash-row">
+              <span class="flight-dash"></span>
+              <span class="plane-pill">✈️ 7.0 kg 防罰款檢驗</span>
+              <span class="flight-dash"></span>
+            </div>
+            <div style="font-size:10px;font-weight:800;color:var(--muted);margin-top:3px;">UO · PEACH · GBA · JAPAN MLIT</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="iata dest">TYO / KIX</div>
+            <div class="city-lbl">東京・大阪・首爾 🇯🇵🇰🇷</div>
+          </div>
+        </div>
+
+        <h1>HK Express 7kg 手提行李超重計算機 ＋ 日本海關尿袋 Wh・<span style="white-space:nowrap;">無線直髮夾</span>・<span style="white-space:nowrap;">半熟芝士撻</span>登機秒查</h1>
+        <p>
+          HK Express（UO）「隨心飛 Lite」手提喼連隨身背囊<strong>兩件合共嚴限 7.0 kg</strong>，去到登機口超重即罰 <strong>HK$800</strong>！下面即時試算戰利品點樣分落手提同寄艙、自動攔截 <strong>&gt;100ml 清酒／半熟芝士撻</strong>防安檢沒收，再秒查 <strong>20,000mAh 尿袋 Wh</strong> 同<strong>日本出境無線直髮夾</strong>禁令。
+        </p>
+      </div>
+
+      <div class="bp-perf" aria-hidden="true">
+        <span class="bp-notch l"></span>
+        <div class="bp-perf-line"></div>
+        <span class="bp-notch r"></span>
+      </div>
+
+      <div class="bp-stub">
+        <div style="font-size:12.5px;font-weight:800;color:var(--ink-2);">
+          💡 想連埋 <strong>IG 戰利品相片搵舖、日韓藥妝萬寧格價、旅遊神卡 PK、旅伴雲端同步清單</strong> 一齊用？
+        </div>
+        <a class="cta-hero-btn" href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener">
+          ✈️ 打開完整版《旅神 TripSnap》12 合 1 隨身神器（免下載・斷網照用）
+        </a>
+      </div>
+    </header>
+
+    <!-- INTERACTIVE 2-COLUMN TOOLS -->
+    <div class="main-grid">
+      <!-- LEFT: 7KG LUGGAGE WEIGHT REBALANCER -->
+      <section class="card" aria-label="廉航 7kg 手提與寄艙行李配重計算機">
+        <div class="card-head">
+          <h2>⚖️ 1. 廉航 7kg 手提＋寄艙防罰 HK$800 秒算器</h2>
+          <span class="sub-pill" id="quotaBadge">手提 7.0kg / 寄艙 20kg</span>
+        </div>
+
+        <div class="lbl" style="margin-top:0;"><span>✈️ 揀選航空公司＆票種規例</span></div>
+        <select id="airlineSel" class="sel" style="margin-bottom:8px;">
+          <option value="uo_7">HK Express 隨心飛 Lite / 輕便飛（手提+隨身 2件合共 ≤ 7.0 kg！登機閘口超重罰 HK$800）</option>
+          <option value="peach_7">Peach 樂桃航空（手提 2件合共 ≤ 7.0 kg）</option>
+          <option value="gba_7">大灣區航空 GBA（手提 ≤ 7.0 kg）</option>
+          <option value="jeju_10">濟州航空 / 韓亞廉航（手提 ≤ 10.0 kg）</option>
+        </select>
+
+        <div class="grid-2">
+          <div>
+            <div class="lbl" style="margin-top:0;"><span>👥 同行人數</span></div>
+            <select id="paxSel" class="sel">
+              <option value="1">1 人獨遊</option>
+              <option value="2">2 人同行</option>
+              <option value="3">3 人同行</option>
+              <option value="4">4 人同行</option>
+              <option value="5">5 人同行</option>
+              <option value="6">6 人同行</option>
+            </select>
+          </div>
+          <div>
+            <div class="lbl" style="margin-top:0;"><span>🧳 已買寄艙總額度</span></div>
+            <select id="checkedSel" class="sel">
+              <option value="0">0kg（未買寄艙！）</option>
+              <option value="20" selected>20kg 寄艙喼</option>
+              <option value="25">25kg 寄艙喼</option>
+              <option value="32">32kg 特大寄艙</option>
+              <option value="40">40kg 雙人共享</option>
+              <option value="64">64kg 血拼雙喼</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="meter-panel">
+          <div class="bar-row">
+            <span>👜 手提＋隨身總重</span>
+            <span id="carryStat" style="color:var(--ok-ink);">0.00 / 7.0 kg</span>
+          </div>
+          <div class="track"><div class="fill fill-ok" id="carryFill"></div></div>
+
+          <div class="bar-row">
+            <span>🧳 寄艙托運總重</span>
+            <span id="checkedStat" style="color:var(--sky-ink);">0.00 / 20.0 kg</span>
+          </div>
+          <div class="track" style="margin-bottom:6px;"><div class="fill fill-ok" id="checkedFill"></div></div>
+
+          <div id="liquidWarnBox" class="verdict verdict-warn" style="display:none;"></div>
+          <div id="smartAdviceBox" class="verdict verdict-ok"></div>
+
+          <div id="smartBtnWrap" style="display:none;margin-top:8px;gap:6px;flex-direction:column;">
+            <button type="button" class="btn-primary" id="autoMoveBtn">⚡ 一鍵智能搬位入寄艙喼（即免罰 HK$800）</button>
+            <button type="button" class="mini-btn" id="unboxBtn" style="display:none;padding:8px;text-align:center;justify-content:center;color:var(--warn-ink);background:var(--warn-soft);border-color:var(--warn-border);">📦 一鍵拆走所有波鞋盒（每對即減 0.30 kg）</button>
+          </div>
+        </div>
+
+        <div class="lbl">
+          <span>🛍️ 戰利品＆行李重量快加掣（撳一下即加）</span>
+          <span style="display:inline-flex;gap:5px;">
+            <button type="button" class="mini-btn" id="demoLootBtn" style="color:var(--warn-ink);background:var(--warn-soft);border-color:var(--warn-border);">✨ 超重範例</button>
+            <button type="button" class="mini-btn" id="clearLootBtn">清空</button>
+          </span>
+        </div>
+        <div class="preset-grid" id="presetGrid"></div>
+
+        <div class="lbl"><span>✍️ 自訂戰利品／袋重</span></div>
+        <div class="grid-2" style="margin-bottom:7px;">
+          <input id="customNameInp" class="inp" type="text" placeholder="如：Donki 零食袋 / 厚外套" />
+          <input id="customKgInp" class="inp" type="number" inputmode="decimal" min="0.05" step="0.05" placeholder="重量 kg (如 1.2)" />
+        </div>
+        <div style="display:flex;gap:7px;margin-bottom:9px;">
+          <select id="customRuleSel" class="sel" style="flex:1;">
+            <option value="carry_flex">👜 放手提（超重可搬寄艙）</option>
+            <option value="checked_flex">🧳 放寄艙（有位可搬手提）</option>
+            <option value="force_checked">⚠️ &gt;100ml 液體／凝膠（強制寄艙）</option>
+            <option value="carry_only">🔋 尿袋／相機電（強制手提）</option>
+          </select>
+          <button type="button" class="btn-primary btn-sky" id="addCustomBtn" style="width:auto;white-space:nowrap;padding:0 15px;">＋ 加入</button>
+        </div>
+
+        <div class="lbl">
+          <span>📦 目前手提＆寄艙分配明細</span>
+          <span id="itemSumPill" style="color:var(--sky-ink);">0 項</span>
+        </div>
+        <div class="loot-list" id="lootList"></div>
+        <button type="button" class="btn-primary btn-sky" id="copyPlanBtn" style="margin-top:10px;">📋 複製手提＋寄艙配重清單去 WhatsApp</button>
+      </section>
+
+      <!-- RIGHT: POWER BANK Wh + JAPAN/KOREA CUSTOMS CHECKER -->
+      <div>
+        <section class="card" aria-label="尿袋 mAh 轉 Wh 民航局計算機">
+          <div class="card-head">
+            <h2>🔋 2. 尿袋 mAh 轉 Wh 登機合格秒算</h2>
+            <span class="sub-pill">Wh = mAh × V ÷ 1000</span>
+          </div>
+          <div class="grid-2" style="margin-bottom:8px;">
+            <div>
+              <div class="lbl" style="margin-top:0;"><span>標示容量 (mAh)</span></div>
+              <input id="pbMahInp" class="inp" type="number" inputmode="numeric" min="0" step="500" value="20000" />
+            </div>
+            <div>
+              <div class="lbl" style="margin-top:0;"><span>電芯額定電壓 (V)</span></div>
+              <div class="seg" id="pbVoltSeg">
+                <button type="button" class="active" data-v="3.7">標準 3.7V</button>
+                <button type="button" data-v="3.85">快充 3.85V</button>
+              </div>
+            </div>
+          </div>
+          <div class="chips" id="pbChips">
+            <button type="button" class="chip" data-mah="10000">10,000mAh</button>
+            <button type="button" class="chip active" data-mah="20000">20,000mAh</button>
+            <button type="button" class="chip" data-mah="27000">27,000mAh</button>
+            <button type="button" class="chip" data-mah="30000">30,000mAh</button>
+            <button type="button" class="chip" data-mah="50000">50,000mAh</button>
+          </div>
+          <div id="pbResultBox" class="verdict verdict-ok"></div>
+        </section>
+
+        <section class="card" aria-label="日本韓國海關與安檢手信秒查">
+          <div class="card-head">
+            <h2>🔍 3. 日本／韓國高危手信安檢秒查</h2>
+            <span class="sub-pill" id="ruleCountBadge">16 款高頻中伏規則</span>
+          </div>
+          <input id="ruleSearchInp" class="inp" type="text" placeholder="搜尋：無線直髮夾、半熟芝士撻、布甸、清酒、明太子、肉乾…" style="margin-bottom:7px;" />
+          <div class="chips" id="hotRuleChips">
+            <button type="button" class="chip" data-q="直髮夾">💇‍♀️ 無線直髮夾</button>
+            <button type="button" class="chip" data-q="芝士撻">🍮 芝士撻/布甸</button>
+            <button type="button" class="chip" data-q="酒">🍶 清酒免稅額</button>
+            <button type="button" class="chip" data-q="明太子">🌶️ 明太子/泡菜</button>
+            <button type="button" class="chip" data-q="肉">🥩 肉乾/肉鬆</button>
+            <button type="button" class="chip" data-q="">全部顯示</button>
+          </div>
+          <div class="rule-scroll" id="ruleList"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- HIGH-CONVERTING 12-IN-1 TRIPSNAP FUNNEL SECTION -->
+    <section class="card" style="background:linear-gradient(135deg,#FFFFFF 0%,#F0F9FF 52%,#FFF1F2 100%);border-color:rgba(255,71,87,0.28);">
+      <div class="card-head">
+        <h2>🚀 飛日本／韓國／台灣／曼谷？一鍵打開《旅神 TripSnap》完整 12 合 1 隨身神器</h2>
+        <span class="top-badge">100% 免裝 App · 地鐵斷網照用</span>
+      </div>
+      <p style="margin:0 0 8px;font-size:13.5px;color:var(--ink-2);">
+        除咗上面嘅廉航 7kg 配重同海關秒查，完整版 <strong>《旅神 TripSnap v2.0》</strong> 仲內置港人血拼最需要嘅 12 大功能（支援加入 iPhone / Android 主畫面離線秒開）：
+      </p>
+      <div class="dock-showcase">
+        <a class="dock-tile" href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener"><span class="ico" style="background:#FAE8FF;">📸</span><span>想買相簿</span></a>
+        <a class="dock-tile" href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener"><span class="ico" style="background:#FFE4E6;">💊</span><span>藥妝格價</span></a>
+        <a class="dock-tile" href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener"><span class="ico" style="background:#E0F2FE;">💳</span><span>神卡PK</span></a>
+        <a class="dock-tile" href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener"><span class="ico" style="background:#FEF3C7;">🛍️</span><span>免稅湊單</span></a>
+        <a class="dock-tile" href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener"><span class="ico" style="background:#FCE7F3;">🏥</span><span>藥局求助</span></a>
+        <a class="dock-tile" href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener"><span class="ico" style="background:#D1FAE5;">⚖️</span><span>行李海關</span></a>
+        <a class="dock-tile" href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener"><span class="ico" style="background:#CFFAFE;">🗺️</span><span>IG順路排</span></a>
+        <a class="dock-tile" href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener"><span class="ico" style="background:#EDE9FE;">👟</span><span>全家尺碼</span></a>
+        <a class="dock-tile" href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener"><span class="ico" style="background:#FCE7F3;">🍜</span><span>餐廳字卡</span></a>
+        <a class="dock-tile" href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener"><span class="ico" style="background:#E0E7FF;">🧾</span><span>外幣夾錢</span></a>
+        <a class="dock-tile" href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener"><span class="ico" style="background:#FFEDD5;">📦</span><span>代購利潤</span></a>
+        <a class="dock-tile" href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener"><span class="ico" style="background:#FFE4E6;">🔗</span><span>旅伴同步房</span></a>
+      </div>
+      <div style="text-align:center;">
+        <a class="cta-hero-btn" style="width:100%;max-width:640px;" href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener">
+          ✈️ 打開完整版《旅神 TripSnap》12 合 1 隨身神器（免下載・斷網照用）
+        </a>
+      </div>
+    </section>
+
+    <!-- VISIBLE FAQ SECTION MATCHING JSON-LD FAQPAGE -->
+    <section class="card" aria-label="香港人飛日本韓國常見行李與海關問題 FAQ">
+      <div class="card-head">
+        <h2>❓ 香港人飛日韓廉航＆海關最常問 Q&amp;A（2026 最新版）</h2>
+        <span class="sub-pill">出發前必讀防伏</span>
+      </div>
+      <div class="faq-grid">
+        <article class="faq-box">
+          <h3>Q1. HK Express 隨心飛 7kg 包唔包隨身袋？</h3>
+          <p><strong>包括在內！</strong> HK Express（UO）現行「隨心飛 Lite」可帶 1 件登機行李＋1 件隨身物品（如背囊、手袋或相機袋），但<strong>兩件合共總重量嚴格不得超過 7.0 kg</strong>（而「輕便飛 Ultra Lite」則僅限 1 件隨身袋 ≤7.0 kg）。若去到登機閘口先被磅出超重，即場改寄艙每件收費高達 <strong>HK$800</strong>！</p>
+        </article>
+        <article class="faq-box">
+          <h3>Q2. 日本出境無線直髮夾可以寄艙嗎？</h3>
+          <p><strong>嚴禁寄艙及手提！</strong> 根據日本國土交通省安檢規定（羽田、成田、關西、福岡等全線日本機場），凡內置<strong>「不可拆出式鋰電池」嘅無線直髮夾／捲髮器</strong>，手提同寄艙一律嚴禁攜帶，過關必被沒收！只有插電有線款或可拆出電池款（電池跟身手提 ≤160Wh）先可以帶走。</p>
+        </article>
+        <article class="faq-box">
+          <h3>Q3. 20000mAh 尿袋幾多 Wh 可以上機？</h3>
+          <p>民航局以瓦時（<strong>Wh = mAh × 電壓V ÷ 1000</strong>）計算。一般 20,000mAh 尿袋（標準 3.7V 電芯）等於 <strong>74Wh</strong>（3.85V 快充款為 77Wh），低於 <strong>100Wh 免申報上限</strong>，可免申報跟身手提上機！切記尿袋嚴禁寄艙，機身須有清晰容量標示，航程中亦不可放頭頂行李架充電。</p>
+        </article>
+        <article class="faq-box">
+          <h3>Q4. 半熟芝士撻同布甸可以手提上機嗎？</h3>
+          <p><strong>唔可以手提過安檢！</strong> 半熟芝士撻、布甸、果凍、蒟蒻啫喱、明太子、泡菜及味噌均屬安檢<strong>「液體、凝膠及噴霧類（LAGs）」</strong>。單件超過 100ml / 100g 放手提必被沒收，必須放入<strong>寄艙行李托運</strong>，或過咗出境安檢後喺禁區免稅店購買。</p>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <strong>旅神 TripSnap · SnapSuite Labs</strong> — 香港人自由行隨身登機證神器 ·
+      <a href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener">立即開啟 TripSnap Web App ↗</a> ·
+      <a href="../store/">SnapSuite 官方商店</a> ·
+      <a href="../">Engineering Hub</a>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast">已複製！</div>
+
+  <script>
+    const AIRLINES = {
+      uo_7: { id: 'uo_7', shortName: 'HK Express (UO)', carryLimitPerPax: 7.0, gatePenaltyHkd: 800, prebookSaveHkd: 450 },
+      peach_7: { id: 'peach_7', shortName: 'Peach 樂桃航空', carryLimitPerPax: 7.0, gatePenaltyHkd: 680, prebookSaveHkd: 380 },
+      gba_7: { id: 'gba_7', shortName: '大灣區航空 GBA', carryLimitPerPax: 7.0, gatePenaltyHkd: 600, prebookSaveHkd: 320 },
+      jeju_10: { id: 'jeju_10', shortName: '濟州航空 / 韓亞廉航', carryLimitPerPax: 10.0, gatePenaltyHkd: 550, prebookSaveHkd: 300 }
+    };
+
+    const PRESETS = [
+      { key: 'suitcase20', icon: '🧳', name: '20吋登機硬喼（空喼）', sub: '空喼 ~2.8 kg · 手提', weightKg: 2.8, defaultBag: 'carry', rule: 'carry_pref', isLiquidGel: false, canUnboxSaveKg: 0 },
+      { key: 'backpack', icon: '🎒', name: '隨身背囊＋相機銀包', sub: '~1.1 kg · 跟身手提', weightKg: 1.1, defaultBag: 'carry', rule: 'carry_only', isLiquidGel: false, canUnboxSaveKg: 0 },
+      { key: 'alinamin', icon: '💊', name: '合利他命 270粒 玻璃樽', sub: '~0.38 kg · 可手提/寄艙', weightKg: 0.38, defaultBag: 'carry', rule: 'flex', isLiquidGel: false, canUnboxSaveKg: 0 },
+      { key: 'maskbox', icon: '🧴', name: '面膜禮盒 10片裝', sub: '~0.34 kg · 精華多建議寄艙', weightKg: 0.34, defaultBag: 'carry', rule: 'flex', isLiquidGel: false, canUnboxSaveKg: 0 },
+      { key: 'sake720', icon: '🍶', name: '日本清酒／梅酒 720ml', sub: '~1.35 kg · ⚠️ >100ml 強制寄艙！', weightKg: 1.35, defaultBag: 'checked', rule: 'force_checked', isLiquidGel: true, canUnboxSaveKg: 0 },
+      { key: 'cheesetart', icon: '🍮', name: '半熟芝士撻／布甸禮盒', sub: '~0.45 kg · ⚠️ 凝膠強制寄艙！', weightKg: 0.45, defaultBag: 'checked', rule: 'force_checked', isLiquidGel: true, canUnboxSaveKg: 0 },
+      { key: 'sneakerbox', icon: '👟', name: '波鞋連鞋盒', sub: '~1.15 kg · 拆盒即減 0.3kg！', weightKg: 1.15, defaultBag: 'carry', rule: 'flex', isLiquidGel: false, canUnboxSaveKg: 0.30 },
+      { key: 'hairdryer', icon: '💨', name: 'Panasonic 風筒／電器盒', sub: '~0.85 kg · 可手提/寄艙', weightKg: 0.85, defaultBag: 'carry', rule: 'flex', isLiquidGel: false, canUnboxSaveKg: 0 }
+    ];
+
+    const CUSTOMS_RULES = [
+      { item: '無線直髮夾／捲髮器（不可拆鋰電池）', cat: 'ban', rule: '🚫 日本出境（羽田／成田／關空／福岡等）手提同寄艙一律嚴禁攜帶，過安檢必被沒收！' },
+      { item: '可拆電式／有線插電直髮夾＆風筒', cat: 'ok', rule: '✅ 有線款可手提或寄艙；可拆電池款須拆出鋰電（≤160Wh）跟身手提，機身可寄艙。' },
+      { item: '半熟芝士撻／布甸／果凍／蒟蒻啫喱', cat: 'warn', rule: '⚠️ 屬液體及凝膠類（LAGs）：手提 >100ml 安檢必沒收，必須放入寄艙行李托運！' },
+      { item: '日本清酒／梅酒／餐酒（酒精 ≤30%）', cat: 'warn', rule: '⚠️ 香港入境 ≤30% 酒精免酒稅（自用合理量）；惟樽裝 >100ml 嚴禁手提過安檢，必須包好寄艙！' },
+      { item: '威士忌／高濃度燒酎（酒精 >30% 烈酒）', cat: 'warn', rule: '⚠️ 香港入境年滿 18 歲免稅限 1 公升烈酒；液體 >100ml 必須寄艙（禁區免稅店密封袋除外）。' },
+      { item: '明太子／樽裝泡菜／味噌／咖喱醬包', cat: 'warn', rule: '⚠️ 含汁液或膏狀醬料一律計入液體：超過 100ml 手提必沒收，必須密封防漏放寄艙！' },
+      { item: '肉乾／豬肉紙／肉鬆蛋卷／火腿三文治', cat: 'ban', rule: '🚫 嚴禁帶入境日本、台灣、韓國（台灣重罰 NT$20 萬）；生鮮肉無獸醫證書亦嚴禁帶返香港！' },
+      { item: '尿袋／行動電源（≤100Wh 約 27,000mAh）', cat: 'ok', rule: '✅ 免申報跟身手提上機！嚴禁寄艙，機身須印清晰容量，航程中禁止放頭頂行李架充電。' },
+      { item: '盒裝精華面膜（10–30片禮盒裝）', cat: 'warn', rule: '⚠️ 單片小量可手提；大盒裝含大量精華液安檢或視作超量液體，放入寄艙喼最穩陣！' },
+      { item: '防曬噴霧／定型噴霧（個人護理氣罐）', cat: 'warn', rule: '⚠️ 單支 ≤500ml、每人總計 ≤2L，凡樽身標示 >100ml 必須寄艙（嚴禁易燃工業噴罐）。' },
+      { item: '白色戀人／Tokyo Banana／薯條三兄弟', cat: 'ok', rule: '✅ 乾身烘焙餅乾零食（不含肉鬆）可安心手提上機防壓碎！' },
+      { item: '新鮮生果（日本水蜜桃／士多啤梨／蜜瓜）', cat: 'warn', rule: '⚠️ 嚴禁帶生果入境日韓台；但由日本買新鮮生果帶返香港自用免證（建議寄艙防壓爛）。' },
+      { item: '修眉刀／指甲剪小剪刀／生果刀', cat: 'ban', rule: '🚫 任何外露刀片或尖銳剪刀放手提過安檢即沒收，必須放入寄艙行李！' },
+      { item: '加熱煙／電子煙／傳統香煙（返港）', cat: 'ban', rule: '🚫 香港法例嚴禁攜帶電子煙或加熱煙入境！傳統香煙入境香港免稅上限僅 19 支！' },
+      { item: '日本止痛藥 EVE（帶往韓國轉機／入境）', cat: 'warn', rule: '⚠️ 自用帶返香港 OK；惟 EVE 含韓國管制成分 Allylisopropylacetylurea，嚴禁帶入境韓國！' },
+      { item: '純金飾物／金條／逾 ¥100萬日圓現金', cat: 'warn', rule: '⚠️ 入境日本隨身金飾（不論自用新舊）或現金超過 ¥100 萬日圓必須如實填寫海關申報單！' }
+    ];
+
+    function makeDefaultItems() {
+      return [
+        { id: 's1', key: 'suitcase20', name: '🧳 20吋登機硬喼（空喼）', weightKg: 2.8, qty: 1, bag: 'carry', rule: 'carry_pref', isLiquidGel: false, canUnboxSaveKg: 0, unboxed: false },
+        { id: 's2', key: 'backpack', name: '🎒 隨身背囊＋相機銀包', weightKg: 1.1, qty: 1, bag: 'carry', rule: 'carry_only', isLiquidGel: false, canUnboxSaveKg: 0, unboxed: false },
+        { id: 's3', key: 'sneakerbox', name: '👟 波鞋連鞋盒', weightKg: 1.15, qty: 1, bag: 'carry', rule: 'flex', isLiquidGel: false, canUnboxSaveKg: 0.30, unboxed: false },
+        { id: 's4', key: 'hairdryer', name: '💨 Panasonic 風筒／電器盒', weightKg: 0.85, qty: 1, bag: 'carry', rule: 'flex', isLiquidGel: false, canUnboxSaveKg: 0, unboxed: false },
+        { id: 's5', key: 'alinamin', name: '💊 合利他命 270粒 玻璃樽', weightKg: 0.38, qty: 4, bag: 'carry', rule: 'flex', isLiquidGel: false, canUnboxSaveKg: 0, unboxed: false },
+        { id: 's6', key: 'maskbox', name: '🧴 面膜禮盒 10片裝', weightKg: 0.34, qty: 3, bag: 'carry', rule: 'flex', isLiquidGel: false, canUnboxSaveKg: 0, unboxed: false },
+        { id: 's7', key: 'sake720', name: '🍶 日本清酒／梅酒 720ml', weightKg: 1.35, qty: 1, bag: 'checked', rule: 'force_checked', isLiquidGel: true, canUnboxSaveKg: 0, unboxed: false },
+        { id: 's8', key: 'cheesetart', name: '🍮 半熟芝士撻／布甸禮盒', weightKg: 0.45, qty: 1, bag: 'checked', rule: 'force_checked', isLiquidGel: true, canUnboxSaveKg: 0, unboxed: false }
+      ];
+    }
+
+    let state = {
+      airlineId: 'uo_7',
+      pax: 1,
+      checkedQuotaKg: 20,
+      items: makeDefaultItems()
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(window.__seoToastTm);
+      window.__seoToastTm = setTimeout(() => { el.style.display = 'none'; }, 2300);
+    }
+
+    function copyTextSafe(txt) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(txt).then(() => true).catch(() => fallbackCopy(txt));
+      }
+      return Promise.resolve(fallbackCopy(txt));
+    }
+    function fallbackCopy(txt) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch {
+        return false;
+      }
+    }
+
+    function rebalanceLuggage(cfg) {
+      const airline = AIRLINES[cfg.airlineId] || AIRLINES.uo_7;
+      const pax = Math.min(6, Math.max(1, Math.floor(Number(cfg.pax) || 1)));
+      const checkedQuotaKg = Math.max(0, Number(cfg.checkedQuotaKg) || 0);
+      const carryQuotaKg = Number((airline.carryLimitPerPax * pax).toFixed(2));
+      const penaltyHkd = airline.gatePenaltyHkd || 800;
+
+      let carryWeight = 0;
+      let checkedWeight = 0;
+      let unboxPotentialKg = 0;
+      const liquidItems = [];
+
+      const items = (cfg.items || []).map((it, idx) => {
+        const qty = Math.min(99, Math.max(1, Math.floor(Number(it.qty) || 1)));
+        const baseKg = Math.max(0, Number(it.weightKg) || 0);
+        const savePerUnit = Math.max(0, Number(it.canUnboxSaveKg) || 0);
+        const unboxed = Boolean(it.unboxed) && savePerUnit > 0;
+        const unitKg = Math.max(0.05, Number((baseKg - (unboxed ? savePerUnit : 0)).toFixed(3)));
+        const totalKg = Number((unitKg * qty).toFixed(3));
+        const isLiquidGel = Boolean(it.isLiquidGel) || it.rule === 'force_checked';
+        const rule = isLiquidGel ? 'force_checked' : (it.rule || 'flex');
+        let bag = it.bag === 'checked' ? 'checked' : 'carry';
+        if (isLiquidGel) bag = 'checked';
+        else if (rule === 'carry_only') bag = 'carry';
+
+        if (bag === 'carry') carryWeight += totalKg;
+        else checkedWeight += totalKg;
+
+        if (!unboxed && savePerUnit > 0) unboxPotentialKg += savePerUnit * qty;
+        if (isLiquidGel) liquidItems.push({ name: it.name, qty, totalKg });
+
+        return { ...it, id: it.id || ('i_' + idx), qty, unitKg, totalKg, rule, isLiquidGel, unboxed, canUnboxSaveKg: savePerUnit, bag };
+      });
+
+      carryWeight = Number(carryWeight.toFixed(2));
+      checkedWeight = Number(checkedWeight.toFixed(2));
+      unboxPotentialKg = Number(unboxPotentialKg.toFixed(2));
+      const totalWeight = Number((carryWeight + checkedWeight).toFixed(2));
+      const totalQuotaKg = Number((carryQuotaKg + checkedQuotaKg).toFixed(2));
+      const carryOverKg = Math.max(0, Number((carryWeight - carryQuotaKg).toFixed(2)));
+      const checkedOverKg = Math.max(0, Number((checkedWeight - checkedQuotaKg).toFixed(2)));
+      const checkedRemainKg = Math.max(0, Number((checkedQuotaKg - checkedWeight).toFixed(2)));
+
+      const hasLiquidItems = liquidItems.length > 0;
+      const liquidZeroQuotaError = hasLiquidItems && checkedQuotaKg <= 0;
+      let liquidAlert = '';
+      if (liquidZeroQuotaError) {
+        liquidAlert = '🚨 嚴重警告：已買寄艙額為 0kg，但清單有 >100ml 液體／凝膠（' + liquidItems.map((x) => x.name).join('、') + '）！手提過安檢 100% 即場沒收，請即刻上網補買寄艙額！';
+      } else if (hasLiquidItems) {
+        liquidAlert = '⚠️ >100ml 液體凝膠若放手提必被安檢沒收，已自動編入寄艙！（' + liquidItems.map((x) => x.name).join('、') + '）';
+      }
+
+      let movePlan = null;
+      if (carryOverKg > 0 && checkedRemainKg > 0) {
+        const units = [];
+        const prioMap = { checked_pref: 1, flex: 2, carry_pref: 3 };
+        items.forEach((it) => {
+          if (it.bag !== 'carry' || it.rule === 'carry_only' || it.isLiquidGel) return;
+          for (let u = 0; u < it.qty; u++) {
+            units.push({ itemId: it.id, unitKg: it.unitKg, prio: prioMap[it.rule] || 2 });
+          }
+        });
+        units.sort((a, b) => (a.prio !== b.prio ? a.prio - b.prio : b.unitKg - a.unitKg));
+        let movedKg = 0;
+        let count = 0;
+        const moveUnitCounts = {};
+        for (const u of units) {
+          if (carryWeight - movedKg <= carryQuotaKg + 1e-6) break;
+          if (movedKg + u.unitKg <= checkedRemainKg + 1e-6) {
+            movedKg = Number((movedKg + u.unitKg).toFixed(3));
+            count++;
+            moveUnitCounts[u.itemId] = (moveUnitCounts[u.itemId] || 0) + 1;
+          }
+        }
+        if (count > 0) {
+          const newCarryKg = Number((carryWeight - movedKg).toFixed(2));
+          movePlan = { count, movedKg: Number(movedKg.toFixed(2)), newCarryKg, solvedCarry: newCarryKg <= carryQuotaKg + 1e-6, moveUnitCounts };
+        }
+      }
+
+      let status = 'ok';
+      let headline = '';
+      if (liquidZeroQuotaError) {
+        status = 'ban';
+        headline = '🚨 零寄艙高危警報！清單包含 >100ml 清酒／半熟芝士撻等液體凝膠，手提上機必被沒收 — 起飛前上網加購 20kg 寄艙即保住手信兼免罰 HK$' + penaltyHkd + '！';
+      } else if (carryOverKg > 0 && movePlan && movePlan.solvedCarry && checkedOverKg === 0) {
+        status = 'warn';
+        headline = '💡 一鍵智能搬位：將 ' + movePlan.count + ' 件重貨（' + movePlan.movedKg.toFixed(2) + ' kg）移入寄艙喼，手提即降至 ' + movePlan.newCarryKg.toFixed(2) + ' kg 安全免罰 HK$' + penaltyHkd + '！';
+      } else if (totalWeight > totalQuotaKg + 1e-6 || carryOverKg > 0 || checkedOverKg > 0) {
+        status = 'ban';
+        headline = '🚨 總重超標！千祈唔好去到機場登機口先俾 UO 罰 HK$' + penaltyHkd + ' — 起飛前上網加購寄艙額或拆走波鞋盒＋厚褸著上身即慳 HK$' + airline.prebookSaveHkd + '！';
+      } else if (items.length === 0) {
+        status = 'ok';
+        headline = '撳下面「戰利品重量快加掣」揀你個登機喼同手信，即秒算手提 7.0 kg 同寄艙點樣擺最穩陣！';
+      } else {
+        status = 'ok';
+        headline = '✅ 安全過關！手提 ' + carryWeight.toFixed(2) + ' / ' + carryQuotaKg.toFixed(1) + ' kg 零超重，瀟灑行過 ' + airline.shortName + ' 登機閘口免罰 HK$' + penaltyHkd + ' 😎';
+      }
+
+      const carryBarText = carryOverKg > 0
+        ? (carryWeight.toFixed(2) + ' / ' + carryQuotaKg.toFixed(1) + ' kg 🚨 超重 +' + carryOverKg.toFixed(2) + ' kg！')
+        : (carryWeight.toFixed(2) + ' / ' + carryQuotaKg.toFixed(1) + ' kg ✅ 安全過關');
+      const checkedBarText = checkedQuotaKg <= 0
+        ? (checkedWeight > 0 ? (checkedWeight.toFixed(2) + ' / 0 kg 🚨 未買寄艙（+' + checkedWeight.toFixed(2) + ' kg）') : '0.00 / 0 kg（未買寄艙）')
+        : (checkedOverKg > 0
+          ? (checkedWeight.toFixed(2) + ' / ' + checkedQuotaKg.toFixed(1) + ' kg 🚨 超重 +' + checkedOverKg.toFixed(2) + ' kg！')
+          : (checkedWeight.toFixed(2) + ' / ' + checkedQuotaKg.toFixed(1) + ' kg ✅ 剩餘 ' + checkedRemainKg.toFixed(2) + ' kg'));
+
+      return {
+        airline, pax, carryQuotaKg, checkedQuotaKg, carryWeight, checkedWeight, totalWeight,
+        carryOverKg, checkedOverKg, carryPct: carryQuotaKg > 0 ? Math.min(100, Math.round((carryWeight / carryQuotaKg) * 100)) : 0,
+        checkedPct: checkedQuotaKg > 0 ? Math.min(100, Math.round((checkedWeight / checkedQuotaKg) * 100)) : (checkedWeight > 0 ? 100 : 0),
+        hasLiquidItems, liquidZeroQuotaError, liquidAlert, unboxPotentialKg, movePlan, status, headline, carryBarText, checkedBarText, items
+      };
+    }
+    window.rebalanceLuggage = rebalanceLuggage;
+
+    function renderLuggage() {
+      const res = rebalanceLuggage(state);
+      state.items = res.items;
+
+      document.getElementById('quotaBadge').textContent = '手提 ' + res.carryQuotaKg.toFixed(1) + 'kg / 寄艙 ' + res.checkedQuotaKg + 'kg';
+      const cStat = document.getElementById('carryStat');
+      cStat.textContent = res.carryBarText;
+      cStat.style.color = res.carryOverKg > 0 ? 'var(--ban-ink)' : 'var(--ok-ink)';
+
+      const cFill = document.getElementById('carryFill');
+      cFill.style.width = res.carryPct + '%';
+      cFill.className = 'fill ' + (res.carryOverKg > 0 ? 'fill-ban' : (res.carryPct >= 88 ? 'fill-warn' : 'fill-ok'));
+
+      const kStat = document.getElementById('checkedStat');
+      kStat.textContent = res.checkedBarText;
+      kStat.style.color = (res.checkedOverKg > 0 || res.liquidZeroQuotaError) ? 'var(--ban-ink)' : 'var(--sky-ink)';
+
+      const kFill = document.getElementById('checkedFill');
+      kFill.style.width = res.checkedPct + '%';
+      kFill.className = 'fill ' + ((res.checkedOverKg > 0 || res.liquidZeroQuotaError) ? 'fill-ban' : (res.checkedPct >= 88 ? 'fill-warn' : 'fill-ok'));
+
+      const liqBox = document.getElementById('liquidWarnBox');
+      if (res.hasLiquidItems) {
+        liqBox.style.display = 'block';
+        liqBox.className = 'verdict ' + (res.liquidZeroQuotaError ? 'verdict-ban' : 'verdict-warn');
+        liqBox.textContent = res.liquidAlert;
+      } else {
+        liqBox.style.display = 'none';
+      }
+
+      const advBox = document.getElementById('smartAdviceBox');
+      advBox.className = 'verdict verdict-' + res.status;
+      advBox.textContent = res.headline;
+
+      const btnWrap = document.getElementById('smartBtnWrap');
+      const autoBtn = document.getElementById('autoMoveBtn');
+      const unboxBtn = document.getElementById('unboxBtn');
+      const hasMove = Boolean(res.movePlan && res.movePlan.count > 0);
+      const hasUnbox = res.unboxPotentialKg > 0 && (res.carryOverKg > 0 || res.checkedOverKg > 0);
+      if (hasMove || hasUnbox) {
+        btnWrap.style.display = 'flex';
+        autoBtn.style.display = hasMove ? 'block' : 'none';
+        if (hasMove) autoBtn.textContent = '⚡ 一鍵搬 ' + res.movePlan.count + ' 件（' + res.movePlan.movedKg.toFixed(2) + ' kg）入寄艙喼（即免罰 HK$' + res.airline.gatePenaltyHkd + '）';
+        unboxBtn.style.display = hasUnbox ? 'flex' : 'none';
+        if (hasUnbox) unboxBtn.textContent = '📦 一鍵拆走波鞋盒（即減 ' + res.unboxPotentialKg.toFixed(2) + ' kg）';
+      } else {
+        btnWrap.style.display = 'none';
+      }
+
+      const totalQty = res.items.reduce((s, x) => s + x.qty, 0);
+      document.getElementById('itemSumPill').textContent = res.items.length + ' 款 / 共 ' + totalQty + ' 件（' + res.totalWeight.toFixed(2) + ' kg）';
+
+      const listEl = document.getElementById('lootList');
+      listEl.innerHTML = '';
+      if (res.items.length === 0) {
+        const emp = document.createElement('div');
+        emp.style.cssText = 'font-size:12px;color:var(--muted);text-align:center;padding:12px 6px;';
+        emp.textContent = '未有戰利品 — 撳上面快加掣試算你嘅手提喼同手信重量！';
+        listEl.appendChild(emp);
+        return res;
+      }
+
+      res.items.forEach((it) => {
+        const row = document.createElement('div');
+        row.className = 'loot-row';
+
+        const top = document.createElement('div');
+        top.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;';
+
+        const left = document.createElement('div');
+        left.style.cssText = 'display:flex;align-items:center;gap:6px;min-width:0;flex:1;';
+        const tag = document.createElement('span');
+        tag.className = 'bag-tag ' + (it.isLiquidGel ? 'forced' : (it.bag === 'checked' ? 'checked' : 'carry'));
+        tag.textContent = it.isLiquidGel ? '⚠️ 強制寄艙' : (it.bag === 'checked' ? '🧳 寄艙' : '👜 手提');
+        const nm = document.createElement('b');
+        nm.style.cssText = 'word-break:break-word;min-width:0;';
+        nm.textContent = it.name + (it.unboxed ? ' (已拆盒)' : '');
+        left.appendChild(tag);
+        left.appendChild(nm);
+
+        const rightKg = document.createElement('span');
+        rightKg.style.cssText = 'font-weight:900;white-space:nowrap;';
+        rightKg.textContent = (it.qty > 1 ? ('×' + it.qty + ' · ') : '') + it.totalKg.toFixed(2) + ' kg';
+        top.appendChild(left);
+        top.appendChild(rightKg);
+
+        const ctrl = document.createElement('div');
+        ctrl.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;';
+
+        const swBtn = document.createElement('button');
+        swBtn.type = 'button';
+        swBtn.className = 'mini-btn';
+        if (it.isLiquidGel) {
+          swBtn.textContent = '🔒 >100ml 禁手提';
+          swBtn.onclick = () => showToast('⚠️ >100ml 液體凝膠手提必被沒收，已鎖定寄艙！');
+        } else if (it.rule === 'carry_only') {
+          swBtn.textContent = '🔒 鋰電跟身手提';
+          swBtn.onclick = () => showToast('🔋 相機鋰電／貴重品嚴禁寄艙，必須手提！');
+        } else {
+          swBtn.textContent = it.bag === 'carry' ? '⇄ 改放寄艙' : '⇄ 改放手提';
+          swBtn.onclick = () => {
+            const t = state.items.find((x) => x.id === it.id);
+            if (t) { t.bag = t.bag === 'carry' ? 'checked' : 'carry'; renderLuggage(); }
+          };
+        }
+        ctrl.appendChild(swBtn);
+
+        const acts = document.createElement('div');
+        acts.style.cssText = 'display:flex;align-items:center;gap:4px;';
+        if (it.canUnboxSaveKg > 0) {
+          const ub = document.createElement('button');
+          ub.type = 'button';
+          ub.className = 'mini-btn';
+          ub.style.color = it.unboxed ? 'var(--ok-ink)' : 'var(--warn-ink)';
+          ub.textContent = it.unboxed ? '✓ 已拆盒' : '📦 拆盒 -0.3kg';
+          ub.onclick = () => {
+            const t = state.items.find((x) => x.id === it.id);
+            if (t) { t.unboxed = !t.unboxed; renderLuggage(); }
+          };
+          acts.appendChild(ub);
+        }
+
+        const mBtn = document.createElement('button');
+        mBtn.type = 'button';
+        mBtn.className = 'mini-btn';
+        mBtn.textContent = '−';
+        mBtn.onclick = () => {
+          const t = state.items.find((x) => x.id === it.id);
+          if (!t) return;
+          if (t.qty > 1) t.qty--;
+          else state.items = state.items.filter((x) => x.id !== it.id);
+          renderLuggage();
+        };
+        const pBtn = document.createElement('button');
+        pBtn.type = 'button';
+        pBtn.className = 'mini-btn';
+        pBtn.textContent = '＋';
+        pBtn.onclick = () => {
+          const t = state.items.find((x) => x.id === it.id);
+          if (t) { t.qty++; renderLuggage(); }
+        };
+        const dBtn = document.createElement('button');
+        dBtn.type = 'button';
+        dBtn.className = 'mini-btn';
+        dBtn.style.color = 'var(--ban-ink)';
+        dBtn.textContent = '刪';
+        dBtn.onclick = () => {
+          state.items = state.items.filter((x) => x.id !== it.id);
+          renderLuggage();
+        };
+
+        acts.appendChild(mBtn);
+        acts.appendChild(pBtn);
+        acts.appendChild(dBtn);
+        ctrl.appendChild(acts);
+
+        row.appendChild(top);
+        row.appendChild(ctrl);
+        listEl.appendChild(row);
+      });
+      return res;
+    }
+
+    // Power Bank Wh Calculator
+    let pbVolt = 3.7;
+    function renderPowerBank() {
+      const mah = Math.max(0, parseFloat(document.getElementById('pbMahInp').value) || 0);
+      const wh = (mah * pbVolt) / 1000;
+      const whStr = wh.toFixed(1).replace(/\.0$/, '') + 'Wh';
+      const box = document.getElementById('pbResultBox');
+      if (mah <= 0) {
+        box.className = 'verdict verdict-ok';
+        box.textContent = '輸入尿袋 mAh 容量即計民航局 Wh 合格線（≤100Wh 免申報手提上機）';
+      } else if (wh <= 100) {
+        box.className = 'verdict verdict-ok';
+        box.innerHTML = '✅ <strong>' + whStr + ' — 合格（≤100Wh）免申報跟身手提上機！</strong><div style="font-size:11.5px;font-weight:600;margin-top:3px;">嚴禁放入寄艙行李！機身必須印有清晰容量標示，航程中禁止放於頭頂行李架充電。</div>';
+      } else if (wh <= 160) {
+        box.className = 'verdict verdict-warn';
+        box.innerHTML = '⚠️ <strong>' + whStr + ' — 100–160Wh 須向航空公司櫃檯申報批准（限帶 2 個）</strong><div style="font-size:11.5px;font-weight:600;margin-top:3px;">獲批後必須跟身手提上機，嚴禁寄艙托運！</div>';
+      } else {
+        box.className = 'verdict verdict-ban';
+        box.innerHTML = '🚫 <strong>' + whStr + ' — 超過 160Wh 民航上限，嚴禁登機！</strong><div style="font-size:11.5px;font-weight:600;margin-top:3px;">手提與寄艙一律嚴禁攜帶，過安檢必被即場沒收！</div>';
+      }
+    }
+
+    // Customs Rules Search
+    function renderRules() {
+      const q = (document.getElementById('ruleSearchInp').value || '').trim().toLowerCase();
+      const matched = CUSTOMS_RULES.filter((r) => !q || r.item.toLowerCase().includes(q) || r.rule.toLowerCase().includes(q));
+      document.getElementById('ruleCountBadge').textContent = '顯示 ' + matched.length + ' / ' + CUSTOMS_RULES.length + ' 款';
+      const list = document.getElementById('ruleList');
+      list.innerHTML = '';
+      if (matched.length === 0) {
+        const emp = document.createElement('div');
+        emp.style.cssText = 'font-size:12px;color:var(--muted);padding:10px;text-align:center;';
+        emp.textContent = '未搵到完全相符字眼 — 打開完整版《旅神 TripSnap》可查齊 30 款日韓台泰手信海關規則！';
+        list.appendChild(emp);
+        return;
+      }
+      matched.forEach((r) => {
+        const d = document.createElement('div');
+        d.className = 'rule-card';
+        const col = r.cat === 'ban' ? 'var(--ban)' : (r.cat === 'warn' ? 'var(--warn)' : 'var(--ok)');
+        d.style.borderLeft = '3.5px solid ' + col;
+        d.innerHTML = '<div style="font-weight:900;margin-bottom:2px;color:var(--ink);">' + r.item + '</div><div style="color:var(--ink-2);font-size:12px;">' + r.rule + '</div>';
+        list.appendChild(d);
+      });
+    }
+
+    // Wire presets & controls
+    const presetGrid = document.getElementById('presetGrid');
+    PRESETS.forEach((p) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'preset-btn' + (p.isLiquidGel ? ' liq' : '');
+      b.innerHTML = '<div class="pt">' + p.icon + ' ' + p.name + '</div><div class="ps">' + p.sub + '</div>';
+      b.onclick = () => {
+        const bag = p.isLiquidGel ? 'checked' : (p.key === 'maskbox' && state.checkedQuotaKg > 0 ? 'checked' : p.defaultBag);
+        const ex = state.items.find((x) => x.key === p.key && x.bag === bag && !x.unboxed);
+        if (ex) ex.qty++;
+        else state.items.push({ id: 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5), key: p.key, name: p.icon + ' ' + p.name, weightKg: p.weightKg, qty: 1, bag, rule: p.rule, isLiquidGel: p.isLiquidGel, canUnboxSaveKg: p.canUnboxSaveKg, unboxed: false });
+        renderLuggage();
+        showToast(p.isLiquidGel ? ('⚠️ ' + p.name + ' >100ml 已自動撥入寄艙') : ('已加入 ' + p.icon + ' ' + p.name));
+      };
+      presetGrid.appendChild(b);
+    });
+
+    document.getElementById('airlineSel').onchange = (e) => { state.airlineId = e.target.value; renderLuggage(); };
+    document.getElementById('paxSel').onchange = (e) => { state.pax = parseInt(e.target.value, 10) || 1; renderLuggage(); };
+    document.getElementById('checkedSel').onchange = (e) => { state.checkedQuotaKg = parseFloat(e.target.value) || 0; renderLuggage(); };
+
+    document.getElementById('autoMoveBtn').onclick = () => {
+      const res = rebalanceLuggage(state);
+      if (!res.movePlan) return;
+      const next = [];
+      state.items.forEach((it) => {
+        const mv = res.movePlan.moveUnitCounts[it.id] || 0;
+        if (mv <= 0 || it.bag !== 'carry') { next.push({ ...it }); return; }
+        if (mv >= it.qty) next.push({ ...it, bag: 'checked' });
+        else {
+          next.push({ ...it, qty: it.qty - mv });
+          next.push({ ...it, id: it.id + '_c', qty: mv, bag: 'checked' });
+        }
+      });
+      state.items = next;
+      const after = renderLuggage();
+      showToast('🎉 已搬位！手提降至 ' + after.carryWeight.toFixed(2) + ' kg 免罰 HK$' + after.airline.gatePenaltyHkd + '！');
+    };
+
+    document.getElementById('unboxBtn').onclick = () => {
+      state.items.forEach((it) => { if (it.canUnboxSaveKg > 0) it.unboxed = true; });
+      renderLuggage();
+      showToast('📦 已拆走波鞋外盒減重！');
+    };
+
+    document.getElementById('demoLootBtn').onclick = () => {
+      state = { airlineId: 'uo_7', pax: 1, checkedQuotaKg: 20, items: makeDefaultItems() };
+      document.getElementById('airlineSel').value = 'uo_7';
+      document.getElementById('paxSel').value = '1';
+      document.getElementById('checkedSel').value = '20';
+      renderLuggage();
+      showToast('✨ 已載入 UO 隨心飛血拼超重範例！');
+    };
+
+    document.getElementById('clearLootBtn').onclick = () => {
+      state.items = [];
+      renderLuggage();
+      showToast('已清空清單');
+    };
+
+    document.getElementById('addCustomBtn').onclick = () => {
+      const nm = (document.getElementById('customNameInp').value || '').trim() || '自訂戰利品';
+      const kg = parseFloat(document.getElementById('customKgInp').value);
+      if (!(kg > 0)) { showToast('請輸入重量 (kg)！'); return; }
+      const mode = document.getElementById('customRuleSel').value;
+      const isLiq = mode === 'force_checked';
+      state.items.push({
+        id: 'c_' + Date.now(),
+        key: 'custom',
+        name: (isLiq ? '🧴 ' : (mode === 'carry_only' ? '🔋 ' : '🛍️ ')) + nm,
+        weightKg: Number(kg.toFixed(2)),
+        qty: 1,
+        bag: (mode === 'checked_flex' || isLiq) ? 'checked' : 'carry',
+        rule: isLiq ? 'force_checked' : (mode === 'carry_only' ? 'carry_only' : 'flex'),
+        isLiquidGel: isLiq,
+        canUnboxSaveKg: 0,
+        unboxed: false
+      });
+      document.getElementById('customNameInp').value = '';
+      document.getElementById('customKgInp').value = '';
+      renderLuggage();
+      showToast('已加入 ' + nm);
+    };
+
+    document.getElementById('copyPlanBtn').onclick = async () => {
+      const res = renderLuggage();
+      if (!res.items.length) { showToast('請先加入戰利品！'); return; }
+      const NL = String.fromCharCode(10);
+      const lines = [
+        '⚖️ 【旅神 TripSnap 廉航防罰款配重清單】',
+        '✈️ ' + res.airline.shortName + '｜手提：' + res.carryBarText + '｜寄艙：' + res.checkedBarText,
+        ...res.items.map((x) => '• [' + (x.bag === 'checked' ? '寄艙' : '手提') + '] ' + x.name + (x.qty > 1 ? (' ×' + x.qty) : '') + ' (' + x.totalKg.toFixed(2) + 'kg)'),
+        '---',
+        '✈️ 完整版 12 合 1 旅神隨身神器：https://tripsnap-hk.snapsuite-labs.workers.dev'
+      ];
+      await copyTextSafe(lines.join(NL));
+      showToast('已複製配重清單去 WhatsApp！');
+    };
+
+    document.getElementById('pbMahInp').oninput = renderPowerBank;
+    document.querySelectorAll('#pbVoltSeg button').forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll('#pbVoltSeg button').forEach((x) => x.classList.remove('active'));
+        b.classList.add('active');
+        pbVolt = parseFloat(b.dataset.v) || 3.7;
+        renderPowerBank();
+      };
+    });
+    document.querySelectorAll('#pbChips .chip').forEach((c) => {
+      c.onclick = () => {
+        document.querySelectorAll('#pbChips .chip').forEach((x) => x.classList.remove('active'));
+        c.classList.add('active');
+        document.getElementById('pbMahInp').value = c.dataset.mah;
+        renderPowerBank();
+      };
+    });
+
+    document.getElementById('ruleSearchInp').oninput = renderRules;
+    document.querySelectorAll('#hotRuleChips .chip').forEach((c) => {
+      c.onclick = () => {
+        document.getElementById('ruleSearchInp').value = c.dataset.q;
+        renderRules();
+      };
+    });
+
+    renderLuggage();
+    renderPowerBank();
+    renderRules();
+  </script>
+</body>
+</html>

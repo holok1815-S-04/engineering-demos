@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>日本 Tabelog 訂位無日本電話攻略＋港人英文姓氏轉片假名排隊紙生成器（TableCheck・OMAKASE 外國人直訂）｜旅神 TripSnap</title>
+  <meta name="description" content="香港人去日本東京／大阪／京都／福岡搵食必備！無日本 090 電話號碼點訂 Tabelog 3.5 分以上高分名店？輸入 Tabelog 分數與人數即配對 Tabelog 多語言版、TableCheck、OMAKASE.in 及 Google Maps Toreta 免 SMS 直訂通道；內置 60+ 港人英文姓氏（陳 CHAN・黃 WONG・李 LEE・張 CHEUNG・吳 NG）一秒轉日本餐廳排隊紙片假名（ウェイティングボード）及遲到 10 分鐘保位全屏日文卡。" />
+  <meta name="keywords" content="日本 Tabelog 訂位 無日本電話, 日本餐廳排隊 片假名 港人英文姓氏, Tabelog 3.5分 TableCheck 外國人訂位, Tabelog 繁體中文 信用卡訂位, 日本排隊紙 片假名 陳 黃 李 張 吳, OMAKASE.in 香港電話訂位, 日本餐廳遲到 日文, 旅神 TripSnap" />
+  <link rel="canonical" href="https://holok1815-s-04.github.io/engineering-demos/japan-tabelog-reservation-katakana-queue-guide/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="zh_HK" />
+  <meta property="og:title" content="日本 Tabelog 訂位無日本電話攻略＋港人英文姓氏轉片假名排隊紙生成器｜旅神 TripSnap" />
+  <meta property="og:description" content="Tabelog 過 3.50 分已屬全日本 Top 3% 名店！3 秒查免日本 090 電話直訂通道（TableCheck / OMAKASE / 海外版 Tabelog）＋60+ 港人姓氏轉排隊紙片假名照抄卡。" />
+  <meta property="og:url" content="https://holok1815-s-04.github.io/engineering-demos/japan-tabelog-reservation-katakana-queue-guide/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "日本 Tabelog 免日本電話訂位路由器＋港人英文姓氏轉片假名排隊紙生成器（旅神 TripSnap）",
+        "operatingSystem": "iOS, Android, Web Browser (Offline PWA)",
+        "applicationCategory": "TravelApplication",
+        "inLanguage": "zh-HK",
+        "url": "https://holok1815-s-04.github.io/engineering-demos/japan-tabelog-reservation-katakana-queue-guide/",
+        "installUrl": "https://tripsnap-hk.snapsuite-labs.workers.dev",
+        "description": "專為香港自由行旅客設計的日本餐廳訂位與現場排隊工具：精準解讀 Tabelog（食べログ）3.3 / 3.5 / 3.8 百名店評分門檻，自動配對免日本 090 電話 SMS 驗證的外國人直訂通道（Tabelog 多語言版、TableCheck、OMAKASE.in、Toreta），並將 60+ 香港常見英文姓氏即時轉換為日本餐廳門口排隊紙（ウェイティングボード）片假名與全屏日文溝通卡。",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "HKD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://tripsnap-hk.snapsuite-labs.workers.dev"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "無日本 090 電話號碼（只買上網 eSIM）點樣喺日本 Tabelog 訂位？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "日文原版 Tabelog（食べログ）註冊會員必須通過日本 090/080/070 語音號碼 SMS 認證，香港旅客切勿硬闖日文版。免日本電話有 3 大官方正路：1) 切換至 Tabelog 繁體中文或英文海外多語言版（tabelog.com/tw/ 或 /en/），凡顯示 Online Booking 即可直接用香港 Email 及香港信用卡預授權鎖位；2) 喺 Google 搜尋「餐廳日文店名 + TableCheck」或「OMAKASE.in」，或撳 Google Maps 上嘅「預訂餐桌（直連 Toreta 官方通道）」，全數支援香港 +852 手機號碼收確認碼；3) 若屬「電話予約のみ（只限電話）」高分名店，可透過 Klook / KKday 官方授權代訂套餐用港幣直接留位。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "日本 Tabelog 3.5 分算高分嗎？同 Google Maps 評分有咩分別？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tabelog 採用嚴格防刷分加權演算法，超過 95% 日本餐廳分數介乎 3.00 至 3.49 分！喺 Tabelog 拿到 3.30–3.49 分已經係零伏味地區實力人氣店（喺 Google Maps 往往有 4.2 星以上）；一旦達到 3.50–3.79 分已屬「全日本 Top 3% 必食名店」，強烈建議提前 14–30 日預訂；而 3.80 分或以上更係「Tabelog 百名店／銅銀金賞殿堂級神店（全國 Top 0.5%）」，通常需提前 30–60 日搶位。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "日本餐廳門口排隊紙（ウェイティングボード）要寫片假名，香港人英文姓氏（陳／黃／李／張／吳）點寫？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "日本人氣拉麵、燒肉及迴轉壽司門口常見「ウェイティングボード（記帳制排隊紙）」，寫英文羅馬字店員容易因唔識發音而猶豫或跳號。最穩陣係喺「お名前」欄寫香港姓氏對應片假名：CHAN（陳）寫「チャン」、WONG（黃／王）寫「ウォン」、LEE/LI（李）寫「リー」、CHEUNG（張）寫「チョン」、LEUNG（梁）寫「リョン」、LAU（劉）寫「ラウ」、LAM（林）寫「ラム」。特別注意姓 NG（吳／伍）：因日文無單獨「Ng」發音，建議寫漢字「呉」嘅日文音讀「ゴ（Go）」，店員一叫「ゴ サマ！」就清晰易認。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "TableCheck / Tabelog 外國人訂位遲到或 No-Show 會扣幾多信用卡取消費？5 人以上點訂位？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "日本海外訂位系統（Tabelog 海外版、TableCheck、OMAKASE.in）均會預先綁定信用卡授權。若當日無故爽約（No-Show）或遲到超過 15 分鐘未有通知，餐廳有權直接扣除 100% 套餐費用（高級壽司／燒肉每位可達 ¥10,000–¥35,000）。如因交通延誤，務必提前出示或發送「10分ほど遅れます。キャンセルしないでいただけますか（會遲約 10 分鐘，請勿取消）」通知店方。另外，日本不少名店網上系統上限設為 4 人，5 人以上建議優先揀選有「個室（私人包廂）」嘅套餐，或拆成兩張同時間 2–3 人訂單並備註「別々の席でも構いません（分開坐亦可）」。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --canvas: linear-gradient(180deg, #EFF6FF 0%, #F8FAFC 42%, #FFF7ED 100%);
+      --card: #FFFFFF;
+      --card-2: #F8FAFC;
+      --surface-2: #F1F5F9;
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --ink: #0F172A;
+      --ink-2: #334155;
+      --muted: #475569;
+      --brand: #FF4757;
+      --brand-2: #FF6B81;
+      --brand-soft: #FFF1F2;
+      --brand-ink: #BE123C;
+      --sky: #0284C7;
+      --sky-2: #38BDF8;
+      --sky-soft: #E0F2FE;
+      --sky-ink: #0369A1;
+      --ok: #059669;
+      --ok-soft: #ECFDF5;
+      --ok-border: rgba(5, 150, 105, 0.30);
+      --ok-ink: #047857;
+      --warn: #D97706;
+      --warn-soft: #FFFBEB;
+      --warn-border: rgba(217, 119, 6, 0.34);
+      --warn-ink: #B45309;
+      --ban: #E11D48;
+      --ban-soft: #FFF1F2;
+      --ban-border: rgba(225, 29, 72, 0.28);
+      --ban-ink: #BE123C;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.06), 0 2px 8px rgba(15, 23, 42, 0.03);
+      --bp-shadow: 0 16px 38px rgba(2, 132, 199, 0.11), 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--canvas);
+      background-attachment: fixed;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.52;
+      overflow-x: hidden;
+    }
+    .wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 16px 14px 64px;
+    }
+
+    /* Topbar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 15px;
+      color: var(--ink);
+    }
+    .top-badge {
+      background: var(--brand-soft);
+      color: var(--brand-ink);
+      border: 1px solid rgba(255, 71, 87, 0.28);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .nav-pills {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .nav-pill {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink-2);
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      padding: 6px 11px;
+      border-radius: 999px;
+    }
+    .nav-pill.cta {
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      color: #FFFFFF;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(255, 71, 87, 0.25);
+    }
+
+    /* Boarding Pass Hero */
+    .bp-hero {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--bp-shadow);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .bp-stripe {
+      height: 5px;
+      background: linear-gradient(90deg, #FF4757 0%, #FF6B81 36%, #0284C7 70%, #38BDF8 100%);
+    }
+    .bp-body {
+      padding: 20px 20px 16px;
+    }
+    .bp-flight-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(90deg, #F0F9FF 0%, #FFF1F2 100%);
+      border: 1px solid rgba(2, 132, 199, 0.18);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+    .iata {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      line-height: 1.05;
+      color: var(--ink);
+    }
+    .iata.dest {
+      background: linear-gradient(135deg, var(--brand), var(--sky));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .city-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .flight-mid {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 70px;
+    }
+    .flight-dash-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .flight-dash {
+      flex: 1;
+      border-top: 1.5px dashed rgba(2, 132, 199, 0.42);
+    }
+    .plane-pill {
+      background: var(--sky-soft);
+      color: var(--sky-ink);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .bp-hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(19.5px, 2.8vw, 27px);
+      font-weight: 900;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .bp-hero p {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: var(--ink-2);
+      max-width: 980px;
+    }
+    .bp-perf {
+      position: relative;
+      height: 14px;
+      display: flex;
+      align-items: center;
+      background: var(--card);
+    }
+    .bp-perf-line {
+      width: 100%;
+      border-top: 1.5px dashed var(--border-strong);
+      margin: 0 14px;
+    }
+    .bp-notch {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #F1F6FD;
+      border: 1px solid var(--border);
+    }
+    .bp-notch.l { left: -10px; }
+    .bp-notch.r { right: -10px; }
+    .bp-stub {
+      background: linear-gradient(90deg, #F0F9FF 0%, #FFF1F2 100%);
+      padding: 12px 20px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .cta-hero-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      background: linear-gradient(135deg, #FF4757 0%, #EA580C 100%);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 900;
+      padding: 11.5px 16px;
+      border-radius: 13px;
+      box-shadow: 0 8px 20px rgba(255, 71, 87, 0.26);
+      text-align: center;
+      line-height: 1.35;
+      border: 0;
+      cursor: pointer;
+    }
+
+    /* Main 2-Col Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.04fr 0.96fr;
+      gap: 16px;
+      align-items: start;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 920px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 19px;
+      box-shadow: var(--shadow);
+      padding: 16px;
+      margin-bottom: 16px;
+      min-width: 0;
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .card-head h2 {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .sub-pill {
+      background: var(--sky-soft);
+      color: var(--sky-ink);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .lbl {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      margin: 9px 0 5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .sel, .inp {
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 8.5px 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      font-family: inherit;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .band-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .cuisine-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 9px;
+    }
+    .opt-btn {
+      background: var(--card-2);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 7px 4px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.22;
+      min-width: 0;
+    }
+    .opt-btn small {
+      display: block;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .opt-btn.active {
+      background: var(--brand-soft);
+      border: 1.5px solid var(--brand);
+      color: var(--brand-ink);
+    }
+    .opt-btn.active small { color: var(--brand-ink); }
+    .opt-btn.sky.active {
+      background: var(--sky-soft);
+      border: 1.5px solid var(--sky);
+      color: var(--sky-ink);
+    }
+    .opt-btn.sky.active small { color: var(--sky-ink); }
+
+    .seg {
+      display: flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      margin-bottom: 9px;
+    }
+    .seg button {
+      flex: 1;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 7px 4px;
+      border-radius: 7px;
+      cursor: pointer;
+      min-width: 0;
+    }
+    .seg button.active {
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+    }
+    .mini-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-2);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* Verdict & Channel Boxes */
+    .live-box {
+      background: linear-gradient(135deg, #E0F2FE 0%, #ECFDF5 100%);
+      border: 1.5px solid rgba(2, 132, 199, 0.25);
+      border-radius: 15px;
+      padding: 12px;
+      margin: 8px 0 10px;
+    }
+    .verdict-badge {
+      border-radius: 11px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+    .verdict-ok { background: var(--ok-soft); border: 1px solid var(--ok-border); color: var(--ok-ink); }
+    .verdict-warn { background: var(--warn-soft); border: 1px solid var(--warn-border); color: var(--warn-ink); }
+    .verdict-ban { background: var(--ban-soft); border: 1px solid var(--ban-border); color: var(--ban-ink); }
+
+    .channel-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 9px 0;
+    }
+    .channel-card {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--sky);
+      border-radius: 12px;
+      padding: 9px 11px;
+    }
+    .channel-card.primary {
+      border-left-color: var(--brand);
+    }
+    .channel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 3px;
+    }
+    .pri-tag {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand-ink);
+      border: 1px solid rgba(255, 71, 87, 0.28);
+      white-space: nowrap;
+    }
+
+    .roast-box {
+      background: linear-gradient(135deg, #FFFBEB 0%, #FFF1F2 100%);
+      border: 1px dashed rgba(255, 71, 87, 0.34);
+      border-radius: 13px;
+      padding: 10px 12px;
+      margin-top: 10px;
+    }
+    .roast-quote {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.48;
+      margin: 5px 0 8px;
+    }
+
+    /* Waiting Board Sheet */
+    .surname-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+    .sname-btn {
+      background: var(--card-2);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 6px 3px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sname-btn.active {
+      background: var(--sky-soft);
+      border-color: var(--sky);
+      color: var(--sky-ink);
+    }
+    .board-sheet {
+      background: linear-gradient(135deg, #FFFBEB 0%, #E0F2FE 100%);
+      border: 1.5px solid var(--warn-border);
+      border-radius: 16px;
+      padding: 12px;
+      margin: 10px 0;
+    }
+    .kata-hero-box {
+      background: var(--card);
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 13px;
+      padding: 11px 10px;
+      text-align: center;
+      margin: 7px 0 9px;
+    }
+    .kata-big {
+      font-size: 31px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      line-height: 1.2;
+      word-break: break-word;
+    }
+    .kata-sub {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--sky-ink);
+      margin-top: 4px;
+    }
+    .sheet-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 9px;
+    }
+    .sheet-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+    }
+    .sheet-k {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .sheet-v {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--ink);
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      color: #FFFFFF;
+      border: 0;
+      border-radius: 11px;
+      padding: 10.5px 12px;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(255, 71, 87, 0.22);
+    }
+    .btn-sky {
+      background: linear-gradient(135deg, #0284C7, #0EA5E9);
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.20);
+    }
+    .btn-outline {
+      width: 100%;
+      background: var(--card);
+      color: var(--brand-ink);
+      border: 1px solid rgba(255, 71, 87, 0.36);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .phrase-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .phrase-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+    .phrase-card:hover {
+      border-color: var(--sky);
+      transform: translateY(-1px);
+    }
+    .phrase-hk {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--brand-ink);
+      margin-bottom: 3px;
+    }
+    .phrase-native {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.38;
+    }
+    .phrase-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 3px;
+    }
+    .aff-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-decoration: none;
+      background: linear-gradient(135deg, #F0F9FF 0%, #ECFDF5 100%);
+      border: 1px solid rgba(2, 132, 199, 0.25);
+      border-radius: 13px;
+      padding: 10px 12px;
+      color: var(--ink);
+      margin-top: 9px;
+    }
+    .aff-pill {
+      background: var(--sky);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* 12-Tile Dock Showcase & SheetSnap Pro Funnel & FAQ */
+    .dock-showcase {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      margin: 12px 0 14px;
+    }
+    @media (max-width: 720px) {
+      .dock-showcase { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .dock-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 9px 4px;
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 800;
+      text-align: center;
+    }
+    .dock-tile .ico {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+    .sheetsnap-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+      gap: 14px;
+      align-items: center;
+    }
+    @media (max-width: 820px) {
+      .sheetsnap-grid { grid-template-columns: 1fr; }
+    }
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 820px) {
+      .faq-grid { grid-template-columns: 1fr; }
+    }
+    .faq-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+    }
+    .faq-box h3 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .faq-box p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--ink-2);
+      line-height: 1.56;
+    }
+
+    /* Fullscreen Staff Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.74);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.show { display: flex; }
+    .staff-box {
+      background: #FFFFFF;
+      color: #0F172A;
+      border-radius: 22px;
+      padding: 24px 20px;
+      width: 100%;
+      max-width: 460px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.32);
+    }
+    .staff-hk { font-size: 13.5px; font-weight: 800; color: #475569; margin-bottom: 12px; }
+    .staff-native { font-size: 27px; font-weight: 900; line-height: 1.36; color: #0F172A; margin-bottom: 14px; word-break: break-word; }
+    .staff-sub { font-size: 13px; color: #475569; margin-bottom: 18px; line-height: 1.45; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      background: #0F172A;
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: 999px;
+      display: none;
+      z-index: 120;
+      max-width: 92vw;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.28);
+    }
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 22px;
+    }
+    footer a { color: var(--sky-ink); font-weight: 700; text-decoration: none; }
+    @media (max-width: 359px) {
+      .wrap { padding: 12px 10px 48px; }
+      .bp-body, .bp-stub, .card { padding: 12px; }
+      .band-grid .opt-btn, .cuisine-grid .opt-btn { font-size: 10.5px; padding: 6px 2px; }
+      .sname-btn { font-size: 10px; }
+      .kata-big { font-size: 25px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topbar" aria-label="頂部導航">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a class="brand-link" href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener">✈️ 旅神 TripSnap · 香港自由行實驗室</a>
+        <span class="top-badge">Day 012 Tabelog 免電話＆排隊片假名版</span>
+      </div>
+      <div class="nav-pills">
+        <a class="nav-pill" href="../japan-hotel-amazon-parcel-email-luggage-generator/">🏨 日本酒店代收包裹＆寄喼卡</a>
+        <a class="nav-pill" href="../japan-outlet-korea-tax-refund-calculator/">🏷️ 日本 Outlet 折上折＆退稅</a>
+        <a class="nav-pill cta" href="https://tripsnap-hk.snapsuite-labs.workers.dev/?tab=food" target="_blank" rel="noopener">📲 開啟離線隨身版 TripSnap ↗</a>
+      </div>
+    </nav>
+
+    <!-- BOARDING PASS HERO -->
+    <header class="bp-hero">
+      <div class="bp-stripe"></div>
+      <div class="bp-body">
+        <div class="bp-flight-strip">
+          <div>
+            <div class="iata">HKG</div>
+            <div class="city-lbl">🇭🇰 香港 +852 免日本電話</div>
+          </div>
+          <div class="flight-mid">
+            <div class="flight-dash-row">
+              <span class="flight-dash"></span>
+              <span class="plane-pill">🍣 Tabelog 3.5+ · 片假名排隊</span>
+              <span class="flight-dash"></span>
+            </div>
+            <div style="font-size:10px;font-weight:800;color:var(--muted);margin-top:3px;">TABELOG · TABLECHECK · OMAKASE.IN · WAITING BOARD</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="iata dest">TYO / OSA</div>
+            <div class="city-lbl">東京・大阪・京都・福岡 🇯🇵</div>
+          </div>
+        </div>
+
+        <h1>日本 Tabelog 訂位無日本電話攻略 ＋ 港人英文姓氏轉片假名排隊紙生成器（TableCheck・OMAKASE 外國人直訂）</h1>
+        <p>
+          去日本搵食唔想中 Google Maps 4.8 星遊客伏店，一定要睇日本國民食評網 <strong>Tabelog（食べログ）</strong>——過 <strong>3.50 分已屬全日本 Top 3% 必食名店</strong>！只買上網 eSIM 無日本 <strong>090 電話號碼收 SMS</strong> 點訂位？輸入 Tabelog 分數同人數即配對<strong>免日本電話官方直訂通道</strong>，更內置 <strong>60+ 香港人英文姓氏一秒轉片假名排隊紙（ウェイティングボード）照抄卡</strong>同現場遲到保位日文大字卡。
+        </p>
+      </div>
+
+      <div class="bp-perf" aria-hidden="true">
+        <span class="bp-notch l"></span>
+        <div class="bp-perf-line"></div>
+        <span class="bp-notch r"></span>
+      </div>
+
+      <div class="bp-stub">
+        <div style="font-size:12.5px;font-weight:800;color:var(--ink-2);">
+          💡 去到日本地下街或拉麵店門口斷網收唔到訊號？一鍵儲存<strong>離線版《旅神 TripSnap v2.0》12 合 1 隨身神器</strong>！
+        </div>
+        <a class="cta-hero-btn" href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener">
+          ✈️ 打開完整版《旅神 TripSnap v2.0》離線隨身版（免下載・斷網照用）
+        </a>
+      </div>
+    </header>
+
+    <!-- 2-COLUMN INTERACTIVE TABELOG ROUTER & KATAKANA WAITING-BOARD GENERATOR -->
+    <div class="main-grid">
+      <!-- LEFT COLUMN: TABELOG SCORE & NO-JP-PHONE BOOKING ROUTER -->
+      <section class="card" aria-label="日本 Tabelog 分數解讀與免日本電話訂位通道路由器">
+        <div class="card-head">
+          <h2>🍣 1. Tabelog 分數解讀 ＆ 免日本 090 電話訂位路由器</h2>
+          <span class="sub-pill">免 090 SMS 直訂</span>
+        </div>
+
+        <div class="lbl" style="margin-top:0;">
+          <span>1️⃣ 揀選或輸入餐廳 Tabelog 評分（1.00–5.00）</span>
+          <button type="button" class="mini-btn" id="seoDemoBtn" style="color:var(--brand-ink);background:var(--brand-soft);border-color:rgba(255,71,87,0.3);">↺ 3.62 名店範例</button>
+        </div>
+        <div class="band-grid" id="seoScorePresets">
+          <button type="button" class="opt-btn" data-score="3.22">3.22<small>&lt;3.3免排隊</small></button>
+          <button type="button" class="opt-btn" data-score="3.42">3.42<small>地區實力店</small></button>
+          <button type="button" class="opt-btn active" data-score="3.62">3.62<small>Top3%名店</small></button>
+          <button type="button" class="opt-btn" data-score="3.88">3.88<small>百名店神級</small></button>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <div class="lbl" style="margin-top:2px;"><span>精確 Tabelog 分數</span></div>
+            <input id="seoScoreInp" class="inp" type="number" inputmode="decimal" min="1" max="5" step="0.01" value="3.62" />
+          </div>
+          <div>
+            <div class="lbl" style="margin-top:2px;"><span>👥 用餐人數</span></div>
+            <select id="seoPartySel" class="sel">
+              <option value="1">1 人獨食（お一人様）</option>
+              <option value="2" selected>2 人同行（最易搶位）</option>
+              <option value="3">3 人同行</option>
+              <option value="4">4 人卡位</option>
+              <option value="5">5 人大檯（需拆單/包廂）</option>
+              <option value="6">6 人聚餐（需拆單/包廂）</option>
+              <option value="8">8 人家族團（包廂優先）</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="lbl">
+          <span>2️⃣ 餐廳菜式類別</span>
+          <span id="seoLeadPill" style="color:var(--sky-ink);">強烈建議提前 14–30 日</span>
+        </div>
+        <div class="cuisine-grid" id="seoCuisineGrid">
+          <button type="button" class="opt-btn sky active" data-cuisine="yakiniku">🥩 燒肉和牛<small>焼肉・鉄板焼</small></button>
+          <button type="button" class="opt-btn sky" data-cuisine="omakase">🍣 Omakase<small>寿司・懐石</small></button>
+          <button type="button" class="opt-btn sky" data-cuisine="izakaya">🍢 居酒屋串燒<small>焼鳥・居酒屋</small></button>
+          <button type="button" class="opt-btn sky" data-cuisine="ramen">🍜 拉麵立食<small>免訂位排隊制</small></button>
+          <button type="button" class="opt-btn sky" data-cuisine="sukiyaki">🍲 壽喜燒蟹<small>すき焼き・蟹</small></button>
+          <button type="button" class="opt-btn sky" data-cuisine="cafe">🥞 甜品Cafe<small>鬆餅・喫茶</small></button>
+        </div>
+
+        <div class="seg" id="seoPhoneSeg">
+          <button type="button" class="active" data-jpphone="0">📵 無日本 090 電話（香港旅客純上網 eSIM）</button>
+          <button type="button" data-jpphone="1">📱 有日本 090 語音＋SMS 真號碼</button>
+        </div>
+
+        <div class="live-box">
+          <div id="seoTierBadge" class="verdict-badge verdict-warn"></div>
+          <div style="font-size:12.5px;font-weight:900;color:var(--ink);margin-top:7px;" id="seoTierTitle"></div>
+          <div style="font-size:12px;color:var(--ink-2);margin-top:3px;" id="seoUrgencyTxt"></div>
+
+          <div class="channel-stack" id="seoChannelList"></div>
+
+          <div id="seoPartyBox" class="verdict-badge verdict-ok" style="font-size:11.5px;margin-top:8px;"></div>
+          <div id="seoNoShowBox" class="verdict-badge verdict-ban" style="font-size:11.5px;margin-top:7px;font-weight:700;"></div>
+        </div>
+
+        <div class="roast-box">
+          <div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:800;color:var(--brand-ink);">
+            <span>🍣 《日本搵食精明眼》Tabelog 防伏金句</span>
+            <span>Threads / WhatsApp 必存</span>
+          </div>
+          <div class="roast-quote" id="seoBragQuote"></div>
+          <button type="button" class="btn-outline" id="seoCopyBragBtn">📸 一鍵複製 Threads 搵食精明眼攻略貼文</button>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: HK SURNAME -> KATAKANA WAITING BOARD & STAFF CARDS -->
+      <section class="card" aria-label="香港人英文姓氏轉日本餐廳排隊紙片假名生成器與全屏溝通大字卡">
+        <div class="card-head">
+          <h2>📝 2. 港人英文姓氏 → 排隊紙片假名生成器</h2>
+          <span class="sub-pill">60+ 港人姓氏庫</span>
+        </div>
+
+        <p style="margin:0 0 8px;font-size:12px;color:var(--ink-2);">
+          日本人氣拉麵／燒肉／壽司店門口寫 <strong>ウェイティングボード（記帳排隊紙）</strong>，寫英文羅馬字店員成日唔識讀！撳香港姓氏或輸入任何英文名，即出<strong>片假名照抄格＋叫號讀音</strong>：
+        </p>
+
+        <div class="surname-grid" id="seoSurnameChips">
+          <button type="button" class="sname-btn active" data-sname="CHAN">CHAN 陳</button>
+          <button type="button" class="sname-btn" data-sname="WONG">WONG 黃/王</button>
+          <button type="button" class="sname-btn" data-sname="LEE">LEE 李</button>
+          <button type="button" class="sname-btn" data-sname="LEUNG">LEUNG 梁</button>
+          <button type="button" class="sname-btn" data-sname="CHEUNG">CHEUNG 張</button>
+          <button type="button" class="sname-btn" data-sname="LAU">LAU 劉</button>
+          <button type="button" class="sname-btn" data-sname="LAM">LAM 林</button>
+          <button type="button" class="sname-btn" data-sname="NG">NG 吳/伍</button>
+          <button type="button" class="sname-btn" data-sname="HO">HO 何</button>
+          <button type="button" class="sname-btn" data-sname="YEUNG">YEUNG 楊</button>
+          <button type="button" class="sname-btn" data-sname="CHENG">CHENG 鄭</button>
+          <button type="button" class="sname-btn" data-sname="TSANG">TSANG 曾</button>
+        </div>
+
+        <div class="lbl" style="margin-top:2px;">
+          <span>✍️ 輸入港人英文姓氏／任意英文名（如 CHAN / WONG / NG / KWOK / ALEX）</span>
+        </div>
+        <input id="seoSurnameInp" class="inp" type="text" value="CHAN" placeholder="如 CHAN / WONG / NG / KWOK / ALEX" style="text-transform:uppercase;font-weight:900;margin-bottom:8px;" />
+
+        <div class="grid-2">
+          <div>
+            <div class="lbl" style="margin-top:0;"><span>🧑 大人（大人）</span></div>
+            <select id="seoAdultsSel" class="sel">
+              <option value="1">大人 1 名</option>
+              <option value="2" selected>大人 2 名</option>
+              <option value="3">大人 3 名</option>
+              <option value="4">大人 4 名</option>
+              <option value="5">大人 5 名</option>
+              <option value="6">大人 6 名</option>
+              <option value="8">大人 8 名</option>
+            </select>
+          </div>
+          <div>
+            <div class="lbl" style="margin-top:0;"><span>🧒 小童（子供）</span></div>
+            <select id="seoKidsSel" class="sel">
+              <option value="0" selected>無小童 (0 名)</option>
+              <option value="1">子供 1 名</option>
+              <option value="2">子供 2 名</option>
+              <option value="3">子供 3 名</option>
+              <option value="4">子供 4 名</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="lbl" style="margin-top:2px;"><span>🪑 排隊紙座位偏好（席の希望）</span></div>
+        <div class="seg" id="seoSeatSeg">
+          <button type="button" class="active" data-seat="any">どちらでも 皆可(最快)</button>
+          <button type="button" data-seat="counter">カウンター 吧檯</button>
+          <button type="button" data-seat="table">テーブル 餐檯</button>
+        </div>
+
+        <div class="board-sheet">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+            <strong style="font-size:12.5px;color:var(--warn-ink);">📋 日本餐廳排隊紙（ウェイティングボード）照抄卡</strong>
+            <span style="font-size:10.5px;font-weight:800;background:var(--ok-soft);color:var(--ok-ink);border:1px solid var(--ok-border);padding:2px 8px;border-radius:999px;" id="seoMatchTag">CHAN · 陳</span>
+          </div>
+
+          <div class="kata-hero-box">
+            <div style="font-size:11px;font-weight:800;color:var(--muted);">お名前（カタカナ）欄請照畫：</div>
+            <div class="kata-big" id="seoKataHero">チャン</div>
+            <div class="kata-sub" id="seoCallLine">🔊 店員叫號：「チャン サマ（Chan-sama）！」</div>
+          </div>
+
+          <div class="sheet-rows">
+            <div class="sheet-row">
+              <span class="sheet-k">① お名前（姓名）</span>
+              <span class="sheet-v" id="seoBoardName">お名前：チャン</span>
+            </div>
+            <div class="sheet-row">
+              <span class="sheet-k">② 人数（總人數）</span>
+              <span class="sheet-v" id="seoBoardPax">人数：大人 2 名</span>
+            </div>
+            <div class="sheet-row">
+              <span class="sheet-k">③ 席の希望（座位）</span>
+              <span class="sheet-v" id="seoBoardSeat">席の希望：どちらでも（皆可）</span>
+            </div>
+          </div>
+
+          <div style="font-size:11.5px;font-weight:700;color:var(--ink-2);line-height:1.42;margin-bottom:9px;" id="seoWriteHint"></div>
+          <button type="button" class="btn-primary btn-sky" id="seoCopyBoardBtn">📋 一鍵複製排隊紙填法＋叫號讀音</button>
+        </div>
+
+        <div class="lbl">
+          <span>🙋‍♂️ 現場問排幾耐・願意吧檯・遲到 10 分鐘保位全屏日文卡</span>
+          <span style="color:var(--brand-ink);">撳卡即放大</span>
+        </div>
+        <div class="phrase-list" id="seoStaffList"></div>
+
+        <!-- CONTEXTUAL DINING RESERVATION AFFILIATE & PWA FUNNEL -->
+        <a class="aff-card" href="https://www.klook.com/zh-HK/food-and-dining/?aid=tripsnap_hk" target="_blank" rel="noopener sponsored">
+          <div style="min-width:0;">
+            <div style="font-size:12.5px;font-weight:900;color:var(--ink);">🎟️ Klook 日本米芝蓮／Tabelog 百名店官方免日文代訂套餐</div>
+            <div style="font-size:11px;color:var(--muted);font-weight:600;margin-top:2px;">免日本 090 電話・港幣信用卡直訂鎖位・免驚現場満席</div>
+          </div>
+          <span class="aff-pill">查空位 →</span>
+        </a>
+        <a class="aff-card" href="https://www.kkday.com/zh-hk/category/jp-tokyo/food-dining?cid=tripsnap_hk" target="_blank" rel="noopener sponsored">
+          <div style="min-width:0;">
+            <div style="font-size:12.5px;font-weight:900;color:var(--ink);">🥩 KKday 東京／大阪人氣和牛燒肉・敘敘苑・蟹道樂免排隊訂位</div>
+            <div style="font-size:11px;color:var(--muted);font-weight:600;margin-top:2px;">預先揀定套餐免現場日文點餐・5 人+ 大檯／包廂亦支援預約</div>
+          </div>
+          <span class="aff-pill">即留位 →</span>
+        </a>
+
+        <div style="margin-top:11px;">
+          <a class="cta-hero-btn" style="width:100%;font-size:13px;" href="https://tripsnap-hk.snapsuite-labs.workers.dev/?tab=food" target="_blank" rel="noopener">
+            ✈️ 儲存去手機《旅神 TripSnap v2.0》離線排隊卡＋走蔥忌口卡＋免稅秒算 ↗
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <!-- 12-IN-1 TRIPSNAP V2.0 FUNNEL SECTION -->
+    <section class="card" style="background:linear-gradient(135deg,#FFFFFF 0%,#F0F9FF 52%,#FFF1F2 100%);border-color:rgba(255,71,87,0.28);">
+      <div class="card-head">
+        <h2>🚀 飛日本／韓國／台灣／曼谷？一鍵打開《旅神 TripSnap v2.0》離線隨身版（12 合 1）</h2>
+        <span class="top-badge">Day 012 最新上線 · 免裝 App 斷網照用</span>
+      </div>
+      <p style="margin:0 0 8px;font-size:13.5px;color:var(--ink-2);">
+        除咗日本 Tabelog 免電話訂位攻略同片假名排隊紙，完整版 <strong>《旅神 TripSnap v2.0》</strong> 仲內置港人自由行最常用嘅 12 大隨身工具（支援一鍵加入 iPhone / Android 主畫面地鐵斷網秒開）：
+      </p>
+      <div class="dock-showcase">
+        <a class="dock-tile" href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener"><span class="ico" style="background:#FAE8FF;">📸</span><span>想買相簿</span></a>
+        <a class="dock-tile" href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener"><span class="ico" style="background:#FFE4E6;">💊</span><span>藥妝格價</span></a>
+        <a class="dock-tile" href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener"><span class="ico" style="background:#E0F2FE;">💳</span><span>神卡PK</span></a>
+        <a class="dock-tile" href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener"><span class="ico" style="background:#FEF3C7;">🏷️</span><span>折上折退稅</span></a>
+        <a class="dock-tile" href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener"><span class="ico" style="background:#FCE7F3;">🏥</span><span>藥局求助</span></a>
+        <a class="dock-tile" href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener"><span class="ico" style="background:#D1FAE5;">⚖️</span><span>行李海關</span></a>
+        <a class="dock-tile" href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener"><span class="ico" style="background:#CFFAFE;">🗺️</span><span>IG順路排</span></a>
+        <a class="dock-tile" href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener"><span class="ico" style="background:#EDE9FE;">👟</span><span>全家尺碼</span></a>
+        <a class="dock-tile" href="https://tripsnap-hk.snapsuite-labs.workers.dev/?tab=food" target="_blank" rel="noopener"><span class="ico" style="background:#FCE7F3;">🍣</span><span>餐廳酒店卡</span></a>
+        <a class="dock-tile" href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener"><span class="ico" style="background:#E0E7FF;">🧾</span><span>外幣夾錢</span></a>
+        <a class="dock-tile" href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener"><span class="ico" style="background:#FFEDD5;">📦</span><span>代購利潤</span></a>
+        <a class="dock-tile" href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener"><span class="ico" style="background:#FFE4E6;">🔗</span><span>旅伴同步房</span></a>
+      </div>
+      <div style="text-align:center;">
+        <a class="cta-hero-btn" style="width:100%;max-width:650px;" href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener">
+          ✈️ 打開完整版《旅神 TripSnap》12 合 1 隨身神器（免下載・斷網照用）
+        </a>
+      </div>
+    </section>
+
+    <!-- DESKTOP POWER-USER & DAIGOU FUNNEL: SHEETSNAP PRO -->
+    <section class="card" style="border-color:rgba(5,150,105,0.32);background:linear-gradient(135deg,#FFFFFF 0%,#ECFDF5 100%);" aria-label="SheetSnap Pro 桌機版 Tabelog 美食清單與日本批發報價表匯出 Excel 工具">
+      <div class="sheetsnap-grid">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+            <span class="sub-pill" style="background:var(--ok-soft);color:var(--ok-ink);border:1px solid var(--ok-border);">Chrome 官方商店認證 · 100% 本地私隱</span>
+            <strong style="font-size:15.5px;color:var(--ink);">💻 喺電腦排東京／大阪 Tabelog 百名店清單或做日本連線代購？試下《SheetSnap Pro》</strong>
+          </div>
+          <p style="margin:0;font-size:13px;color:var(--ink-2);line-height:1.55;">
+            一鍵將 <strong>Tabelog 排行榜、日本樂天／Amazon 訂單表、信用卡海外簽帳月結單</strong> 匯出成乾淨原生 <code>.xlsx</code> Excel 或 Markdown（自動洗走 <code>¥12,800 (税込)</code> 貨幣字眼兼 100% 保留 <code>0</code> 字頭單號與電話）！
+          </p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <a class="btn-primary btn-sky" style="text-align:center;text-decoration:none;" href="https://chromewebstore.google.com/detail/mhbggdcookdbjlhhphlhbabpbekmnaig" target="_blank" rel="noopener">🧩 免費安裝 SheetSnap（Chrome 商店）↗</a>
+          <a class="cta-hero-btn" style="font-size:12.5px;padding:10px 12px;" href="https://buy.stripe.com/6oUeVd1YjcNe6eiaU6bbG00" target="_blank" rel="noopener">⚡ 解鎖 SheetSnap Pro 永久買斷版（US$29 Stripe HK）↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISIBLE FAQ SECTION MATCHING JSON-LD FAQPAGE -->
+    <section class="card" aria-label="日本 Tabelog 無日本電話訂位與餐廳排隊片假名常見問題 FAQ">
+      <div class="card-head">
+        <h2>❓ 香港人日本 Tabelog 無電話訂位・TableCheck ＆ 排隊寫片假名最常問 Q&amp;A</h2>
+        <span class="sub-pill">2026 日本搵食實戰攻略</span>
+      </div>
+      <div class="faq-grid">
+        <article class="faq-box">
+          <h3>Q1. 無日本 090 電話號碼（只買上網 eSIM）點樣喺日本 Tabelog 訂位？</h3>
+          <p>日文原版 Tabelog 註冊必須收日本 <code>090/080</code> 語音號碼 SMS，香港遊客唔使硬闖！直接用 3 大免日本電話正路：<strong>① 開 Tabelog 繁中／英文海外版（<code>tabelog.com/tw/</code> 或 <code>/en/</code>）</strong>用香港 Email＋信用卡直訂；<strong>② Google 搜尋「店名 + TableCheck」或「OMAKASE.in」</strong>，或撳 Google Maps 藍色<strong>「預訂餐桌（Toreta 通道）」</strong>，全部支援香港 <code>+852</code> 手機；<strong>③ 純電話預約名店</strong>可用 Klook / KKday 官方授權套餐直接港幣鎖位。</p>
+        </article>
+        <article class="faq-box">
+          <h3>Q2. 日本 Tabelog 3.5 分算高分嗎？同 Google Maps 評分有咩分別？</h3>
+          <p>Tabelog 防刷分演算法極嚴格，全日本超過 95% 餐廳處於 <code>3.00–3.49</code> 分！<strong><code>3.30–3.49</code> 分已經係本地人認證嘅實力好店</strong>（喺 Google Maps 常有 4.2★ 以上）；<strong>一旦過咗 <code>3.50</code> 分即屬全日本 Top 3% 必食名店</strong>，無訂位極易食閉門羹；而 <strong><code>≥ 3.80</code> 分更係百名店／銅銀金賞殿堂神店</strong>，必須提前 30–60 日搶位！</p>
+        </article>
+        <article class="faq-box">
+          <h3>Q3. 日本餐廳門口排隊紙要寫片假名，香港人英文姓氏（陳／黃／李／張／吳）點寫？</h3>
+          <p>寫英文店員好易讀唔出而跳過你！喺排隊板 <strong>「お名前」</strong> 欄照畫片假名最穩陣：<strong>CHAN（陳）→ <code>チャン</code></strong>、<strong>WONG（黃/王）→ <code>ウォン</code></strong>、<strong>LEE/LI（李）→ <code>リー</code></strong>、<strong>CHEUNG（張）→ <code>チョン</code></strong>、<strong>LEUNG（梁）→ <code>リョン</code></strong>。特別係姓 <strong>NG（吳／伍）</strong>，因為日文無單音 Ng，強烈建議寫漢字「呉」音讀 <strong><code>ゴ</code>（Go）</strong>，店員一叫「ゴ サマ！」即刻聽得明！</p>
+        </article>
+        <article class="faq-box">
+          <h3>Q4. TableCheck / Tabelog 外國人訂位遲到或 No-Show 會扣幾多錢？5 人以上點訂位？</h3>
+          <p>海外信用卡訂位一旦當日 No-Show 或遲到逾 15 分鐘無通知，會被直接扣除 <strong>100% 餐費（每位 ¥8,000–¥35,000 不等）</strong>！萬一地鐵延誤，請即聯絡或出示本頁 <strong>「遲到 10 分鐘請求保留座位」</strong> 日文卡。若 <strong>5 人以上</strong> 網上顯示無位，多數因吧檯上限 4 人，建議改訂「個室（包廂）」或拆成兩張同時間 2–3 人訂單並備註 <code>別々の席でも構いません</code>。</p>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <strong>旅神 TripSnap · SnapSuite Labs</strong> — 香港人自由行隨身登機證神器 ·
+      <a href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener">立即開啟 TripSnap Web App ↗</a> ·
+      <a href="../japan-hotel-amazon-parcel-email-luggage-generator/">日本酒店代收包裹 Email＆黑貓寄喼卡</a> ·
+      <a href="../japan-outlet-korea-tax-refund-calculator/">日本 Outlet 折上折＆韓國退稅計算機</a> ·
+      <a href="../hk-express-carryon-japan-customs-checker/">HK Express 7kg 行李＆海關秒查</a> ·
+      <a href="../store/">SnapSuite 官方商店</a> ·
+      <a href="../">Engineering Hub</a>
+    </footer>
+  </div>
+
+  <!-- FULLSCREEN STAFF MODAL -->
+  <div class="modal-backdrop" id="seoStaffModal">
+    <div class="staff-box">
+      <div class="staff-hk" id="seoModalHk"></div>
+      <div class="staff-native" id="seoModalNative"></div>
+      <div class="staff-sub" id="seoModalSub"></div>
+      <button type="button" class="btn-primary" id="seoCloseModalBtn">關閉全屏大字卡</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">已複製！</div>
+
+  <script>
+    const CUISINES = [
+      { id: 'yakiniku', icon: '🥩', label: '燒肉／和牛鐵板燒' },
+      { id: 'omakase', icon: '🍣', label: '壽司 Omakase／懷石' },
+      { id: 'izakaya', icon: '🍢', label: '居酒屋／串燒燒鳥' },
+      { id: 'ramen', icon: '🍜', label: '拉麵／沾麵／立食' },
+      { id: 'sukiyaki', icon: '🍲', label: '壽喜燒／涮涮鍋／蟹' },
+      { id: 'cafe', icon: '🥞', label: '甜品 Cafe／鬆餅喫茶' }
+    ];
+
+    const HK_SURNAME_MAP = {
+      AU: { katakana: 'アウ', romaji: 'Au', hkChar: '區／歐' },
+      AUYEUNG: { katakana: 'アウヨン', romaji: 'Au-Yeung', hkChar: '歐陽' },
+      CHAN: { katakana: 'チャン', romaji: 'Chan', hkChar: '陳' },
+      CHANG: { katakana: 'チャン', romaji: 'Chang', hkChar: '張／鄭' },
+      CHAU: { katakana: 'チャウ', romaji: 'Chau', hkChar: '周／鄒' },
+      CHEUK: { katakana: 'チョック', romaji: 'Cheuk', hkChar: '卓' },
+      CHEUNG: { katakana: 'チョン', romaji: 'Cheung', hkChar: '張' },
+      CHENG: { katakana: 'チェン', romaji: 'Cheng', hkChar: '鄭' },
+      CHIANG: { katakana: 'チャン', romaji: 'Chiang', hkChar: '蔣' },
+      CHIU: { katakana: 'チウ', romaji: 'Chiu', hkChar: '趙／招' },
+      CHOI: { katakana: 'チョイ', romaji: 'Choi', hkChar: '蔡' },
+      CHOY: { katakana: 'チョイ', romaji: 'Choy', hkChar: '蔡' },
+      CHOW: { katakana: 'チョウ', romaji: 'Chow', hkChar: '周' },
+      CHU: { katakana: 'チュー', romaji: 'Chu', hkChar: '朱' },
+      CHUI: { katakana: 'チョイ', romaji: 'Chui', hkChar: '徐／崔' },
+      CHUNG: { katakana: 'チョン', romaji: 'Chung', hkChar: '鍾' },
+      FAN: { katakana: 'ファン', romaji: 'Fan', hkChar: '范／樊' },
+      FOK: { katakana: 'フォック', romaji: 'Fok', hkChar: '霍' },
+      FONG: { katakana: 'フォン', romaji: 'Fong', hkChar: '方' },
+      FU: { katakana: 'フー', romaji: 'Fu', hkChar: '傅／符' },
+      FUNG: { katakana: 'フォン', romaji: 'Fung', hkChar: '馮' },
+      HAU: { katakana: 'ハウ', romaji: 'Hau', hkChar: '侯' },
+      HO: { katakana: 'ホー', romaji: 'Ho', hkChar: '何' },
+      HON: { katakana: 'ホン', romaji: 'Hon', hkChar: '韓' },
+      HUI: { katakana: 'ホイ', romaji: 'Hui', hkChar: '許' },
+      HUNG: { katakana: 'ホン', romaji: 'Hung', hkChar: '洪／孔' },
+      IP: { katakana: 'イップ', romaji: 'Ip', hkChar: '葉' },
+      YIP: { katakana: 'イップ', romaji: 'Yip', hkChar: '葉' },
+      KAM: { katakana: 'カム', romaji: 'Kam', hkChar: '甘／金' },
+      KAN: { katakana: 'カン', romaji: 'Kan', hkChar: '簡' },
+      KO: { katakana: 'コー', romaji: 'Ko', hkChar: '高' },
+      KONG: { katakana: 'コン', romaji: 'Kong', hkChar: '江／鄺' },
+      KOO: { katakana: 'クー', romaji: 'Koo', hkChar: '古／顧' },
+      KU: { katakana: 'クー', romaji: 'Ku', hkChar: '古／顧' },
+      KWAN: { katakana: 'クワン', romaji: 'Kwan', hkChar: '關' },
+      KWOK: { katakana: 'クォック', romaji: 'Kwok', hkChar: '郭' },
+      KWONG: { katakana: 'クォン', romaji: 'Kwong', hkChar: '鄺' },
+      LAI: { katakana: 'ライ', romaji: 'Lai', hkChar: '黎／賴' },
+      LAM: { katakana: 'ラム', romaji: 'Lam', hkChar: '林' },
+      LAU: { katakana: 'ラウ', romaji: 'Lau', hkChar: '劉' },
+      LAW: { katakana: 'ロー', romaji: 'Law', hkChar: '羅' },
+      LEE: { katakana: 'リー', romaji: 'Lee', hkChar: '李' },
+      LI: { katakana: 'リー', romaji: 'Li', hkChar: '李' },
+      LEUNG: { katakana: 'リョン', romaji: 'Leung', hkChar: '梁' },
+      LO: { katakana: 'ロー', romaji: 'Lo', hkChar: '盧／勞' },
+      LUI: { katakana: 'ルイ', romaji: 'Lui', hkChar: '呂／雷' },
+      LUK: { katakana: 'ルック', romaji: 'Luk', hkChar: '陸' },
+      MA: { katakana: 'マー', romaji: 'Ma', hkChar: '馬' },
+      MAK: { katakana: 'マック', romaji: 'Mak', hkChar: '麥' },
+      MAN: { katakana: 'マン', romaji: 'Man', hkChar: '文／萬' },
+      MOK: { katakana: 'モック', romaji: 'Mok', hkChar: '莫' },
+      NG: {
+        katakana: 'ンー（ゴ）',
+        writeHint: '💡 姓 NG（吳／伍）必睇：日本店員唔識發單音「ン」，建議喺排隊紙寫「ゴ」（漢字「呉」音讀 Go），店員一叫「ゴ サマ！」即明唔怕跳號！',
+        romaji: 'Ng (Go)',
+        hkChar: '吳／伍'
+      },
+      NGAI: { katakana: 'ガイ', romaji: 'Ngai', hkChar: '魏' },
+      PANG: { katakana: 'パン', romaji: 'Pang', hkChar: '彭' },
+      POON: { katakana: 'プーン', romaji: 'Poon', hkChar: '潘' },
+      PUN: { katakana: 'プーン', romaji: 'Pun', hkChar: '潘' },
+      SHUM: { katakana: 'サム', romaji: 'Shum', hkChar: '岑／沈' },
+      SUM: { katakana: 'サム', romaji: 'Sum', hkChar: '岑／沈' },
+      SIN: { katakana: 'シン', romaji: 'Sin', hkChar: '冼' },
+      SIU: { katakana: 'シウ', romaji: 'Siu', hkChar: '蕭／邵' },
+      SO: { katakana: 'ソー', romaji: 'So', hkChar: '蘇' },
+      SZE: { katakana: 'シー', romaji: 'Sze', hkChar: '施' },
+      SZETO: { katakana: 'シートー', romaji: 'Szeto', hkChar: '司徒' },
+      TAI: { katakana: 'タイ', romaji: 'Tai', hkChar: '戴' },
+      TAM: { katakana: 'タム', romaji: 'Tam', hkChar: '譚' },
+      TANG: { katakana: 'タン', romaji: 'Tang', hkChar: '鄧' },
+      TO: { katakana: 'トー', romaji: 'To', hkChar: '杜／陶' },
+      TONG: { katakana: 'トン', romaji: 'Tong', hkChar: '唐／湯' },
+      TSANG: { katakana: 'ツァン', romaji: 'Tsang', hkChar: '曾' },
+      TSE: { katakana: 'ツェー', romaji: 'Tse', hkChar: '謝' },
+      TSOI: { katakana: 'チョイ', romaji: 'Tsoi', hkChar: '蔡' },
+      TSUI: { katakana: 'ツイ', romaji: 'Tsui', hkChar: '徐' },
+      WAN: { katakana: 'ワン', romaji: 'Wan', hkChar: '溫／尹' },
+      WONG: { katakana: 'ウォン', romaji: 'Wong', hkChar: '黃／王' },
+      WU: { katakana: 'ウー', romaji: 'Wu', hkChar: '胡' },
+      YAM: { katakana: 'ヤム', romaji: 'Yam', hkChar: '任' },
+      YAN: { katakana: 'ヤン', romaji: 'Yan', hkChar: '甄／殷' },
+      YAU: { katakana: 'ヤウ', romaji: 'Yau', hkChar: '邱／游' },
+      YEUNG: { katakana: 'ヨン', romaji: 'Yeung', hkChar: '楊' },
+      YIM: { katakana: 'イム', romaji: 'Yim', hkChar: '嚴' },
+      YIU: { katakana: 'イウ', romaji: 'Yiu', hkChar: '姚' },
+      YU: { katakana: 'ユー', romaji: 'Yu', hkChar: '余／俞' },
+      YUE: { katakana: 'ユー', romaji: 'Yue', hkChar: '余' },
+      YUEN: { katakana: 'ユン', romaji: 'Yuen', hkChar: '袁／阮' }
+    };
+
+    const EN_NAMES = {
+      ALEX: 'アレックス', AMY: 'エイミー', ANDY: 'アンディ', BEN: 'ベン', CARMEN: 'カルメン',
+      CHLOE: 'クロエ', CHRIS: 'クリス', DANIEL: 'ダニエル', DAVID: 'デイビッド', ERIC: 'エリック',
+      GRACE: 'グレース', IRIS: 'アイリス', IVAN: 'アイヴァン', JACK: 'ジャック', JASON: 'ジェイソン',
+      JENNY: 'ジェニー', JOHN: 'ジョン', JOYCE: 'ジョイス', KAREN: 'カレン', KELLY: 'ケリー',
+      KEN: 'ケン', KENNETH: 'ケネス', KEVIN: 'ケビン', LEO: 'レオ', MANDY: 'マンディ',
+      MARY: 'メアリー', MICHAEL: 'マイケル', PETER: 'ピーター', RACHEL: 'レイチェル', RAYMOND: 'レイモンド',
+      RYAN: 'ライアン', SAM: 'サム', SARAH: 'サラ', SIMON: 'サイモン', SMITH: 'スミス',
+      STEVEN: 'スティーブン', TOM: 'トム', TONY: 'トニー', VICTOR: 'ビクター', VIVIAN: 'ビビアン',
+      WILSON: 'ウィルソン', ZOE: 'ゾーイ'
+    };
+
+    const state = {
+      cuisine: 'yakiniku',
+      hasJpPhone: false,
+      seatPref: 'any'
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(window.__seoTbTm);
+      window.__seoTbTm = setTimeout(() => { el.style.display = 'none'; }, 2400);
+    }
+
+    function copyTextSafe(txt) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(txt).then(() => true).catch(() => fallbackCopy(txt));
+      }
+      return Promise.resolve(fallbackCopy(txt));
+    }
+
+    function fallbackCopy(txt) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch {
+        return false;
+      }
+    }
+
+    function cleanField(raw, maxLen) {
+      if (raw === null || raw === undefined) return '';
+      const bt = String.fromCharCode(96);
+      return String(raw)
+        .split(bt).join('')
+        .replace(/[<>&"']/g, '')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, maxLen || 60);
+    }
+
+    function phoneticToKata(rawWord) {
+      const word = String(rawWord || '').toUpperCase().replace(/[^A-Z]/g, '');
+      if (!word) return 'チャン';
+      if (HK_SURNAME_MAP[word]) return HK_SURNAME_MAP[word].katakana;
+      if (EN_NAMES[word]) return EN_NAMES[word];
+      const lower = word.toLowerCase();
+      const SYLLABLES = [
+        ['tion', 'ション'], ['sion', 'ジョン'], ['chan', 'チャン'], ['chen', 'チェン'], ['chin', 'チン'],
+        ['chon', 'チョン'], ['chun', 'チュン'], ['shan', 'シャン'], ['shen', 'シェン'], ['shin', 'シン'],
+        ['kwan', 'クワン'], ['kwok', 'クォック'], ['tsan', 'ツァン'],
+        ['sha', 'シャ'], ['shi', 'シ'], ['shu', 'シュ'], ['she', 'シェ'], ['sho', 'ショ'],
+        ['cha', 'チャ'], ['chi', 'チ'], ['chu', 'チュ'], ['che', 'チェ'], ['cho', 'チョ'],
+        ['tha', 'サ'], ['thi', 'ティ'], ['thu', 'ス'], ['the', 'セ'], ['tho', 'ソ'],
+        ['pha', 'ファ'], ['phi', 'フィ'], ['phu', 'フ'], ['phe', 'フェ'], ['pho', 'フォ'],
+        ['tsa', 'ツァ'], ['tsi', 'ツィ'], ['tsu', 'ツ'], ['tse', 'ツェ'], ['tso', 'ツォ'],
+        ['ang', 'アン'], ['ing', 'イン'], ['ung', 'ウン'], ['ong', 'オン'], ['eng', 'エン'],
+        ['ack', 'アック'], ['ick', 'イック'], ['ock', 'オック'], ['oo', 'ー'], ['ee', 'ー'],
+        ['ka', 'カ'], ['ki', 'キ'], ['ku', 'ク'], ['ke', 'ケ'], ['ko', 'コ'],
+        ['sa', 'サ'], ['si', 'シ'], ['su', 'ス'], ['se', 'セ'], ['so', 'ソ'],
+        ['ta', 'タ'], ['ti', 'ティ'], ['tu', 'トゥ'], ['te', 'テ'], ['to', 'ト'],
+        ['na', 'ナ'], ['ni', 'ニ'], ['nu', 'ヌ'], ['ne', 'ネ'], ['no', 'ノ'],
+        ['ha', 'ハ'], ['hi', 'ヒ'], ['hu', 'フ'], ['he', 'ヘ'], ['ho', 'ホ'],
+        ['fa', 'ファ'], ['fi', 'フィ'], ['fu', 'フ'], ['fe', 'フェ'], ['fo', 'フォ'],
+        ['ma', 'マ'], ['mi', 'ミ'], ['mu', 'ム'], ['me', 'メ'], ['mo', 'モ'],
+        ['ya', 'ヤ'], ['yi', 'イ'], ['yu', 'ユ'], ['ye', 'イェ'], ['yo', 'ヨ'],
+        ['ra', 'ラ'], ['ri', 'リ'], ['ru', 'ル'], ['re', 'レ'], ['ro', 'ロ'],
+        ['la', 'ラ'], ['li', 'リ'], ['lu', 'ル'], ['le', 'レ'], ['lo', 'ロ'],
+        ['wa', 'ワ'], ['wi', 'ウィ'], ['wu', 'ウー'], ['we', 'ウェ'], ['wo', 'ウォ'],
+        ['ga', 'ガ'], ['gi', 'ギ'], ['gu', 'グ'], ['ge', 'ゲ'], ['go', 'ゴ'],
+        ['za', 'ザ'], ['zi', 'ジ'], ['zu', 'ズ'], ['ze', 'ゼ'], ['zo', 'ゾ'],
+        ['ja', 'ジャ'], ['ji', 'ジ'], ['ju', 'ジュ'], ['je', 'ジェ'], ['jo', 'ジョ'],
+        ['da', 'ダ'], ['di', 'ディ'], ['du', 'ドゥ'], ['de', 'デ'], ['do', 'ド'],
+        ['ba', 'バ'], ['bi', 'ビ'], ['bu', 'ブ'], ['be', 'ベ'], ['bo', 'ボ'],
+        ['pa', 'パ'], ['pi', 'ピ'], ['pu', 'プ'], ['pe', 'ペ'], ['po', 'ポ'],
+        ['ca', 'カ'], ['ci', 'シ'], ['cu', 'ク'], ['ce', 'セ'], ['co', 'コ'],
+        ['ng', 'ン'], ['ck', 'ック'], ['sh', 'シュ'], ['ch', 'チ'], ['th', 'ス'], ['ph', 'フ']
+      ];
+      const SINGLE = {
+        a: 'ア', e: 'エ', i: 'イ', o: 'オ', u: 'ウ', b: 'ブ', c: 'ク', d: 'ド', f: 'フ', g: 'グ',
+        h: 'フ', j: 'ジ', k: 'ク', l: 'ル', m: 'ム', n: 'ン', p: 'プ', q: 'ク', r: 'ル', s: 'ス',
+        t: 'ト', v: 'ヴ', w: 'ウ', x: 'ックス', y: 'イ', z: 'ズ'
+      };
+      let out = '';
+      let i = 0;
+      while (i < lower.length) {
+        if (i + 1 < lower.length && lower[i] === lower[i + 1] && !'aeioulnm'.includes(lower[i])) {
+          out += 'ッ';
+          i += 1;
+          continue;
+        }
+        let matched = false;
+        for (let s = 0; s < SYLLABLES.length; s++) {
+          if (lower.startsWith(SYLLABLES[s][0], i)) {
+            out += SYLLABLES[s][1];
+            i += SYLLABLES[s][0].length;
+            matched = true;
+            break;
+          }
+        }
+        if (!matched) {
+          out += SINGLE[lower[i]] || '';
+          i += 1;
+        }
+      }
+      if (out.startsWith('ー')) out = 'オ' + out.slice(1);
+      if (out.startsWith('ッ')) out = out.slice(1);
+      return out || 'チャン';
+    }
+
+    function evaluateBooking() {
+      const parsedScore = Number(document.getElementById('seoScoreInp').value);
+      const rawScore = Number.isFinite(parsedScore) && parsedScore > 0 ? parsedScore : 3.62;
+      const score = Math.min(5.0, Math.max(1.0, Math.round(rawScore * 100) / 100));
+      const scoreFixed = score.toFixed(2);
+      const partySize = Math.min(20, Math.max(1, Math.round(Number(document.getElementById('seoPartySel').value) || 2)));
+      const cuisine = state.cuisine;
+      const hasJpPhone = state.hasJpPhone;
+      const isRamen = cuisine === 'ramen';
+
+      let verdictTone = 'warn';
+      let tierBadge = '';
+      let tierTitle = '';
+      let urgency = '';
+      let leadHint = '';
+
+      if (score < 3.3) {
+        verdictTone = 'ok';
+        tierBadge = '🟢 < 3.30 街坊日常店・免排隊直入';
+        tierTitle = '日本街坊日常食堂／連鎖實力店（Tabelog 3.1–3.29 在 Google 常有 4.0★+）';
+        urgency = '免預訂直接 Walk-in 即可！避開 12:15–13:00 上班族午飯高峰幾乎零等候。';
+        leadHint = '即日 Walk-in 免訂位';
+      } else if (score < 3.5) {
+        verdictTone = 'ok';
+        tierBadge = '🔵 3.30–3.49 地區實力人氣店（零遊客伏味）';
+        tierTitle = '日本老饕＆上班族私藏高分店（高性價比・水準極穩）';
+        urgency = isRamen
+          ? '拉麵／立食不設訂位：建議開門前 10–15 分鐘到場排隊或寫右方片假名記帳板。'
+          : '平日早段可 Walk-in 寫片假名排隊；星期五六晚市建議提前 3–7 日網上留位。';
+        leadHint = isRamen ? '開門前 15 分鐘排隊' : '建議提前 3–7 日預訂';
+      } else if (score < 3.8) {
+        verdictTone = 'warn';
+        tierBadge = '🟠 3.50–3.79 全國 Top 3% 必食高分名店（強烈建議預訂！）';
+        tierTitle = 'Tabelog 3.50 分神級分水嶺！全日本僅頂尖約 3% 餐廳能過 3.5 分';
+        urgency = isRamen
+          ? '3.5+ 高分拉麵／立食百名店多數「予約不可」：留意係咪「整理券（朝早攞籌）」或「食券先買い（先買飛後排隊）」，開門前 25–40 分鐘到最穩！'
+          : '強烈建議提前 14–30 日網上預訂！無預約直接 Walk-in 極易食閉門羹（「本日満席」）或現場乾等 60–90 分鐘。';
+        leadHint = isRamen ? '整理券／開門前 30 分鐘' : '強烈建議提前 14–30 日';
+      } else {
+        verdictTone = 'ban';
+        tierBadge = '🔴 ≥ 3.80 百名店／銅銀金賞殿堂神店（需提前 30–60 日搶位！）';
+        tierTitle = 'Tabelog 百名店・The Tabelog Award 銅／銀／金賞殿堂級（全國 Top 0.5% 內）';
+        urgency = isRamen
+          ? '3.8+ 殿堂拉麵神店幾乎採用「朝早 8–9 點派整理券」或「TableCheck FastPass 付費免排隊券」，切勿午市空手直衝！'
+          : '極難 Walk-in！必須提前 30–60 日喺每月放位日準時搶位，或直接買官方授權海外代訂保證位套餐！';
+        leadHint = isRamen ? '整理券／FastPass 優先券' : '需提前 30–60 日搶位／代訂';
+      }
+
+      const channels = [];
+      if (isRamen) {
+        channels.push({
+          priority: '首選排隊鐵律',
+          title: '🍜 拉麵／立食免訂位 3 大排隊制（記帳板・食券先買・FastPass）',
+          detail: '日本高分拉麵 90% 不設電話訂位：① 見門口有「ウェイティングボード（排隊紙）」即寫右方片假名姓氏；② 若貼住「食券を先に購入」必須先入店撳機買飛再排隊；③ 部分百名店支援 TableCheck FastPass 免排隊優先入場。'
+        });
+        channels.push({
+          priority: '免日本電話攞籌',
+          title: '📱 AirWAIT / EPARK 現場掃 QR 線上睇叫號（免 090 電話）',
+          detail: '去到店門掃描整理券上嘅 QR Code，用香港手機 eSIM 上網即可實時睇仲有幾多組，唔使企定吹風乾等！'
+        });
+      } else if (!hasJpPhone) {
+        channels.push({
+          priority: '免 090 電話首選',
+          title: '🌐 Tabelog 繁中／英文海外直訂版（免日本 SMS・香港信用卡直訂）',
+          detail: '切勿用日文原版 Tabelog（會卡死 090 SMS 認證）！改開 Tabelog 繁體中文／英文多語言版（tabelog.com/tw/ 或 /en/），凡有「Online Booking」標誌即可用香港 Email ＋ Visa/Mastercard 直接鎖位。'
+        });
+        if (cuisine === 'omakase' || score >= 3.8) {
+          channels.push({
+            priority: '高分名店直通車',
+            title: '🍣 TableCheck ／ OMAKASE.in ／ Pocket Concierge（支援 +852 收 OTP）',
+            detail: '日本 3.5–4.2 分頂級 Omakase 及百名店最愛用 TableCheck 同 OMAKASE.in！Google 搜尋「餐廳日文名 + TableCheck」，直接填香港 +852 手機同香港信用卡預授權即可，零日本電話門檻！'
+          });
+        } else if (cuisine === 'yakiniku' || cuisine === 'sukiyaki') {
+          channels.push({
+            priority: '免 090 秒訂神技',
+            title: '🥩 TableCheck ／ Google Maps「預訂餐桌」（直連 Toreta・一休.com）',
+            detail: '超多日本 3.5+ 人氣燒肉／壽喜燒店已接駁 TableCheck 或 Google Maps「預訂餐桌」(Toreta / Ebica 官方免費通道)，只需填香港 Email ＋ +852 電話即可秒速確認！'
+          });
+        } else {
+          channels.push({
+            priority: '免 090 實用通道',
+            title: '🍢 Google Maps「Reserve a table（Toreta）」／ TableCheck ／ 一休.com',
+            detail: '喺 Google Maps 搵該居酒屋／Cafe 撳藍色「預訂」掣（優先揀 Toreta / TableCheck 官方免費通道），填護照英文名＋香港 Email 即掂！'
+          });
+        }
+        channels.push({
+          priority: score >= 3.5 || partySize >= 5 ? '🔥 搶手位／大檯必備' : '懶人保證位',
+          title: '🎟️ Klook ／ KKday 官方授權日本名店代訂＆免排隊保證位套餐',
+          detail: '若 Tabelog 寫住「電話予約のみ（只限電話訂位）」或 3.5+ 名店已滿額，直接用港幣訂官方合作套餐（包留位＋固定 Course 免現場溝通點餐），零日文電話照食百名店！'
+        });
+      } else {
+        channels.push({
+          priority: '090 真號碼全解鎖',
+          title: '🇯🇵 日文原版 Tabelog（食べログ）／ 一休.com ／ HotPepper 全庫存直訂',
+          detail: '你有日本 090/080 語音＋SMS 號碼，可直接註冊日文原版食べログ（空位同獨家晚市套餐比外國人版多約 30%–40%），訂位仲可儲 V-Point！'
+        });
+        channels.push({
+          priority: '百名店搶位必備',
+          title: '🍣 OMAKASE.in ／ TableCheck ／ 電話直撥留位',
+          detail: '3.80+ 百名店建議同時開齊 OMAKASE.in 同 TableCheck 較鬧鐘搶每月放位，若網上滿席可於下午 14:30–17:00 非繁忙時段致電詢問吧檯空位。'
+        });
+      }
+
+      const partyAdvice = partySize >= 5
+        ? ('👥 【' + partySize + ' 人大檯防卡關攻略】日本訂位系統好多時上限 4 人（揀 ' + partySize + ' 人會直接顯示「× 無位」）！破解法：① 優先訂設「個室（私人包廂）」嘅燒肉／壽喜燒套餐；② 或拆成 2–3 人 × 2 張同時間單並備註「別々の席でも構いません（分開坐都得）」。切記幼童亦必須預先計入人數申報！')
+        : partySize === 1
+          ? '🙋‍♂️ 【1 人獨食（お一人様）黃金優勢】日本吧檯店（壽司／燒肉／拉麵）經常剩單數 1 個夾縫位！就算 2 人檯全滿，揀「1名・カウンター（吧檯）」往往仲執到寶位！'
+          : ('✅ 【' + partySize + ' 人黃金訂位組合】2–4 人係日本餐廳吧檯（カウンター）同四人卡位（テーブル）最易釋出網上空位嘅黃金人數！');
+
+      const noShowAlert = '💳 【嚴禁 No-Show 信用卡扣費鐵律】日本海外訂位（Tabelog / TableCheck / OMAKASE）均會預授權信用卡；即日取消或遲到逾 15 分鐘無聯絡會直接扣 100% 餐費（¥8,000–¥35,000/位）！搭車延誤請即用右方「遲到 10 分鐘保位卡」或致電通知；食壽司／懷石切勿噴濃香水。';
+
+      const bragQuote = isRamen
+        ? ('去日本搵食仲睇 Google Maps 4.8 星遊客伏店？老手一定睇 Tabelog！呢間 ' + scoreFixed + ' 分拉麵名店唔設訂位，好彩用《旅神 TripSnap》1 秒將香港姓氏轉好片假名寫落排隊紙，唔使企喺門口雞同鴨講 😎🍜')
+        : ('日本 Tabelog 過 3.5 分已經係全國 Top 3% 神店（呢間仲要 ' + scoreFixed + ' 分🔥）！冇日本 090 電話一樣用 TableCheck / Tabelog 海外版免 SMS 直訂鎖位，去到日本直入唔使排隊吹風，呢啲先叫真・精明旅神 🍣✨');
+
+      return { scoreFixed, verdictTone, tierBadge, tierTitle, urgency, leadHint, partySize, channels, partyAdvice, noShowAlert, bragQuote };
+    }
+
+    function computeKatakana() {
+      const cleaned = cleanField(document.getElementById('seoSurnameInp').value, 48).toUpperCase();
+      const compact = cleaned.replace(/[^A-Z]/g, '');
+      const HONORIFICS = ['MR', 'MRS', 'MS', 'MISS', 'DR', 'PROF', 'SIR', 'MADAM'];
+      const tokens = cleaned
+        .replace(/[^A-Z\s-]/g, ' ')
+        .split(/[\s-]+/)
+        .map((t) => t.trim())
+        .filter((t) => t.length > 0 && !HONORIFICS.includes(t));
+
+      let key = '';
+      let entry = null;
+      if (compact && HK_SURNAME_MAP[compact]) {
+        key = compact;
+        entry = HK_SURNAME_MAP[compact];
+      } else if (tokens.length >= 2 && HK_SURNAME_MAP[tokens[0] + tokens[1]]) {
+        key = tokens[0] + tokens[1];
+        entry = HK_SURNAME_MAP[key];
+      } else if (tokens.length >= 1 && HK_SURNAME_MAP[tokens[0]]) {
+        key = tokens[0];
+        entry = HK_SURNAME_MAP[tokens[0]];
+      } else if (tokens.length >= 1) {
+        key = tokens[0];
+        entry = {
+          katakana: phoneticToKata(key),
+          romaji: key.charAt(0) + key.slice(1).toLowerCase(),
+          hkChar: '自訂英文拼音'
+        };
+      } else {
+        key = 'CHAN';
+        entry = HK_SURNAME_MAP.CHAN;
+      }
+
+      const adults = Math.min(20, Math.max(1, Math.round(Number(document.getElementById('seoAdultsSel').value) || 2)));
+      const kids = Math.min(10, Math.max(0, Math.round(Number(document.getElementById('seoKidsSel').value) || 0)));
+      const total = adults + kids;
+      const seat = state.seatPref;
+      const SEAT_MAP = {
+        counter: '席の希望：カウンター（吧檯）',
+        table: '席の希望：テーブル（餐檯）',
+        any: '席の希望：どちらでも（皆可）'
+      };
+      const boardName = 'お名前：' + entry.katakana;
+      const boardPax = kids > 0
+        ? ('人数：大人 ' + adults + ' 名・子供 ' + kids + ' 名（計 ' + total + ' 名）')
+        : ('人数：大人 ' + adults + ' 名');
+      const boardSeat = SEAT_MAP[seat] || SEAT_MAP.any;
+      const callSound = key === 'NG'
+        ? ('ゴ サマ / ンー サマ（' + entry.romaji + '-sama）')
+        : (entry.katakana + ' サマ（' + entry.romaji + '-sama）');
+
+      const NL = String.fromCharCode(10);
+      const copyText = [
+        '📋 【日本餐廳排隊紙（ウェイティングボード）照抄指南】',
+        '・' + boardName + ' （' + key + ' · ' + entry.hkChar + '）',
+        '・' + boardPax,
+        '・' + boardSeat,
+        '🔊 店員叫號會讀：「' + callSound + '！」'
+      ].join(NL);
+
+      const paxShort = kids > 0 ? ('大人' + adults + '名・子供' + kids + '名') : ('大人' + adults + '名');
+      const staffCards = [
+        {
+          hk: '🕐 【免預約現場問排幾耐】無預約（' + total + '位），請問大概要等幾多分鐘？',
+          JP: '予約なしですが、何分待ちですか？（' + paxShort + 'です）',
+          sub: 'Yoyaku nashi desu ga, nanpun-machi desu ka? (' + total + '-mei desu)'
+        },
+        {
+          hk: '🪑 【求快入座神句】吧檯位或者分開坐都無問題！',
+          JP: '別々の席／カウンター席でも大丈夫です。',
+          sub: 'Betsubetsu no seki / kauntaa-seki demo daijoubu desu.'
+        },
+        {
+          hk: '🏃 【遲到 10 分鐘防取消救命卡】我係預約咗嘅 ' + key + '（' + entry.katakana + '），會遲約 10 分鐘，麻煩唔好取消我個位！',
+          JP: '予約した ' + key + '（' + entry.katakana + '）ですが、10分ほど遅れます。キャンセルしないでいただけますか？',
+          sub: 'Yoyaku shita ' + key + ' (' + entry.romaji + ') desu ga, 10-pun hodo okuremasu. Kyanseru shinaide itadakemasu ka?'
+        }
+      ];
+
+      return {
+        key,
+        hkChar: entry.hkChar,
+        katakana: entry.katakana,
+        callSound,
+        writeHint: entry.writeHint || ('💡 去到餐廳門口排隊板，喺「お名前」欄照畫「' + entry.katakana + '」，聽到店員叫「' + entry.katakana + ' サマ！」即刻舉手入座！'),
+        boardName,
+        boardPax,
+        boardSeat,
+        copyText,
+        staffCards
+      };
+    }
+
+    function openModal(hk, jp, sub) {
+      document.getElementById('seoModalHk').textContent = hk;
+      document.getElementById('seoModalNative').textContent = jp;
+      document.getElementById('seoModalSub').textContent = sub;
+      document.getElementById('seoStaffModal').classList.add('show');
+    }
+
+    function renderAll() {
+      const b = evaluateBooking();
+      document.querySelectorAll('#seoScorePresets .opt-btn').forEach((btn) => {
+        btn.classList.toggle('active', Number(btn.dataset.score).toFixed(2) === b.scoreFixed);
+      });
+      document.querySelectorAll('#seoCuisineGrid .opt-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.cuisine === state.cuisine);
+      });
+      document.querySelectorAll('#seoPhoneSeg button').forEach((btn) => {
+        btn.classList.toggle('active', (btn.dataset.jpphone === '1') === state.hasJpPhone);
+      });
+
+      document.getElementById('seoLeadPill').textContent = b.leadHint;
+      const tierEl = document.getElementById('seoTierBadge');
+      tierEl.className = 'verdict-badge verdict-' + b.verdictTone;
+      tierEl.textContent = b.tierBadge;
+      document.getElementById('seoTierTitle').textContent = b.tierTitle;
+      document.getElementById('seoUrgencyTxt').textContent = '⏱️ 攻略建議：' + b.urgency;
+
+      const chList = document.getElementById('seoChannelList');
+      chList.innerHTML = '';
+      b.channels.forEach((ch, idx) => {
+        const card = document.createElement('div');
+        card.className = 'channel-card' + (idx === 0 ? ' primary' : '');
+        const top = document.createElement('div');
+        top.className = 'channel-top';
+        const st = document.createElement('strong');
+        st.style.cssText = 'font-size:12.5px;color:var(--ink);';
+        st.textContent = ch.title;
+        const tag = document.createElement('span');
+        tag.className = 'pri-tag';
+        tag.textContent = ch.priority;
+        top.appendChild(st);
+        top.appendChild(tag);
+        const det = document.createElement('div');
+        det.style.cssText = 'font-size:11.5px;color:var(--ink-2);margin-top:2px;';
+        det.textContent = ch.detail;
+        card.appendChild(top);
+        card.appendChild(det);
+        chList.appendChild(card);
+      });
+
+      const pBox = document.getElementById('seoPartyBox');
+      pBox.className = 'verdict-badge ' + (b.partySize >= 5 ? 'verdict-warn' : 'verdict-ok');
+      pBox.textContent = b.partyAdvice;
+      document.getElementById('seoNoShowBox').textContent = b.noShowAlert;
+      document.getElementById('seoBragQuote').textContent = b.bragQuote;
+
+      // Katakana waiting board
+      const k = computeKatakana();
+      document.querySelectorAll('#seoSurnameChips .sname-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.sname === k.key);
+      });
+      document.querySelectorAll('#seoSeatSeg button').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.seat === state.seatPref);
+      });
+
+      document.getElementById('seoMatchTag').textContent = k.key + ' · ' + k.hkChar;
+      document.getElementById('seoKataHero').textContent = k.katakana;
+      document.getElementById('seoCallLine').textContent = '🔊 店員叫號：「' + k.callSound + '！」';
+      document.getElementById('seoBoardName').textContent = k.boardName;
+      document.getElementById('seoBoardPax').textContent = k.boardPax;
+      document.getElementById('seoBoardSeat').textContent = k.boardSeat;
+      document.getElementById('seoWriteHint').textContent = k.writeHint;
+
+      const sList = document.getElementById('seoStaffList');
+      sList.innerHTML = '';
+      k.staffCards.forEach((sc) => {
+        const div = document.createElement('div');
+        div.className = 'phrase-card';
+        const hk = document.createElement('div');
+        hk.className = 'phrase-hk';
+        hk.textContent = sc.hk;
+        const jp = document.createElement('div');
+        jp.className = 'phrase-native';
+        jp.textContent = sc.JP;
+        const sub = document.createElement('div');
+        sub.className = 'phrase-sub';
+        sub.textContent = '🔊 ' + sc.sub + '（點擊全屏放大畀日本店員睇）';
+        div.appendChild(hk);
+        div.appendChild(jp);
+        div.appendChild(sub);
+        div.onclick = () => openModal(sc.hk, sc.JP, sc.sub);
+        sList.appendChild(div);
+      });
+
+      return { b, k };
+    }
+
+    document.querySelectorAll('#seoScorePresets .opt-btn').forEach((btn) => {
+      btn.onclick = () => {
+        document.getElementById('seoScoreInp').value = btn.dataset.score;
+        renderAll();
+      };
+    });
+    document.querySelectorAll('#seoCuisineGrid .opt-btn').forEach((btn) => {
+      btn.onclick = () => {
+        state.cuisine = btn.dataset.cuisine;
+        renderAll();
+      };
+    });
+    document.querySelectorAll('#seoPhoneSeg button').forEach((btn) => {
+      btn.onclick = () => {
+        state.hasJpPhone = btn.dataset.jpphone === '1';
+        renderAll();
+      };
+    });
+    document.getElementById('seoScoreInp').addEventListener('input', renderAll);
+    document.getElementById('seoPartySel').addEventListener('change', renderAll);
+
+    document.getElementById('seoDemoBtn').onclick = () => {
+      document.getElementById('seoScoreInp').value = '3.62';
+      document.getElementById('seoPartySel').value = '2';
+      state.cuisine = 'yakiniku';
+      state.hasJpPhone = false;
+      document.getElementById('seoSurnameInp').value = 'CHAN';
+      document.getElementById('seoAdultsSel').value = '2';
+      document.getElementById('seoKidsSel').value = '0';
+      state.seatPref = 'any';
+      renderAll();
+      showToast('✨ 已還原 Tabelog 3.62 分燒肉名店＋CHAN（チャン）排隊範例！');
+    };
+
+    document.getElementById('seoCopyBragBtn').onclick = async () => {
+      const { b } = renderAll();
+      const NL = String.fromCharCode(10);
+      const txt = [
+        '🍣 【旅神精明眼・日本 Tabelog 免電話搵食攻略】',
+        b.bragQuote,
+        '---',
+        '📍 Tabelog ' + b.scoreFixed + ' 分（' + b.tierBadge + '）',
+        '✈️ 隨身離線版《旅神 TripSnap》：https://tripsnap-hk.snapsuite-labs.workers.dev'
+      ].join(NL);
+      window.__lastSeoBragCopied = txt;
+      const ok = await copyTextSafe(txt);
+      showToast(ok ? '✅ 已複製 Threads 搵食精明眼貼文！' : '請長按選取文字複製');
+    };
+
+    document.querySelectorAll('#seoSurnameChips .sname-btn').forEach((btn) => {
+      btn.onclick = () => {
+        document.getElementById('seoSurnameInp').value = btn.dataset.sname;
+        renderAll();
+      };
+    });
+    document.getElementById('seoSurnameInp').addEventListener('input', renderAll);
+    document.getElementById('seoAdultsSel').addEventListener('change', renderAll);
+    document.getElementById('seoKidsSel').addEventListener('change', renderAll);
+    document.querySelectorAll('#seoSeatSeg button').forEach((btn) => {
+      btn.onclick = () => {
+        state.seatPref = btn.dataset.seat;
+        renderAll();
+      };
+    });
+
+    document.getElementById('seoCopyBoardBtn').onclick = async () => {
+      const { k } = renderAll();
+      window.__lastSeoBoardCopied = k.copyText;
+      const ok = await copyTextSafe(k.copyText);
+      showToast(ok ? ('✅ 已複製「' + k.katakana + '」排隊紙照抄指南！') : '請長按選取文字複製');
+    };
+
+    document.getElementById('seoCloseModalBtn').onclick = () => {
+      document.getElementById('seoStaffModal').classList.remove('show');
+    };
+    document.getElementById('seoStaffModal').onclick = (e) => {
+      if (e.target.id === 'seoStaffModal') document.getElementById('seoStaffModal').classList.remove('show');
+    };
+
+    renderAll();
+  </script>
+</body>
+</html>

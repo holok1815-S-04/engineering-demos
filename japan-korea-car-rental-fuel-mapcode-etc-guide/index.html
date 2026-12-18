@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>日本韓國自駕租車油種顏色防入錯（軽油唔係 K-Car！）＋沖繩北海道九州 MapCode 速查・油站 ETC 全屏日韓文卡｜旅神 TripSnap</title>
+  <meta name="description" content="香港人去日本（沖繩・北海道・九州・河口湖）及韓國濟州島自駕遊必備！3 秒查清日本油站紅槍 Regular vs 綠槍「軽油（柴油！絕非 K-Car 用油）」及韓國黃槍汽油／藍槍 LPG 防爆引擎陷阱；內置 23 個沖繩北海道九州河口湖濟州 MapCode 及車機電話一鍵複製、油站加滿油索收據・行錯 ETC 道・還車・意外報警全屏日韓文大字卡與自駕油費路費 AA 分攤機。" />
+  <meta name="keywords" content="日本自駕入油 顏色, 軽油 係咪 K-Car, 日本油站 紅色 綠色 黃色, 韓國濟州自駕 油種 LPG 휘발유, 沖繩 MapCode 2026, 北海道 MapCode, 九州 MapCode, 日本行錯 ETC 點算 日文, 日本租車 滿油 收據 日文, 旅神 TripSnap" />
+  <link rel="canonical" href="https://holok1815-s-04.github.io/engineering-demos/japan-korea-car-rental-fuel-mapcode-etc-guide/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="zh_HK" />
+  <meta property="og:title" content="日本韓國自駕油種防入錯（軽油唔係 K-Car！）＋MapCode 速查・油站 ETC 全屏卡｜旅神 TripSnap" />
+  <meta property="og:description" content="日本紅槍 Regular vs 綠槍軽油（柴油！）・韓國黃槍汽油／藍槍 LPG 一秒對色！附沖繩北海道九州河口湖濟州 MapCode 一鍵複製＋全屏油站/ETC/報警日韓文溝通卡。" />
+  <meta property="og:url" content="https://holok1815-s-04.github.io/engineering-demos/japan-korea-car-rental-fuel-mapcode-etc-guide/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "日本韓國自駕租車油種顏色防入錯＋MapCode 速查・油站 ETC 全屏日韓文大字卡（旅神 TripSnap）",
+        "operatingSystem": "iOS, Android, Web Browser (Offline PWA)",
+        "applicationCategory": "TravelApplication",
+        "inLanguage": "zh-HK",
+        "url": "https://holok1815-s-04.github.io/engineering-demos/japan-korea-car-rental-fuel-mapcode-etc-guide/",
+        "installUrl": "https://tripsnap-hk.snapsuite-labs.workers.dev?tab=car",
+        "description": "專為香港自駕遊旅客設計的日韓租車油種防入錯秒查器、沖繩北海道九州河口湖 MapCode 與濟州車機電話速查庫、油站滿油索取收據／行錯 ETC 專用道補費／還車／意外報警全屏日韓文大字卡，以及車友油費路費 AA 分攤計算機。",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "HKD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://tripsnap-hk.snapsuite-labs.workers.dev?tab=car"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "日本油站綠色「軽油」係咪俾 K-Car 輕自動車用？港人租車應該入咩顏色油槍？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "絕對唔係！日本「軽油（けいゆ）」其實係柴油（Diesel），只適用於標明 DIESEL 的柴油車（例如部分 Mazda CX-5 或 Hiace 柴油版）。香港人租用的 95% 日本車——包括所有 K-Car 輕自動車（Honda N-BOX、Suzuki Hustler、Jimny）及 Yaris、Aqua、Sienta、Noah、Alphard 2.5L——全部都係入【紅色油槍 Regular（レギュラー）】普通無鉛汽油！入錯軽油會導致引擎嚴重損毀，保險未必全賠。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "韓國濟州島油站油槍顏色係咪同日本一樣？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "完全相反！日本普通汽油係紅色，但韓國油站【黃色油槍（휘발유）】先係普通汽油、綠色（경유）係柴油，而且韓國濟州島有大量租車（Sonata / K5 等）係【藍色 LPG 石油氣車】，必須在 Naver Map 搜尋「LPG 충전소」到專用充氣站交由職員加氣。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "喺日本自駕無 ETC 卡唔小心駛入咗 ETC 專用車道點算？可唔可以倒車？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "千萬絕對唔可以倒車（極危險兼屬嚴重違例）！若欄杆未升起，請立即開死火燈、留在車內或按對講機聯絡職員，依指示慢駛通過並喺旁邊安全位置出示本頁日文溝通卡補交現金或信用卡；若已行經閘口，請於出口行「一般」或「サポート」通道交予收費員補繳即可。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "日本車機入 MapCode 同電話號碼邊個最準？韓國濟州點入導航？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "日本郊區景點、停車場、展望台很多無獨立電話號碼，輸入【MapCode】可精準鎖定到免費停車場入口（例如沖繩美麗海水族館 P7 停車場 553 075 797*77）。韓國濟州島租車車機不支援 MapCode，直接輸入景點【韓國電話號碼（例如城山日出峰 064-783-0959）】或用手機 Naver Map / KakaoMap 最準確。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --canvas: linear-gradient(180deg, #EFF6FF 0%, #F8FAFC 45%, #FFF7ED 100%);
+      --card: #FFFFFF;
+      --surface: #F8FAFC;
+      --surface-2: #F1F5F9;
+      --border: rgba(15, 23, 42, 0.10);
+      --border-strong: rgba(15, 23, 42, 0.18);
+      --ink: #0F172A;
+      --ink-2: #334155;
+      --muted: #475569;
+      --brand: #FF4757;
+      --brand-ink: #BE123C;
+      --brand-soft: #FFF1F2;
+      --sky: #0284C7;
+      --sky-soft: #E0F2FE;
+      --sky-ink: #0369A1;
+      --ok: #059669;
+      --ok-soft: #ECFDF5;
+      --ok-ink: #047857;
+      --warn: #D97706;
+      --warn-soft: #FFFBEB;
+      --warn-ink: #B45309;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.06), 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.52;
+      overflow-x: hidden;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 14px 64px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 900;
+      font-size: 14px;
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, #FF4757, #FF6B81);
+      color: #fff;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 900;
+    }
+    .top-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #0F172A;
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--brand-soft);
+      color: var(--brand-ink);
+      border: 1px solid rgba(255, 71, 87, 0.25);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(20px, 3.2vw, 30px);
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+    }
+    .hero-sub {
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      color: var(--ink-2);
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn-main {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #FF4757, #E11D48);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 15px;
+      font-size: 13px;
+      font-weight: 900;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-sky {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--sky-soft);
+      color: var(--sky-ink);
+      border: 1.5px solid rgba(2, 132, 199, 0.30);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .card-hd {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .card-hd h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 900;
+    }
+    .pill {
+      background: var(--sky-soft);
+      color: var(--sky-ink);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .seg-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .opt-btn {
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 9px 8px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--ink);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 12.5px;
+      transition: all .15s;
+    }
+    .opt-btn small {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .opt-btn.active {
+      background: #0F172A;
+      color: #FFFFFF;
+      border-color: #0F172A;
+    }
+    .opt-btn.active small {
+      color: #CBD5E1;
+    }
+    .nozzle-hero {
+      border-radius: 15px;
+      padding: 14px;
+      border: 2px solid #DC2626;
+      background: #FEF2F2;
+      margin: 10px 0;
+    }
+    .nozzle-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: 999px;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+    .nozzle-term {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .kcar-danger {
+      background: #FFF1F2;
+      border: 1.5px solid #FB7185;
+      color: #9F1239;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-top: 8px;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .chip-btn {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .chip-btn.active {
+      background: var(--sky);
+      color: #FFFFFF;
+      border-color: var(--sky);
+    }
+    .map-list {
+      display: grid;
+      gap: 8px;
+    }
+    .map-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 11px;
+    }
+    .map-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--sky-ink);
+      background: var(--sky-soft);
+      padding: 3px 8px;
+      border-radius: 7px;
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+    .rescue-box {
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 12px;
+      margin: 10px 0;
+    }
+    .rescue-big {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.45;
+      white-space: pre-line;
+      margin: 6px 0;
+    }
+    .compare-table-wrap {
+      overflow-x: auto;
+      margin-top: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 9px 7px;
+      text-align: left;
+    }
+    td:first-child, th:first-child {
+      white-space: nowrap;
+    }
+    th {
+      background: var(--surface-2);
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .faq-grid {
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .faq-item h3 {
+      margin: 0 0 5px;
+      font-size: 14px;
+      font-weight: 900;
+    }
+    .faq-item p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+    .funnel-banner {
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+      color: #F8FAFC;
+      border-radius: 18px;
+      padding: 18px;
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .funnel-banner h3 {
+      margin: 0 0 5px;
+      font-size: 17px;
+      color: #FFFFFF;
+    }
+    .funnel-banner p {
+      margin: 0;
+      font-size: 12.5px;
+      color: #CBD5E1;
+    }
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+    .modal-bg.show { display: flex; }
+    .modal-card {
+      background: #0F172A;
+      color: #FFFFFF;
+      border: 2px solid #38BDF8;
+      border-radius: 20px;
+      max-width: 640px;
+      width: 100%;
+      padding: 22px;
+      text-align: center;
+    }
+    .modal-jp {
+      font-size: clamp(22px, 4.5vw, 32px);
+      font-weight: 900;
+      line-height: 1.45;
+      white-space: pre-line;
+      margin: 14px 0;
+      color: #FFFFFF;
+    }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: none;
+      z-index: 1200;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.28);
+    }
+    @media (max-width: 860px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 420px) {
+      .map-item { flex-direction: column; align-items: stretch; }
+      .opt-btn { font-size: 11.5px; padding: 8px 6px; }
+      .nozzle-term { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topbar" aria-label="頂部導覽">
+      <a class="brand-link" href="https://tripsnap-hk.snapsuite-labs.workers.dev?tab=car" target="_blank" rel="noopener">
+        <span class="brand-badge">Day 014 / 100</span>
+        <span>✈️ 旅神 TripSnap · 香港自駕攻略神器</span>
+      </a>
+      <a class="top-cta" href="https://tripsnap-hk.snapsuite-labs.workers.dev?tab=car" target="_blank" rel="noopener">📱 打開完整版《旅神》PWA（斷網照用）↗</a>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-eyebrow">🚨 2026 港人日韓自駕防爆引擎必看｜免下載・油站即時開</div>
+      <h1>日本韓國自駕租車油種顏色防入錯（軽油唔係 K-Car！）＋沖繩北海道九州 MapCode 速查・油站 ETC 全屏日韓文卡</h1>
+      <p class="hero-sub">每年無數香港人喺日本油站見到綠色「軽油」以為係 K-Car 輕自動車用油，結果入錯柴油引擎報廢賠幾十萬円！加上韓國油站<strong>黃色先係普通汽油（同日本相反！）</strong>，即刻用下方 3 秒對色工具＋熱門 MapCode 一鍵複製庫＋現場給店員睇全屏日韓文大字卡！</p>
+      <div class="hero-ctas">
+        <a class="btn-main" href="https://tripsnap-hk.snapsuite-labs.workers.dev?tab=car" target="_blank" rel="noopener">✈️ 打開完整版《旅神 TripSnap》14 合 1 隨身神器（免下載）</a>
+        <a class="btn-sky" href="../japan-shinkansen-oversized-luggage-suica-guide/">🚅 新幹線 160cm 特大行李＆Suica 鎖卡卡</a>
+        <a class="btn-ghost" href="../japan-outlet-korea-tax-refund-calculator/">🏷️ 日本 Outlet 折上折＆韓國退稅機</a>
+      </div>
+    </header>
+
+    <div class="main-grid">
+      <!-- LEFT: FUEL NOZZLE ANTI-MISTAKE + RESCUE CARDS -->
+      <section class="card" aria-label="日韓油種防入錯秒查與全屏溝通信卡">
+        <div class="card-hd">
+          <h2>⛽ 1. 日韓油種顏色防入錯秒查器</h2>
+          <span class="pill">3 秒防爆引擎</span>
+        </div>
+
+        <div class="seg-2" id="seoCountryRow">
+          <button type="button" class="opt-btn active" data-country="JP">🇯🇵 日本自駕<small>紅=Regular · 綠=軽油(柴油!)</small></button>
+          <button type="button" class="opt-btn" data-country="KR">🇰🇷 韓國濟州自駕<small>黃=汽油 · 綠=柴油 · 藍=LPG</small></button>
+        </div>
+
+        <div class="seg-2" id="seoModelGrid"></div>
+
+        <div class="nozzle-hero" id="seoNozzleHero">
+          <div class="nozzle-pill" id="seoNozzlePill" style="background:#DC2626;">🔴 紅色油槍（Regular 普通無鉛汽油）</div>
+          <div class="nozzle-term" id="seoNozzleLocal">レギュラー（Regular）</div>
+          <div style="font-size:12px;font-weight:800;color:var(--ink-2);margin-bottom:4px;" id="seoNozzleRomaji">🔊 讀音：Regyurā</div>
+          <div style="font-size:12.5px;color:var(--ink-2);" id="seoNozzleTip"></div>
+          <div class="kcar-danger" id="seoKcarDanger"></div>
+        </div>
+
+        <div class="card-hd" style="margin-top:16px;">
+          <h2>🗣️ 2. 油站・ETC・還車・報警全屏日韓文卡</h2>
+          <span class="pill" id="seoRescueLangPill">🇯🇵 日本現場卡</span>
+        </div>
+        <div class="seg-2" id="seoRescueModeGrid">
+          <button type="button" class="opt-btn active" data-mode="fuel_full">⛽ 加滿油＋還車收據<small>自動代入所選油種</small></button>
+          <button type="button" class="opt-btn" data-mode="etc_error">🛣️ ETC 唔響/行錯道<small>絕不可倒車・補交費</small></button>
+          <button type="button" class="opt-btn" data-mode="return_check">🔑 還車驗車/滿油單<small>核對車身與 ETC</small></button>
+          <button type="button" class="opt-btn" data-mode="accident_sos">🚨 擦花/爆胎/報警<small>必報警先賠保險</small></button>
+        </div>
+
+        <div class="rescue-box">
+          <div style="font-size:11.5px;font-weight:800;color:var(--sky-ink);" id="seoRescueWhere"></div>
+          <div style="font-size:13px;font-weight:900;margin-top:3px;" id="seoRescueHk"></div>
+          <div class="rescue-big" id="seoRescueLocal"></div>
+          <div style="font-size:11.5px;color:var(--muted);" id="seoRescueRomaji"></div>
+          <div style="font-size:12px;color:var(--warn-ink);background:var(--warn-soft);padding:8px 10px;border-radius:9px;margin-top:8px;font-weight:700;" id="seoRescueTip"></div>
+        </div>
+
+        <div class="seg-2">
+          <button type="button" class="btn-main" id="seoOpenModalBtn">📱 全屏放大俾職員睇</button>
+          <button type="button" class="btn-ghost" id="seoCopyCardBtn">📋 複製日韓文句子</button>
+        </div>
+      </section>
+
+      <!-- RIGHT: MAPCODE ONE-TAP COPY + FUEL COLOR TABLE -->
+      <section class="card" aria-label="熱門自駕 MapCode 與日韓油槍顏色對照表">
+        <div class="card-hd">
+          <h2>🗺️ 3. 港人熱門自駕 MapCode / 濟州車機電話</h2>
+          <span class="pill">一撳複製免打日文</span>
+        </div>
+        <div class="chip-row" id="seoRegionRow">
+          <button type="button" class="chip-btn active" data-reg="okinawa">🌺 沖繩</button>
+          <button type="button" class="chip-btn" data-reg="hokkaido">❄️ 北海道</button>
+          <button type="button" class="chip-btn" data-reg="kyushu">🌋 九州</button>
+          <button type="button" class="chip-btn" data-reg="fuji">🗻 河口湖</button>
+          <button type="button" class="chip-btn" data-reg="jeju">🍊 濟州島</button>
+        </div>
+        <div class="map-list" id="seoMapList"></div>
+
+        <div class="card-hd" style="margin-top:16px;">
+          <h2>🎨 日韓油槍顏色反轉對照表（必背！）</h2>
+          <span class="pill">一圖分清唔中伏</span>
+        </div>
+        <div class="compare-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>國家</th>
+                <th>普通汽油</th>
+                <th>高辛烷值</th>
+                <th>柴油</th>
+                <th>石油氣</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>🇯🇵 日本</strong></td>
+                <td><strong style="color:#DC2626;">🔴 紅色 Regular</strong><br><small>K-Car / 95% 租車</small></td>
+                <td><strong style="color:#D97706;">🟡 黃色 ハイオク</strong><br><small>跑車 / 歐系車</small></td>
+                <td><strong style="color:#059669;">🟢 綠色 軽油</strong><br><small>⚠️ 柴油！非 K-Car</small></td>
+                <td>一般無私家 LPG</td>
+              </tr>
+              <tr>
+                <td><strong>🇰🇷 韓國</strong></td>
+                <td><strong style="color:#D97706;">🟡 黃色 휘발유</strong><br><small>⚠️ 同日本相反！</small></td>
+                <td>高級汽油標示</td>
+                <td><strong style="color:#059669;">🟢 綠色 경유</strong><br><small>Carnival 9人車等</small></td>
+                <td><strong style="color:#0284C7;">🔵 藍色 LPG</strong><br><small>Sonata / K5 氣車</small></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- FAQ SECTION -->
+    <section class="card" aria-label="港人日韓自駕常見問題">
+      <div class="card-hd">
+        <h2>❓ 香港人日韓自駕 4 大常見防伏問題（FAQ）</h2>
+        <span class="pill">2026 實戰攻略</span>
+      </div>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h3>Q1：日本油站綠色「軽油」係咪俾 K-Car 輕自動車用？</h3>
+          <p>絕對唔係！日文「軽油（けいゆ）」即係柴油（Diesel）。即使租 Honda N-BOX、Suzuki Hustler 等 K-Car 輕自動車，一樣係入<strong>紅色油槍 Regular（レギュラー）</strong>普通無鉛汽油。</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q2：韓國濟州島油槍顏色係咪同日本一樣？</h3>
+          <p>剛好相反！韓國普通汽油（휘발유）係<strong>黃色油槍</strong>，柴油（경유）係綠色，而且濟州大量 Sonata／K5 租車係 <strong>LPG 石油氣車</strong>，必須在 Naver Map 搜尋「LPG 충전소」加氣。</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q3：日本自駕無 ETC 卡唔小心行錯 ETC 車道點算？</h3>
+          <p>千祈唔好倒車！即開死火燈按對講機或慢駛出閘後到旁邊安全位置／出口「一般・サポート」通道，直接出示上方「ETC 行錯道補費」全屏日文卡補交現金或信用卡即可。</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q4：旅行後想一鍵整理日本租車、酒店、藥妝清單做 Excel？</h3>
+          <p>如果返工或整理行程表成日要將網頁表格轉成 Excel／CSV，推薦同時安裝我們自家開發的免費 Chrome 插件 <a href="https://chromewebstore.google.com/detail/mhbggdcookdbjlhhphlhbabpbekmnaig" target="_blank" rel="noopener" style="color:var(--sky-ink);font-weight:800;">SheetSnap ↗</a>（<a href="https://buy.stripe.com/6oUeVd1YjcNe6eiaU6bbG00" target="_blank" rel="noopener" style="color:var(--brand-ink);font-weight:800;">SheetSnap Pro $29 Lifetime ↗</a>）。</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="funnel-banner">
+      <div>
+        <h3>✈️ 帶埋完整版《旅神 TripSnap》出發（斷網 0 漫遊照開！）</h3>
+        <p>一 App 集合 14 大神功能：日韓自駕油種＆MapCode＋油費 AA 分攤、新幹線 160cm＋Suica 鎖卡、Tabelog 片假名、酒店代收包裹電郵、Outlet 折上折退稅、廉航 7kg 配重！</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn-main" href="https://tripsnap-hk.snapsuite-labs.workers.dev?tab=car" target="_blank" rel="noopener">🚗 立即打開旅神自駕神器 ↗</a>
+        <a class="btn-sky" href="../store/">🛒 SnapSuite Store</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN SHOW MODAL -->
+  <div class="modal-bg" id="seoStaffModal" role="dialog" aria-modal="true" aria-label="全屏給職員看大字卡">
+    <div class="modal-card">
+      <div style="font-size:13px;font-weight:800;color:#38BDF8;" id="seoModalWhere"></div>
+      <div style="font-size:14px;color:#CBD5E1;margin-top:4px;" id="seoModalHk"></div>
+      <div class="modal-jp" id="seoModalJp"></div>
+      <div style="font-size:13px;color:#94A3B8;margin-bottom:16px;" id="seoModalRm"></div>
+      <button type="button" class="btn-main" id="seoCloseModalBtn" style="width:100%;">✕ 關閉全屏大字卡</button>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const FUELS = {
+        jp_regular: {
+          id: 'jp_regular', colorHex: '#DC2626', colorBg: '#FEF2F2',
+          pill: '🔴 紅色油槍（Regular 普通無鉛汽油）', local: 'レギュラー（Regular）', romaji: 'Regyurā',
+          tip: '95% 日本租車（包括所有 K-Car 輕自動車！）均入紅色「レギュラー」，切勿見綠色「軽油」就入錯柴油！'
+        },
+        jp_high_octane: {
+          id: 'jp_high_octane', colorHex: '#D97706', colorBg: '#FFFBEB',
+          pill: '🟡 黃色油槍（High-Octane 高辛烷值）', local: 'ハイオク（High-Octane）', romaji: 'Haioku',
+          tip: '用於跑車、歐系進口車（BMW/Benz）及部分 3.5L V6；入油前再核對油箱蓋內側貼紙。'
+        },
+        jp_diesel: {
+          id: 'jp_diesel', colorHex: '#059669', colorBg: '#ECFDF5',
+          pill: '🟢 綠色油槍（軽油 Diesel 柴油）', local: '軽油（けいゆ / Diesel）', romaji: 'Keiyu (Diesel)',
+          tip: '⚠️ 只限明確標示「軽油 / DIESEL」嘅柴油車（如部分 Mazda CX-5 / Hiace 柴油版），絕對唔係 K-Car 油！'
+        },
+        kr_gasoline: {
+          id: 'kr_gasoline', colorHex: '#D97706', colorBg: '#FFFBEB',
+          pill: '🟡 黃色油槍（휘발유 普通汽油）', local: '휘발유（普通汽油）', romaji: 'Hwibaryu',
+          tip: '⚠️ 注意同日本相反！韓國油站【黃色】先係普通汽油（휘발유），唔好按日本習慣搵紅槍！'
+        },
+        kr_diesel: {
+          id: 'kr_diesel', colorHex: '#059669', colorBg: '#ECFDF5',
+          pill: '🟢 綠色油槍（경유 柴油）', local: '경유（柴油）', romaji: 'Gyeongyu',
+          tip: '常見於韓國 Kia Carnival 9 人車或部分 SUV 柴油版。'
+        },
+        kr_lpg: {
+          id: 'kr_lpg', colorHex: '#0284C7', colorBg: '#F0F9FF',
+          pill: '🔵 藍色 LPG 專用站（液化石油氣）', local: 'LPG（엘피지 充氣）', romaji: 'El-pi-ji',
+          tip: '韓國濟州大量 Sonata / K5 屬 LPG 氣車，請在 Naver Map 搜「LPG 충전소」交由職員加氣。'
+        }
+      };
+
+      const MODELS = [
+        { id: 'jp_kcar', country: 'JP', label: '🚨 Honda N-BOX / Hustler (K-Car)', sub: '高危！入紅色 Regular', fuelId: 'jp_regular', kcar: true },
+        { id: 'jp_yaris', country: 'JP', label: '🚗 Toyota Yaris / Aqua / Sienta', sub: '最常見租車 · 紅色', fuelId: 'jp_regular', kcar: false },
+        { id: 'jp_diesel', country: 'JP', label: '🛻 Mazda CX-5 / Hiace 柴油版', sub: '標明 Diesel · 綠色軽油', fuelId: 'jp_diesel', kcar: false },
+        { id: 'jp_sports', country: 'JP', label: '🏎️ GR86 / BMW / 進口跑車', sub: '高辛烷值 · 黃色ハイオク', fuelId: 'jp_high_octane', kcar: false },
+        { id: 'kr_avante', country: 'KR', label: '🚙 Hyundai Avante / Kia K3', sub: '濟州主流 · 黃色汽油', fuelId: 'kr_gasoline', kcar: false },
+        { id: 'kr_lpg', country: 'KR', label: '⛽ Sonata / K5 (LPG 氣車)', sub: '韓國獨有 · 藍色 LPG 站', fuelId: 'kr_lpg', kcar: false },
+        { id: 'kr_carnival', country: 'KR', label: '🚐 Kia Carnival 柴油 9人車', sub: '多人濟州遊 · 綠色柴油', fuelId: 'kr_diesel', kcar: false }
+      ];
+
+      const SPOTS = [
+        { region: 'okinawa', name: '那霸機場 (還車集合區)', type: 'MapCode', code: '33 123 485*74', note: '各租車公司穿梭巴集合點' },
+        { region: 'okinawa', name: '沖繩美麗海水族館 (P7免費立體位)', type: 'MapCode', code: '553 075 797*77', note: '直入免費 P7 最近水族館入口' },
+        { region: 'okinawa', name: '北谷美國村 (日落海灘免費停車場)', type: 'MapCode', code: '33 526 360*88', note: '免費大型車位，免排收費位' },
+        { region: 'okinawa', name: '古宇利大橋南端展望台', type: 'MapCode', code: '485 632 895*82', note: '影跨海大橋＋蝦蝦飯必經' },
+        { region: 'okinawa', name: 'Ashibinaa Outlet 沖繩', type: 'MapCode', code: '232 544 452*22', note: '最後一日還車前衝刺掃貨' },
+        { region: 'hokkaido', name: '新千歲機場 (租車還車中心)', type: 'MapCode', code: '113 743 760*25', note: '機場外 5 分鐘有 ENEOS 入滿油' },
+        { region: 'hokkaido', name: '小樽運河 (觀光停車場)', type: 'MapCode', code: '493 690 413*55', note: '行 2 分鐘即達運河倉庫' },
+        { region: 'hokkaido', name: '旭山動物園 (正門免費車位)', type: 'MapCode', code: '79 358 845*11', note: '冬季睇企鵝散步必入官方免費位' },
+        { region: 'hokkaido', name: '富良野・富田農場', type: 'MapCode', code: '349 276 801*63', note: '免費車位，夏季建議 09:00 前到' },
+        { region: 'kyushu', name: '福岡機場 (國內線還車區)', type: 'MapCode', code: '13 295 811*44', note: '市區多塞車，建議預早 45 分鐘' },
+        { region: 'kyushu', name: '由布院・湯之坪街道＆金鱗湖', type: 'MapCode', code: '269 359 551*22', note: '假日建議泊金鱗湖外圍 ¥500/日' },
+        { region: 'kyushu', name: '阿蘇火山口・草千里展望台', type: 'MapCode', code: '256 456 838*74', note: '出發前記得查火山開放狀態' },
+        { region: 'kyushu', name: '高千穗峽 (第1御鹽井停車場)', type: 'MapCode', code: '330 711 703*52', note: '最近划船碼頭（¥500）' },
+        { region: 'fuji', name: '河口湖大石公園 (富士山全景)', type: 'MapCode', code: '161 362 503*22', note: '免費停車，早上睇逆富士最靚' },
+        { region: 'fuji', name: '御殿場 Premium Outlets', type: 'MapCode', code: '50 813 175*41', note: '記得用旅神折上折退稅計算機' },
+        { region: 'fuji', name: '箱根神社 (平和鳥居免費位)', type: 'MapCode', code: '57 125 606*41', note: '08:30 前到免排長隊' },
+        { region: 'jeju', name: '濟州國際機場 (租車穿梭巴)', type: '車機電話', code: '064-797-2114', note: '5 號門外乘免費穿梭巴取車' },
+        { region: 'jeju', name: '城山日出峰 (免費大型停車場)', type: '車機電話', code: '064-783-0959', note: '韓國車機直接入電話號碼最準' },
+        { region: 'jeju', name: '涯月咖啡街 (海景日落區)', type: '車機電話', code: '064-799-8900', note: '公營停車場平過私地' },
+        { region: 'jeju', name: '西歸浦每日偶來市場', type: '車機電話', code: '064-762-1949', note: '首 30 分鐘免費' }
+      ];
+
+      let state = { country: 'JP', modelId: 'jp_kcar', mode: 'fuel_full', region: 'okinawa' };
+
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.style.display = 'block';
+        clearTimeout(window.__seoToastTimer);
+        window.__seoToastTimer = setTimeout(() => { t.style.display = 'none'; }, 2400);
+      }
+
+      async function copyTxt(txt) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(txt);
+            return true;
+          }
+        } catch (e) {}
+        return false;
+      }
+
+      function buildCard(country, mode, fuelId) {
+        const f = FUELS[fuelId] || FUELS.jp_regular;
+        if (country === 'JP') {
+          if (mode === 'fuel_full') {
+            const jw = f.id === 'jp_diesel' ? '軽油（けいゆ）' : (f.id === 'jp_high_octane' ? 'ハイオク' : 'レギュラー');
+            const rw = f.id === 'jp_diesel' ? 'Keiyu' : (f.id === 'jp_high_octane' ? 'Haioku' : 'Regyurā');
+            return {
+              where: '⛽ 給日本油站職員看（還車前 5–10km 加滿）',
+              hk: '請幫我加滿「' + f.local + '」，並給我紙本收據（還車用）',
+              local: 'すみません。' + jw + 'を満タンでお願いします。\nレンタカーの返却用なので、領収書（レシート）をください。',
+              romaji: 'Sumimasen. ' + rw + ' wo mantan de onegaishimasu. Rentakā no henkyaku-yō nano de, ryōshūsho wo kudasai.',
+              tip: '💡 還車時職員會檢查最後一次入油的紙本「領収書」，自助站記得按「領収書あり」！'
+            };
+          }
+          if (mode === 'etc_error') {
+            return {
+              where: '🛣️ 給高速公路收費員／服務區事務所看',
+              hk: 'ETC 卡無法感應／不小心行錯 ETC 專用道，想即場補交過路費',
+              local: 'すみません。ETCカードが反応せず（または誤ってETCレーンに入ってしまい）、通行料金を精算したいです。\nカードまたは現金で支払えますか？',
+              romaji: 'Sumimasen. ETC kādo ga hannō sezu, tsūkō ryōkin wo seisan shitai desu.',
+              tip: '🚨 切記【絕對不可倒車】！開死火燈按對講機或於出口行「一般 / サポート」道出示本卡補費即可。'
+            };
+          }
+          if (mode === 'return_check') {
+            return {
+              where: '🔑 給租車公司還車櫃位職員看',
+              hk: '我來還車：已加滿油（附收據），請確認車身無問題及 ETC 結算',
+              local: 'レンタカーの返却をお願いします。\n先ほど満タン給油しました（こちらがレシートです）。\n車両の傷の確認と、ETC料金の精算をお願いします。',
+              romaji: 'Rentakā no henkyaku wo onegaishimasu. Sakihodo mantan kyūyu shimashita.',
+              tip: '💡 還車記得取回「還車確認單／ETC 明細」，趕飛機請預早 90 分鐘還車。'
+            };
+          }
+          return {
+            where: '🚨 遇輕微刮花／停車場爆胎／報警備案用',
+            hk: '租車發生輕微事故／爆胎，請協助聯絡警察（110）及租車公司',
+            local: 'すみません、レンタカーで軽い接触事故（またはパンク）が起きました。\n保険適用のため警察（110）への届出と、レンタカー会社への連絡を手伝っていただけますか？',
+            romaji: 'Sumimasen, rentakā de karui sesshoku jiko ga okimashita. Keisatsu (110) e no todokede wo onegaishimasu.',
+            tip: '⚠️ 就算買齊 CDW+NOC 全保，【唔報警 110 拎交通事故證明書】保險係唔賠嘅！'
+          };
+        }
+        if (mode === 'fuel_full') {
+          const kw = f.id === 'kr_lpg' ? 'LPG（엘피지）' : (f.id === 'kr_diesel' ? '경유（柴油）' : '휘발유（汽油）');
+          const rw = f.id === 'kr_lpg' ? 'El-pi-ji' : (f.id === 'kr_diesel' ? 'Gyeongyu' : 'Hwibaryu');
+          return {
+            where: '⛽ 給韓國油站／LPG 充氣站職員看',
+            hk: '請幫我加滿「' + f.local + '」，並給我收據',
+            local: '안녕하세요. ' + kw + ' 가득 넣어주세요.\n렌터카 반납용이라서 영수증 꼭 주세요.',
+            romaji: 'Annyeonghaseyo. ' + rw + ' gadeuk neoeojuseyo. Yeongsujeung kkok juseyo.',
+            tip: '💡 濟州租車取車時影低油錶格數，還車入返同格數＋留低收據最安心。'
+          };
+        }
+        if (mode === 'etc_error') {
+          return {
+            where: '🛣️ 給韓國收費站職員／租車行看（濟州全島免費）',
+            hk: '不小心駛過 Hi-Pass 車道，想補交過路費',
+            local: '죄송합니다. 하이패스(Hi-Pass) 차로로 잘못 지나갔습니다.\n통행료를 현금이나 카드로 지금 정산하고 싶습니다.',
+            romaji: 'Joesonghamnida. Haipaeseu charoro jalmot jinagasseumnida.',
+            tip: '💡 濟州全島免費無高速費；釜山／首爾行錯 Hi-Pass 切勿倒車，落交流道事務所補費即可。'
+          };
+        }
+        if (mode === 'return_check') {
+          return {
+            where: '🔑 給韓國租車還車場職員看',
+            hk: '我來還車：已補回原有油量，請確認車身及免責保險結案',
+            local: '렌터카 반납하러 왔습니다.\n연료는 인수할 때와 같게 채웠고 영수증 여기 있습니다.\n차량 상태 확인 후 반납 완료 부탁드립니다.',
+            romaji: 'Renteoka bannaphareo watseumnida. Yeongsujeung yeogi itseumnida.',
+            tip: '💡 還車前繞車身拍 15 秒片留底，等職員確認完成先搭接駁巴。'
+          };
+        }
+        return {
+          where: '🚨 遇擦花／爆胎／聯絡租車保險與韓國警方（112）',
+          hk: '租車發生擦花或爆胎，請協助聯絡租車客服及警方（112）',
+          local: '죄송합니다. 렌터카에 가벼운 접촉 사고(또는 타이어 펑크)가 났습니다.\n보험 처리를 위해 렌터카 긴급출동 및 경찰(112) 신고를 도와주실 수 있나요?',
+          romaji: 'Joesonghamnida. Renteoka-e gabyeoun jeopchok sagoga natseumnida.',
+          tip: '⚠️ 韓國買「完全自車免責險（완전자차）」一樣要即場影相＋聯絡租車行備案。'
+        };
+      }
+
+      function render() {
+        document.querySelectorAll('#seoCountryRow .opt-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.country === state.country);
+        });
+        const list = MODELS.filter((m) => m.country === state.country);
+        let cur = list.find((m) => m.id === state.modelId);
+        if (!cur) { cur = list[0]; state.modelId = cur.id; }
+        const fuel = FUELS[cur.fuelId];
+
+        const mg = document.getElementById('seoModelGrid');
+        mg.innerHTML = '';
+        list.forEach((m) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'opt-btn' + (m.id === cur.id ? ' active' : '');
+          b.dataset.model = m.id;
+          b.textContent = m.label;
+          const sm = document.createElement('small');
+          sm.textContent = m.sub;
+          b.appendChild(sm);
+          b.onclick = () => { state.modelId = m.id; render(); };
+          mg.appendChild(b);
+        });
+
+        const nh = document.getElementById('seoNozzleHero');
+        nh.style.borderColor = fuel.colorHex;
+        nh.style.background = fuel.colorBg;
+        const np = document.getElementById('seoNozzlePill');
+        np.style.background = fuel.colorHex;
+        np.textContent = fuel.pill;
+        document.getElementById('seoNozzleLocal').textContent = fuel.local;
+        document.getElementById('seoNozzleRomaji').textContent = '🔊 讀音：' + fuel.romaji;
+        document.getElementById('seoNozzleTip').textContent = fuel.tip;
+
+        const kd = document.getElementById('seoKcarDanger');
+        if (cur.kcar) {
+          kd.style.display = 'block';
+          kd.textContent = '⛔ 終極警語：日本「軽油（綠色）」＝柴油 Diesel，絕對唔係 K-Car 輕自動車用油！開 N-BOX / Hustler 請死認【紅色油槍 レギュラー】！';
+        } else if (state.country === 'KR' && fuel.id === 'kr_gasoline') {
+          kd.style.display = 'block';
+          kd.textContent = '⚠️ 日韓反色提醒：韓國普通汽油 휘발유 係【黃色油槍】，同日本紅色相反！';
+        } else {
+          kd.style.display = 'none';
+        }
+
+        document.getElementById('seoRescueLangPill').textContent = state.country === 'KR' ? '🇰🇷 韓國現場卡' : '🇯🇵 日本現場卡';
+        document.querySelectorAll('#seoRescueModeGrid .opt-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.mode === state.mode);
+        });
+        const card = buildCard(state.country, state.mode, fuel.id);
+        document.getElementById('seoRescueWhere').textContent = card.where;
+        document.getElementById('seoRescueHk').textContent = card.hk;
+        document.getElementById('seoRescueLocal').textContent = card.local;
+        document.getElementById('seoRescueRomaji').textContent = '🔊 ' + card.romaji;
+        document.getElementById('seoRescueTip').textContent = card.tip;
+
+        document.querySelectorAll('#seoRegionRow .chip-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.reg === state.region);
+        });
+        const ml = document.getElementById('seoMapList');
+        ml.innerHTML = '';
+        SPOTS.filter((s) => s.region === state.region).forEach((s) => {
+          const item = document.createElement('div');
+          item.className = 'map-item';
+          const left = document.createElement('div');
+          const t = document.createElement('div');
+          t.style.fontWeight = '900';
+          t.style.fontSize = '13px';
+          t.textContent = s.name;
+          const n = document.createElement('div');
+          n.style.fontSize = '11.5px';
+          n.style.color = '#475569';
+          n.textContent = s.note;
+          left.appendChild(t);
+          left.appendChild(n);
+
+          const right = document.createElement('div');
+          right.style.textAlign = 'right';
+          right.style.flexShrink = '0';
+          const cd = document.createElement('div');
+          cd.className = 'map-code';
+          cd.textContent = s.code;
+          const btnWrap = document.createElement('div');
+          const cb = document.createElement('button');
+          cb.type = 'button';
+          cb.className = 'btn-ghost';
+          cb.style.padding = '5px 9px';
+          cb.style.fontSize = '11.5px';
+          cb.textContent = '📋 複製 ' + s.type;
+          cb.onclick = async () => {
+            window.__lastSeoMapCodeCopied = s.code;
+            await copyTxt(s.code);
+            showToast('✅ 已複製 ' + s.name + '：' + s.code);
+          };
+          btnWrap.appendChild(cb);
+          right.appendChild(cd);
+          right.appendChild(btnWrap);
+
+          item.appendChild(left);
+          item.appendChild(right);
+          ml.appendChild(item);
+        });
+        return card;
+      }
+
+      document.querySelectorAll('#seoCountryRow .opt-btn').forEach((b) => {
+        b.onclick = () => {
+          state.country = b.dataset.country;
+          state.modelId = state.country === 'KR' ? 'kr_avante' : 'jp_kcar';
+          state.region = state.country === 'KR' ? 'jeju' : 'okinawa';
+          render();
+        };
+      });
+      document.querySelectorAll('#seoRescueModeGrid .opt-btn').forEach((b) => {
+        b.onclick = () => { state.mode = b.dataset.mode; render(); };
+      });
+      document.querySelectorAll('#seoRegionRow .chip-btn').forEach((b) => {
+        b.onclick = () => { state.region = b.dataset.reg; render(); };
+      });
+      document.getElementById('seoOpenModalBtn').onclick = () => {
+        const card = render();
+        document.getElementById('seoModalWhere').textContent = card.where;
+        document.getElementById('seoModalHk').textContent = card.hk;
+        document.getElementById('seoModalJp').textContent = card.local;
+        document.getElementById('seoModalRm').textContent = '🔊 ' + card.romaji;
+        document.getElementById('seoStaffModal').classList.add('show');
+      };
+      document.getElementById('seoCloseModalBtn').onclick = () => {
+        document.getElementById('seoStaffModal').classList.remove('show');
+      };
+      document.getElementById('seoCopyCardBtn').onclick = async () => {
+        const card = render();
+        window.__lastSeoCarCardCopied = card.local;
+        await copyTxt(card.local + String.fromCharCode(10) + '(' + card.romaji + ')');
+        showToast('✅ 已複製日韓文溝通卡句子！');
+      };
+
+      render();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 日本免稅「先付後退」新制機場退稅教學・取消封口袋規定・手續費實退試算機｜旅神 TripSnap</title>
+  <meta name="description" content="2026 年 11 月 1 日起日本正式改行「先付後退」免稅退稅制！香港人去東京、大阪、京都、福岡、沖繩自由行必睇：藥妝零食已取消透明封口袋及 ¥500,000 上限、7 大機場 Visit Japan Web Wi-Fi 支援表、寄艙前綠燈／紅燈抽檢流程、90 日離境限期檢查及退稅手續費實退試算機。" />
+  <link rel="canonical" href="https://holok1815-s-04.github.io/engineering-demos/japan-2026-tax-free-refund-airport-guide/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "日本 2026.11 免稅先付後退機場檢查器＆手續費實退試算機",
+        "applicationCategory": "TravelApplication",
+        "operatingSystem": "Web, iOS, Android",
+        "url": "https://holok1815-s-04.github.io/engineering-demos/japan-2026-tax-free-refund-airport-guide/",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "HKD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "2026 年 11 月起去日本買藥妝零食仲使唔使入免稅封口袋？",
+            "acceptedAnswer": { "@type": "Answer", "text": "唔使再封袋。2026 年 11 月 1 日生效的「先付後退」新制已正式取消一般品與消耗品分類，同時廢除免稅透明封口袋及消耗品 ¥500,000 消費上限，只需同日同店未稅滿 ¥5,000 並於 90 日內將未消耗物品攜帶出境即可。" }
+          },
+          {
+            "@type": "Question",
+            "name": "日本機場退稅機掃護照出紅燈或者已經寄咗艙點算？",
+            "acceptedAnswer": { "@type": "Answer", "text": "務必先去退稅確認機（或用 Visit Japan Web 機場專用 Wi-Fi）掃護照，再排航空公司寄艙櫃位。綠燈表示無須實物抽檢可直接托運；紅燈須帶齊單上所有商品及收據前往稅關櫃位查驗，若未掃機就已寄艙或同一張單缺一件，整張收據都可能無法獲退稅。" }
+          },
+          {
+            "@type": "Question",
+            "name": "日本海關會唔會喺機場即場派現金退稅？",
+            "acceptedAnswer": { "@type": "Answer", "text": "唔會。海關只負責電子確認物品已離開日本，並不會發放現金退款。實際退稅由購買商店或合作退稅平台（信用卡直退、電子銀包或過關後合作櫃位）發放，部分百貨或平台會扣除約 1.55% 至 3.5% 手續費。" }
+          },
+          {
+            "@type": "Question",
+            "name": "日本 2026 新制免稅有幾耐離境限期？",
+            "acceptedAnswer": { "@type": "Answer", "text": "須由購買當日起計 90 日內離開日本並於機場完成出口確認。如距離離境日超過 90 日，相關收據將喪失退稅資格。" }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { --bg:#08101c; --card:#111c30; --line:rgba(148,163,184,0.22); --text:#f8fafc; --muted:#94a3b8; --emerald:#10b981; --amber:#f59e0b; --rose:#f43f5e; --sky:#38bdf8; }
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; background:radial-gradient(circle at top left,#0f2f38,var(--bg) 52%); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang HK","Noto Sans TC",sans-serif; overflow-x:hidden; }
+    .wrap { max-width:980px; margin:0 auto; padding:18px 14px 56px; }
+    .hero { padding:22px 20px; border-radius:18px; background:linear-gradient(135deg,rgba(16,185,129,0.16),rgba(17,28,48,0.96)); border:1px solid rgba(16,185,129,0.4); margin-bottom:16px; }
+    .badge { display:inline-block; padding:4px 10px; border-radius:999px; font-size:11px; font-weight:800; background:rgba(16,185,129,0.2); color:#6ee7b7; margin-bottom:8px; }
+    h1 { margin:0 0 8px; font-size:22px; line-height:1.34; }
+    .lead { margin:0 0 14px; font-size:13.5px; color:#cbd5e1; line-height:1.62; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:8px; }
+    .btn { display:inline-block; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:800; text-decoration:none; border:1px solid var(--line); color:var(--text); background:#192742; cursor:pointer; }
+    .btn.primary { background:linear-gradient(135deg,#10b981,#059669); color:#041e14; border:0; }
+    .btn.amber { background:linear-gradient(135deg,#f59e0b,#d97706); color:#1a1002; border:0; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:15px; padding:16px; margin-bottom:14px; }
+    h2 { margin:0 0 10px; font-size:16.5px; }
+    .key-strip { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-bottom:14px; }
+    .key-pill { padding:10px; border-radius:12px; background:rgba(15,23,42,0.7); border:1px solid var(--line); font-size:12px; line-height:1.4; }
+    .key-pill b { display:block; font-size:13.5px; margin-bottom:2px; color:#6ee7b7; }
+    .key-pill.amber b { color:#fcd34d; }
+    .key-pill.sky b { color:#7dd3fc; }
+    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-bottom:10px; }
+    @media (max-width:720px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .key-strip { grid-template-columns:1fr; } }
+    @media (max-width:420px) { .grid { grid-template-columns:1fr; } }
+    label { display:block; font-size:11px; color:var(--muted); margin-bottom:3px; font-weight:700; }
+    input, select { width:100%; padding:9px; border-radius:9px; border:1px solid var(--line); background:#08101c; color:var(--text); font-size:13.5px; font-weight:700; }
+    .out { padding:13px; border-radius:12px; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.45); font-size:13px; line-height:1.58; font-weight:600; }
+    .out.warn { background:rgba(245,158,11,0.14); border-color:rgba(245,158,11,0.5); }
+    .out.danger { background:rgba(244,63,94,0.16); border-color:rgba(244,63,94,0.55); }
+    .tbl-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:12.5px; min-width:520px; }
+    th, td { padding:9px 8px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    th { color:#6ee7b7; background:rgba(8,16,28,0.72); }
+    .faq-item { border-top:1px solid var(--line); padding:10px 0; }
+    .faq-item:first-of-type { border-top:0; }
+    .faq-q { font-weight:800; font-size:13.5px; margin-bottom:4px; color:#f8fafc; }
+    .faq-a { font-size:12.5px; color:#cbd5e1; line-height:1.58; margin:0; }
+    .step-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+    @media (max-width:720px) { .step-grid { grid-template-columns:1fr; } }
+    .step-box { padding:12px; border-radius:12px; background:rgba(8,16,28,0.68); border:1px solid var(--line); font-size:12.5px; line-height:1.5; }
+    .step-box b { display:block; margin-bottom:4px; color:#f8fafc; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <span class="badge">旅神 TripSnap Day 016 / 100 · 2026 年 11 月新制實戰版</span>
+      <h1>2026 日本免稅「先付後退」新制機場退稅教學・取消封口袋規定・手續費實退試算機</h1>
+      <p class="lead">日本已於 2026 年 11 月 1 日正式改行「先付連稅、離境退稅」制度！最大誤區係仲以為要死守透明免稅封口袋 —— 其實封口袋同 ¥500,000 消耗品上限已經取消，真正會蝕錢嘅係「未掃護照先寄艙」同「退稅平台手續費」。即用下面試算機預先計實退港紙！</p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://tripsnap-hk.snapsuite-labs.workers.dev?tab=taxfree2026" target="_blank" rel="noopener">打開《旅神》Day 016 退稅檢查器（免下載）↗</a>
+        <a class="btn amber" href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener">旅神 TripSnap 主頁</a>
+        <a class="btn" href="https://buy.stripe.com/6oUeVd1YjcNe6eiaU6bbG00" target="_blank" rel="noopener">SheetSnap Pro 記帳 (US$29)</a>
+      </div>
+    </header>
+
+    <section class="key-strip">
+      <div class="key-pill"><b>✅ 取消透明封口袋</b>藥妝、零食、電器已合併計算，唔使再死守密封膠袋（但離境前不可消耗使用）。</div>
+      <div class="key-pill sky"><b>¥5,000 未稅統一門檻</b>取消消耗品 ¥500,000 購買上限，同日同店未稅滿 ¥5,000 即合資格。</div>
+      <div class="key-pill amber"><b>先掃機等綠燈再寄艙</b>購買日起 90 日內離境；寄艙前用機場實體機或 Visit Japan Web 確認。</div>
+    </section>
+
+    <section class="card">
+      <h2>🧮 2026 日本先付後退・實退金額＆90 日限期試算機</h2>
+      <div class="grid">
+        <div><label for="gPrice">日本消費金額 (JPY ¥)</label><input id="gPrice" type="number" value="22000" min="0" /></div>
+        <div>
+          <label for="gRate">消費稅率與標價</label>
+          <select id="gRate">
+            <option value="10_inc">標準 10%（税込連稅價）</option>
+            <option value="10_ex">標準 10%（税抜未稅價）</option>
+            <option value="8_inc">食品飲料 8%（税込連稅價）</option>
+            <option value="8_ex">食品飲料 8%（税抜未稅價）</option>
+          </select>
+        </div>
+        <div>
+          <label for="gMethod">退款方式（手續費）</label>
+          <select id="gMethod">
+            <option value="0_0">原店／信用卡直退（0% 手續費）</option>
+            <option value="1.55_0" selected>百貨公司標準（約 1.55%）</option>
+            <option value="2.5_0">第三方平台（約 2.5%）</option>
+            <option value="3.5_300">機場合作現金櫃位（約 3.5% + ¥300）</option>
+          </select>
+        </div>
+        <div>
+          <label for="gAirport">離境機場</label>
+          <select id="gAirport">
+            <option value="vjw">7 大主要機場（支援 VJW Wi-Fi）</option>
+            <option value="reg">其他地方機場（實體機／稅關櫃位）</option>
+          </select>
+        </div>
+        <div><label for="gBuy">購買日期</label><input id="gBuy" type="date" value="2026-12-18" /></div>
+        <div><label for="gDep">離境日期（≤90 日）</label><input id="gDep" type="date" value="2026-12-23" /></div>
+      </div>
+      <div class="out" id="gResult"></div>
+    </section>
+
+    <section class="card">
+      <h2>🛫 機場 3 步正確順序（切記唔好寄咗艙先！）</h2>
+      <div class="step-grid">
+        <div class="step-box"><b>第 1 步：去確認機 / 連機場專用 Wi-Fi</b>未托運行李前，喺出發大堂搵稅關退稅確認機掃護照（7 大主要機場亦支援連專用 Wi-Fi 用 Visit Japan Web 手機辦）。</div>
+        <div class="step-box"><b>第 2 步：睇螢幕結果（綠燈 vs 紅燈）</b>出現「綠燈」即完成出口確認，免抽檢；出現「紅燈」須帶齊護照、收據同該單全部戰利品去稅關櫃位實物檢查。</div>
+        <div class="step-box"><b>第 3 步：寄艙托運，等待商店退款</b>完成確認後先去 HK Express / 國泰櫃位寄艙。海關唔派現金，退款會在之後經原信用卡／平台退回。</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>📊 舊制 vs 2026.11 新制重點對照表</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>項目</th><th>舊制（2026 年 10 月前）</th><th>新制（2026 年 11 月 1 日起）</th></tr></thead>
+          <tbody>
+            <tr><td>收銀台付款</td><td>出示護照即場減稅（免付稅額）</td><td>先付全數連稅價（10% 或 8%），離境後退稅</td></tr>
+            <tr><td>透明免稅封口袋</td><td>藥妝零食必須封袋，離境前不可拆</td><td>完全取消封口袋要求</td></tr>
+            <tr><td>消耗品上限</td><td>同日同店最高 ¥500,000</td><td>取消上限，一般品＋消耗品合併計算</td></tr>
+            <tr><td>最低消費門檻</td><td>分開計各滿 ¥5,000（未稅）</td><td>合併計同日同店未稅滿 ¥5,000</td></tr>
+            <tr><td>機場辦理時機</td><td>安檢後過海關輕掃護照</td><td>托運行李前於出發大堂確認綠燈／紅燈</td></tr>
+            <tr><td>離境期限</td><td>短期停留期間內</td><td>購買日起計 90 日內完成出口確認</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>❓ 香港旅客常見問題 FAQ</h2>
+      <div class="faq-item">
+        <div class="faq-q">1. 2026 年 11 月起去日本買藥妝零食仲使唔使入免稅封口袋？</div>
+        <p class="faq-a">唔使。新制已取消透明封口袋及消耗品 ¥500,000 上限，但你仍須在 90 日內將商品帶離日本，不可在境內消耗或轉售，並保留完整物品應對紅燈抽檢。</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">2. 掃護照出紅燈或者已經寄咗艙點算？</div>
+        <p class="faq-a">出紅燈而未寄艙，只要帶齊護照、收據同商品去海關櫃位核對即可；如果未掃機就已寄艙，請立即通知地勤睇下可否拉回行李，否則無實物核驗可能導致整張單無法獲退稅。</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">3. 海關會唔會喺機場即場派現金退稅？</div>
+        <p class="faq-a">唔會。海關只作電子出口確認。退款由購買商戶或合作退稅機構發放（例如信用卡退款、電子銀包或過關後合作櫃位取現），手續費約由 0% 至 3.5% 不等。</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">4. 同日喺同一間 Donki 分開買一般品同藥妝可以合併嗎？</div>
+        <p class="faq-a">可以。新制已廢除一般品與消耗品分開計算規則，同日同店未稅合計滿 ¥5,000 即合資格。</p>
+      </div>
+      <div class="cta-row" style="margin-top:14px;">
+        <a class="btn primary" href="https://tripsnap-hk.snapsuite-labs.workers.dev?tab=taxfree2026" target="_blank" rel="noopener">立即免費開用《旅神》全屏日英海關大字卡 ↗</a>
+        <a class="btn" href="../japan-korea-coin-locker-size-price-overnight-guide/">上篇：日韓 Coin Locker 尺寸＆跨日防伏</a>
+        <a class="btn" href="../japan-outlet-korea-tax-refund-calculator/">相關：日本 Outlet 折上折＆韓國退稅階梯</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function calcTaxFree2026() {
+      var raw = Number(document.getElementById("gPrice").value || 0);
+      var safe = isFinite(raw) && raw >= 0 ? Math.min(raw, 100000000) : 0;
+      var rm = document.getElementById("gRate").value.split("_");
+      var rate = Number(rm[0]) === 8 ? 8 : 10;
+      var inc = rm[1] === "inc";
+      var gross = inc ? Math.round(safe) : Math.floor(Math.round(safe) * (1 + rate / 100));
+      var exTax = inc ? Math.round(gross / (1 + rate / 100)) : Math.round(safe);
+      var tax = Math.max(0, gross - exTax);
+      var mm = document.getElementById("gMethod").value.split("_");
+      var feePct = Number(mm[0]) || 0;
+      var flat = Number(mm[1]) || 0;
+      var eligible = exTax >= 5000;
+      var fee = eligible ? Math.min(tax, Math.round(exTax * feePct / 100) + flat) : 0;
+      var netRefund = eligible ? Math.max(0, tax - fee) : 0;
+      var netCost = Math.max(0, gross - netRefund);
+      var fx = 0.0518;
+      var buy = document.getElementById("gBuy").value;
+      var dep = document.getElementById("gDep").value;
+      var dateNote = "";
+      var cls = "out";
+      if (buy && dep) {
+        var bT = Date.parse(buy + "T00:00:00Z");
+        var dT = Date.parse(dep + "T00:00:00Z");
+        if (isFinite(bT) && isFinite(dT)) {
+          var days = Math.round((dT - bT) / 86400000);
+          if (days < 0) { cls = "out danger"; dateNote = " ｜ ⚠️ 離境日期早過購買日期，請檢查！"; }
+          else if (days > 90) { cls = "out danger"; dateNote = " ｜ 🚨 超過 90 日限期（相差 " + days + " 日），唔合資格退稅！"; }
+          else { dateNote = " ｜ ✅ 購買後第 " + days + " 日離境（仲餘 " + (90 - days) + " 日緩衝）。"; }
+        }
+      }
+      var ap = document.getElementById("gAirport").value === "vjw"
+        ? "支援 Visit Japan Web 機場 Wi-Fi 或實體機"
+        : "多數只支援實體機或稅關櫃位";
+      var outEl = document.getElementById("gResult");
+      if (!eligible) {
+        cls = "out warn";
+        outEl.textContent = "⚠️ 未達免稅門檻：未稅金額 ¥" + exTax.toLocaleString() + "，仲差 ¥" + (5000 - exTax).toLocaleString() + " 先夠 ¥5,000（藥妝同一般品已合併計算）。";
+      } else {
+        outEl.textContent = "現場先付連稅：¥" + gross.toLocaleString() + "（未稅 ¥" + exTax.toLocaleString() + "）｜ 扣手續費 ¥" + fee.toLocaleString() + " → 實退 ¥" + netRefund.toLocaleString() + "（約 HK$" + (netRefund * fx).toLocaleString("en-HK", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "）｜ 退稅後真成本：約 HK$" + (netCost * fx).toLocaleString("en-HK", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " ｜ 機場：" + ap + dateNote;
+      }
+      outEl.className = cls;
+    }
+    ["gPrice", "gRate", "gMethod", "gAirport", "gBuy", "gDep"].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) {
+        el.addEventListener("input", calcTaxFree2026);
+        el.addEventListener("change", calcTaxFree2026);
+      }
+    });
+    calcTaxFree2026();
+  </script>
+</body>
+</html>

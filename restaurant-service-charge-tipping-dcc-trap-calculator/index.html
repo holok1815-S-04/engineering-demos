@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 台泰韓歐日美餐廳服務費・貼士規矩・刷卡 DCC 陷阱防伏計算機｜旅神 TripSnap</title>
+  <meta name="description" content="香港人去台灣、泰國、韓國、日本、歐洲、美國自由行必備：泰國 ++（10% 服務費再乘 7% VAT＝+17.7%）精算機、全球貼士規矩對照表、刷卡機 DCC「刷 HKD 定當地貨幣」蝕幾多即時計算，仲有免費離線多語拒絕 DCC 埋單大字卡！" />
+  <link rel="canonical" href="https://holok1815-s-04.github.io/engineering-demos/restaurant-service-charge-tipping-dcc-trap-calculator/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "台泰韓歐日美餐廳服務費・貼士・刷卡 DCC 陷阱防伏計算機",
+        "applicationCategory": "TravelApplication",
+        "operatingSystem": "Web, iOS, Android",
+        "url": "https://holok1815-s-04.github.io/engineering-demos/restaurant-service-charge-tipping-dcc-trap-calculator/",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "HKD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "外地刷卡機問「Pay in HKD 定當地貨幣（JPY/KRW/THB/EUR）」應該點揀？",
+            "acceptedAnswer": { "@type": "Answer", "text": "幾乎所有情況都應該揀【當地貨幣（Local Currency）】！揀 HKD 會觸發動態貨幣轉換（DCC），商戶收單行匯率溢價常見高達 3.5%–7%，遠貴過香港信用卡約 0%–1.95% 外幣手續費。" }
+          },
+          {
+            "@type": "Question",
+            "name": "泰國餐廳餐牌寫「++」究竟係加 17% 定 17.7%？",
+            "acceptedAnswer": { "@type": "Answer", "text": "泰國餐廳「++」係複利計法：先加 10% Service Charge，再就「小計＋服務費」計 7% VAT，即 1.10 × 1.07 ＝ 1.177，實際總加幅係 +17.7%！" }
+          },
+          {
+            "@type": "Question",
+            "name": "日本、韓國、台灣食飯使唔使另外俾貼士？",
+            "acceptedAnswer": { "@type": "Answer", "text": "日本同韓國一般完全免貼士（日本高級料亭或居酒屋可能另有お通し席料或 10% 服務費）；台灣有座餐廳多已列明加收 10% 服務費，同樣無需額外給小費。只有美國／加拿大堂食慣例按稅前給 15%–20%，埋單前要檢查有冇已包 Auto Gratuity。" }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { --bg:#120f0b; --card:#1d1711; --line:rgba(245,188,108,0.22); --text:#faf6ee; --muted:#b8a790; --amber:#f59e0b; --emerald:#10b981; --rose:#f43f5e; }
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; background:radial-gradient(circle at top right,#33220f,var(--bg) 56%); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang HK","Noto Sans TC",sans-serif; overflow-x:hidden; }
+    .wrap { max-width:980px; margin:0 auto; padding:18px 14px 56px; }
+    .hero { padding:22px 20px; border-radius:18px; background:linear-gradient(135deg,rgba(245,158,11,0.16),rgba(29,23,17,0.96)); border:1px solid rgba(245,158,11,0.4); margin-bottom:16px; }
+    .badge { display:inline-block; padding:4px 10px; border-radius:999px; font-size:11px; font-weight:800; background:rgba(245,158,11,0.22); color:#fcd34d; margin-bottom:8px; }
+    h1 { margin:0 0 8px; font-size:22px; line-height:1.34; }
+    .lead { margin:0 0 14px; font-size:13.5px; color:#e5dac8; line-height:1.62; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:8px; }
+    .btn { display:inline-block; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:800; text-decoration:none; border:1px solid var(--line); color:var(--text); background:#2b2117; cursor:pointer; }
+    .btn.primary { background:linear-gradient(135deg,#f59e0b,#d97706); color:#1a1002; border:0; }
+    .btn.emerald { background:linear-gradient(135deg,#10b981,#059669); color:#021e14; border:0; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:15px; padding:16px; margin-bottom:14px; }
+    h2 { margin:0 0 10px; font-size:16.5px; }
+    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-bottom:10px; }
+    @media (max-width:720px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (max-width:420px) { .grid { grid-template-columns:1fr; } }
+    label { display:block; font-size:11px; color:var(--muted); margin-bottom:3px; font-weight:700; }
+    input, select { width:100%; padding:9px; border-radius:9px; border:1px solid var(--line); background:#120f0b; color:var(--text); font-size:13.5px; font-weight:700; }
+    .out { padding:13px; border-radius:12px; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.45); font-size:13px; line-height:1.6; font-weight:600; }
+    .out.warn { background:rgba(244,63,94,0.14); border-color:rgba(244,63,94,0.52); }
+    .tbl-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:12.5px; min-width:560px; }
+    th, td { padding:9px 8px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; color:#e5dac8; }
+    th { color:#fcd34d; background:rgba(245,158,11,0.08); }
+    .faq-item { border-top:1px solid var(--line); padding:10px 0; }
+    .faq-item:first-of-type { border-top:0; }
+    .faq-q { font-weight:800; font-size:13.5px; margin-bottom:4px; color:#faf6ee; }
+    .faq-a { font-size:12.5px; color:#e5dac8; line-height:1.58; margin:0; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <span class="badge">旅神 TripSnap Day 019 / 100 · 埋單刷卡必備</span>
+      <h1>2026 台泰韓歐日美餐廳服務費・貼士規矩・刷卡 DCC 陷阱防伏計算機</h1>
+      <p class="lead">喺韓國明洞、日本唐吉訶德、泰國商場或歐洲餐廳刷卡嗰陣，部機彈出「Pay in HKD 定當地貨幣？」一撳錯即刻被收 3.5%–7% 隱藏匯差（DCC）！加上泰國餐牌「++」實質加 17.7%，用下面計算機即計實付港紙同即慳幾多錢。</p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://tripsnap-hk.snapsuite-labs.workers.dev?tab=dcc" target="_blank" rel="noopener">打開《旅神》Day 019 離線 DCC 大字卡 ↗</a>
+        <a class="btn emerald" href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener">旅神 TripSnap 主頁</a>
+        <a class="btn" href="https://buy.stripe.com/6oUeVd1YjcNe6eiaU6bbG00" target="_blank" rel="noopener">SheetSnap Pro 記帳 (US$29)</a>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>🧮 服務費／泰國 ++／貼士 vs 刷卡 DCC 即時計算機</h2>
+      <div class="grid">
+        <div>
+          <label for="cReg">國家／地區</label>
+          <select id="cReg">
+            <option value="TH" selected>🇹🇭 泰國 THB (10%+7% ++)</option>
+            <option value="TW">🇹🇼 台灣 TWD (10% 服務費)</option>
+            <option value="KR">🇰🇷 韓國 KRW (免貼士)</option>
+            <option value="JP">🇯🇵 日本 JPY (免貼士)</option>
+            <option value="EU">🇪🇺 歐洲 EUR (高 DCC 風險)</option>
+            <option value="US">🇺🇸 美國 USD (15–20% 貼士)</option>
+          </select>
+        </div>
+        <div><label for="cBill">餐牌小計 (當地貨幣)</label><input id="cBill" type="number" min="0" value="1500" /></div>
+        <div>
+          <label for="cFx">香港卡外幣手續費</label>
+          <select id="cFx">
+            <option value="1.95" selected>一般卡 1.95%</option>
+            <option value="0">免手續費神卡 0%</option>
+            <option value="1.0">優惠卡 1.0%</option>
+          </select>
+        </div>
+        <div><label for="cSvc">服務費 %</label><input id="cSvc" type="number" min="0" max="40" value="10" /></div>
+        <div><label for="cVat">VAT 消費稅 %</label><input id="cVat" type="number" min="0" max="30" value="7" /></div>
+        <div><label for="cTip">自願貼士 %</label><input id="cTip" type="number" min="0" max="40" value="0" /></div>
+      </div>
+      <div style="margin-bottom:10px;">
+        <label for="cDcc">卡機顯示嘅 HKD 金額（選填；留空自動模擬 +4.5% DCC 陷阱）</label>
+        <input id="cDcc" type="number" min="0" placeholder="例如輸入卡機彈出嘅 HKD 實價" />
+      </div>
+      <div class="out" id="cOut"></div>
+    </section>
+
+    <section class="card">
+      <h2>🌍 6 大港人旅遊熱門地小費＆DCC 風險速查表</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>地區</th><th>常見服務費／稅</th><th>貼士慣例</th><th>刷卡 DCC 風險</th></tr></thead>
+          <tbody>
+            <tr><td>🇹🇼 台灣</td><td>有座餐廳多收 10%</td><td>一般免貼士</td><td>中（百貨間中問 HKD）</td></tr>
+            <tr><td>🇹🇭 泰國</td><td>常見 ++（10% 再乘 7% = +17.7%）</td><td>路邊免貼士</td><td>高（商場／Spa 預設 HKD）</td></tr>
+            <tr><td>🇰🇷 韓國</td><td>多已含 10% VAT</td><td>一般免貼士</td><td>極高（明洞／東大門常見 3.5–6% 差價）</td></tr>
+            <tr><td>🇯🇵 日本</td><td>部分料亭收席料／10%</td><td>完全免貼士</td><td>高（唐吉訶德／免稅店常彈 HKD）</td></tr>
+            <tr><td>🇪🇺 歐洲</td><td>多已含服務費</td><td>滿意可給 5%–10%</td><td>極高（旅遊區常見 4%–7% 溢價）</td></tr>
+            <tr><td>🇺🇸 美國</td><td>6 人檯留意 Auto Gratuity</td><td>稅前 15%–20%</td><td>中（機場遊客區偶見 HKD）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>❓ 常見問題（FAQ）</h2>
+      <div class="faq-item">
+        <div class="faq-q">外地刷卡機問「Pay in HKD 定當地貨幣」應該點揀？</div>
+        <p class="faq-a">幾乎所有情況都揀【當地貨幣】！揀 HKD 會觸發 DCC 動態貨幣轉換，匯差通常蝕 3.5%–7%，遠貴過香港信用卡約 0%–1.95% 外幣手續費。</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">泰國餐廳「++」究竟係 +17% 定 +17.7%？</div>
+        <p class="faq-a">係複利計算：先加 10% 服務費，再就「小計＋服務費」乘 7% VAT，即 1.10 × 1.07 ＝ 1.177（+17.7%）。</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">誤撳咗 HKD 結算點算？</div>
+        <p class="faq-a">離開櫃檯前立即要求店員取消交易（Void）再重刷當地貨幣！《旅神》Day 019 已內建台／泰／韓／日／英取消重刷全屏大字卡。</p>
+      </div>
+    </section>
+  </main>
+  <script>
+    (function(){
+      var R = {
+        TH: { ccy: 'THB', sym: '฿', rate: 0.226, bill: 1500, svc: 10, vat: 7, tip: 0 },
+        TW: { ccy: 'TWD', sym: 'NT$', rate: 0.241, bill: 1200, svc: 10, vat: 0, tip: 0 },
+        KR: { ccy: 'KRW', sym: '₩', rate: 0.00556, bill: 65000, svc: 0, vat: 0, tip: 0 },
+        JP: { ccy: 'JPY', sym: '¥', rate: 0.0518, bill: 8500, svc: 0, vat: 0, tip: 0 },
+        EU: { ccy: 'EUR', sym: '€', rate: 8.24, bill: 85, svc: 0, vat: 0, tip: 5 },
+        US: { ccy: 'USD', sym: 'US$', rate: 7.78, bill: 100, svc: 0, vat: 0, tip: 18 }
+      };
+      var regEl = document.getElementById('cReg');
+      var billEl = document.getElementById('cBill');
+      var svcEl = document.getElementById('cSvc');
+      var vatEl = document.getElementById('cVat');
+      var tipEl = document.getElementById('cTip');
+      var fxEl = document.getElementById('cFx');
+      var dccEl = document.getElementById('cDcc');
+      var outEl = document.getElementById('cOut');
+      function calc(){
+        var r = R[regEl.value] || R.TH;
+        var sub = Math.max(0, Number(billEl.value || 0));
+        var svcP = Math.max(0, Math.min(40, Number(svcEl.value || 0)));
+        var vatP = Math.max(0, Math.min(30, Number(vatEl.value || 0)));
+        var tipP = Math.max(0, Math.min(40, Number(tipEl.value || 0)));
+        var fxP = Math.max(0, Math.min(5, Number(fxEl.value || 1.95)));
+        var svc = sub * (svcP / 100);
+        var vat = (sub + svc) * (vatP / 100);
+        var tip = sub * (tipP / 100);
+        var tot = sub + svc + vat + tip;
+        var eff = sub > 0 ? (((tot - sub) / sub) * 100).toFixed(1) : '0.0';
+        var baseHkd = tot * r.rate;
+        var localHkd = baseHkd * (1 + fxP / 100);
+        var rawDcc = (dccEl.value || '').trim();
+        var dccHkd = rawDcc ? Number(rawDcc) : baseHkd * 1.045;
+        var loss = dccHkd - localHkd;
+        var warn = (svcP >= 10 && tipP >= 5) ? ' ⚠️ 注意：已有服務費，再加貼士會重複付款！' : '';
+        outEl.className = 'out' + (loss > 0 ? ' warn' : '');
+        outEl.textContent = '連加總數：' + r.sym + ((r.ccy === 'JPY' || r.ccy === 'KRW') ? Math.round(tot).toLocaleString('en-US') : tot.toFixed(1))
+          + '（+' + eff + '%）｜刷 ' + r.ccy + '（連 ' + fxP + '% 卡費）約 HK$' + localHkd.toFixed(1)
+          + ' vs 刷 HKD（DCC）約 HK$' + dccHkd.toFixed(1)
+          + (loss > 0 ? ' → 揀當地貨幣即慳約 HK$' + loss.toFixed(1) + '！' : ' → 未見 DCC 溢價，仍建議刷 ' + r.ccy) + warn;
+      }
+      regEl.addEventListener('change', function(){
+        var r = R[regEl.value] || R.TH;
+        billEl.value = String(r.bill);
+        svcEl.value = String(r.svc);
+        vatEl.value = String(r.vat);
+        tipEl.value = String(r.tip);
+        dccEl.value = '';
+        calc();
+      });
+      [billEl, svcEl, vatEl, tipEl, fxEl, dccEl].forEach(function(el){ el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', calc); });
+      calc();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 香港入境免稅煙酒限額表（19支煙／1L烈酒）・日韓藥妝香水液體寄艙紅線計算機｜旅神 TripSnap</title>
+  <meta name="description" content="香港人旅遊返港過關必查：19支香煙（唔係20支！）、1L >30% 烈酒、離港未滿 24 小時 0 免稅額、加熱煙／電子煙零容忍禁令，以及 100ml 液體手提 vs 寄艙、STEB 轉機密封袋與清酒威士忌打包指南！" />
+  <link rel="canonical" href="https://holok1815-s-04.github.io/engineering-demos/hong-kong-customs-duty-free-cigarettes-liquor-liquid-guide/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "香港返港免稅煙酒限額＆液體寄艙紅線自檢器",
+        "applicationCategory": "TravelApplication",
+        "operatingSystem": "Web, iOS, Android",
+        "url": "https://holok1815-s-04.github.io/engineering-demos/hong-kong-customs-duty-free-cigarettes-liquor-liquid-guide/",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "HKD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "返香港免稅香煙限額係 19 支定 20 支？",
+            "acceptedAnswer": { "@type": "Answer", "text": "年滿 18 歲且離境香港滿 24 小時之旅客，免稅上限係 19 支香煙（唔係一包 20 支！）、或 1 支雪茄（≤25g），原包 20 支裝記得預先開包拎走 1 支，否則超額須走紅色通道主動申報。" }
+          },
+          {
+            "@type": "Question",
+            "name": "去日本買清酒、梅酒同紅白酒返香港有冇 1 公升限制？",
+            "acceptedAnswer": { "@type": "Answer", "text": "無！香港只對酒精濃度超過 30% 嘅烈酒（例如威士忌 40%）設 1 公升免稅上限；清酒（約 15%）、梅酒及葡萄酒（≤30%）屬非應課稅酒類免稅無上限，但仍須遵守航空公司託運安全總量及防爆包裝規定。" }
+          },
+          {
+            "@type": "Question",
+            "name": "可唔可以在日本／韓國免稅店買加熱煙或電子煙帶返香港？",
+            "acceptedAnswer": { "@type": "Answer", "text": "絕對唔可以！香港全面禁止攜帶任何另類吸煙產品（加熱煙、電子煙機/彈/油）入境，就算未開封自用一樣違法，最高罰款 HK$50,000 及監禁 6 個月。" }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { --bg:#111015; --card:#1b1824; --line:rgba(196,181,253,0.22); --text:#f8fafc; --muted:#b8adc9; --emerald:#10b981; --amber:#f59e0b; --rose:#f43f5e; }
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; background:radial-gradient(circle at top right,#302042,var(--bg) 56%); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang HK","Noto Sans TC",sans-serif; overflow-x:hidden; }
+    .wrap { max-width:980px; margin:0 auto; padding:18px 14px 56px; }
+    .hero { padding:22px 20px; border-radius:18px; background:linear-gradient(135deg,rgba(244,63,94,0.16),rgba(27,24,36,0.96)); border:1px solid rgba(244,63,94,0.38); margin-bottom:16px; }
+    .badge { display:inline-block; padding:4px 10px; border-radius:999px; font-size:11px; font-weight:800; background:rgba(244,63,94,0.22); color:#fda4af; margin-bottom:8px; }
+    h1 { margin:0 0 8px; font-size:22px; line-height:1.34; }
+    .lead { margin:0 0 14px; font-size:13.5px; color:#e2dceb; line-height:1.62; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:8px; }
+    .btn { display:inline-block; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:800; text-decoration:none; border:1px solid var(--line); color:var(--text); background:#282237; cursor:pointer; }
+    .btn.primary { background:linear-gradient(135deg,#f43f5e,#e11d48); color:#fff; border:0; }
+    .btn.emerald { background:linear-gradient(135deg,#10b981,#059669); color:#021e14; border:0; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:15px; padding:16px; margin-bottom:14px; }
+    h2 { margin:0 0 10px; font-size:16.5px; }
+    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-bottom:10px; }
+    @media (max-width:640px) { .grid { grid-template-columns:1fr; } }
+    label { display:block; font-size:11px; color:var(--muted); margin-bottom:3px; font-weight:700; }
+    input[type="number"] { width:100%; padding:9px; border-radius:9px; border:1px solid var(--line); background:#111015; color:var(--text); font-size:13.5px; font-weight:700; }
+    .chk-row { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:10px; font-size:12.5px; }
+    .chk-row label { display:inline-flex; align-items:center; gap:6px; margin:0; color:#f1edf7; cursor:pointer; }
+    .out { padding:13px; border-radius:12px; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.45); font-size:13px; line-height:1.6; font-weight:600; }
+    .out.warn { background:rgba(245,158,11,0.14); border-color:rgba(245,158,11,0.52); }
+    .out.danger { background:rgba(244,63,94,0.16); border-color:rgba(244,63,94,0.56); }
+    .tbl-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:12.5px; min-width:560px; }
+    th, td { padding:9px 8px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; color:#e2dceb; }
+    th { color:#fda4af; background:rgba(244,63,94,0.08); }
+    .faq-item { border-top:1px solid var(--line); padding:10px 0; }
+    .faq-item:first-of-type { border-top:0; }
+    .faq-q { font-weight:800; font-size:13.5px; margin-bottom:4px; color:#f8fafc; }
+    .faq-a { font-size:12.5px; color:#e2dceb; line-height:1.58; margin:0; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <span class="badge">旅神 TripSnap Day 021 / 100 · 回港過關防罰款</span>
+      <h1>2026 香港入境免稅煙酒限額表（19支煙／1L烈酒）・日韓藥妝香水液體寄艙紅線</h1>
+      <p class="lead">臨飛香港過關最易中三大伏：① 以為一包 20 支煙免稅（實情只限 <b>19 支</b>！）；② 離境未滿 24 小時 0 免稅額；③ 帶咗 150ml 化妝水或加熱煙過關！用下面自檢器即判紅／綠通道。</p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://tripsnap-hk.snapsuite-labs.workers.dev?tab=dutyfree" target="_blank" rel="noopener">打開《旅神》Day 021 離線海關自檢卡 ↗</a>
+        <a class="btn emerald" href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener">旅神 TripSnap 主頁</a>
+        <a class="btn" href="https://buy.stripe.com/6oUeVd1YjcNe6eiaU6bbG00" target="_blank" rel="noopener">SheetSnap Pro 記帳 (US$29)</a>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>🛃 返港紅／綠通道免稅限額自檢器</h2>
+      <div class="grid">
+        <div><label for="hCigs">香煙 (支)</label><input id="hCigs" type="number" min="0" max="2000" value="19" /></div>
+        <div><label for="hSpirits">&gt;30% 烈酒 (公升 L)</label><input id="hSpirits" type="number" step="0.1" min="0" max="20" value="1.0" /></div>
+        <div><label for="hHrs">離境香港小時數</label><input id="hHrs" type="number" min="0" max="720" value="72" /></div>
+      </div>
+      <div class="chk-row">
+        <label><input type="checkbox" id="hAge" checked /> 年滿 18 歲</label>
+        <label><input type="checkbox" id="hVape" /> 帶有加熱煙／電子煙</label>
+      </div>
+      <div class="out" id="hOut"></div>
+    </section>
+
+    <section class="card">
+      <h2>📋 香港入境免稅煙酒＆航空液體紅線速查表</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>類別</th><th>限額／規定</th><th>防伏備註</th></tr></thead>
+          <tbody>
+            <tr><td>🚬 香煙</td><td>19 支（或 1 支雪茄 ≤25g）</td><td>原包 20 支裝記得開包拎走 1 支！</td></tr>
+            <tr><td>🥃 烈酒（&gt;30%）</td><td>1 公升</td><td>如威士忌／氈酒；須滿 18 歲＋離港滿 24h</td></tr>
+            <tr><td>🍶 清酒／葡萄酒／啤酒（≤30%）</td><td>免稅無上限</td><td>寄艙留意防爆包紮及航空限重</td></tr>
+            <tr><td>🚭 加熱煙／電子煙／CBD</td><td>全面禁帶入境</td><td>零容忍！最高罰 HK$50,000＋監禁 6 個月</td></tr>
+            <tr><td>🧴 手提液體／香水／凝膠</td><td>每件標示 ≤100ml（入 1L 袋）</td><td>睇樽身標示容量，唔係睇淨低幾多</td></tr>
+            <tr><td>💨 防曬／定型噴霧</td><td>單支 ≤500ml、每人總計 ≤2L</td><td>須蓋好防誤按蓋；&gt;70% 高度酒禁上機</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>❓ 常見問題（FAQ）</h2>
+      <div class="faq-item">
+        <div class="faq-q">返香港免稅香煙係 19 支定 20 支？</div>
+        <p class="faq-a">只限 19 支（須滿 18 歲＋離港滿 24 小時），超額須主動行紅色通道申報。</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">日本買清酒、梅酒計唔計 1L 烈酒限額？</div>
+        <p class="faq-a">唔計！酒精濃度 ≤30% 嘅清酒／紅白酒免稅無上限；只有 &gt;30% 烈酒先計 1L 上限。</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">轉機喺外國免稅店買香水／酒會唔會被沒收？</div>
+        <p class="faq-a">要叫店員放入 ICAO STEB 防篡改密封袋連收據且轉機切勿拆封；《旅神》Day 021 內建日／韓／台／泰要求密封袋大字卡。</p>
+      </div>
+    </section>
+  </main>
+  <script>
+    (function(){
+      var cEl = document.getElementById('hCigs');
+      var sEl = document.getElementById('hSpirits');
+      var hEl = document.getElementById('hHrs');
+      var aEl = document.getElementById('hAge');
+      var vEl = document.getElementById('hVape');
+      var out = document.getElementById('hOut');
+      function calc(){
+        var cigs = Math.max(0, Math.round(Number(cEl.value || 0)));
+        var sp = Math.max(0, Number(sEl.value || 0));
+        var hrs = Math.max(0, Number(hEl.value || 0));
+        if (vEl.checked) {
+          out.className = 'out danger';
+          out.textContent = '🚨 嚴禁入境！加熱煙／電子煙屬香港違禁品，最高罰款 HK$50,000 及監禁 6 個月，請即棄置。';
+          return;
+        }
+        var elig = aEl.checked && hrs >= 24;
+        var maxC = elig ? 19 : 0;
+        var maxS = elig ? 1.0 : 0;
+        var iss = [];
+        if (!aEl.checked) iss.push('未滿 18 歲無免稅煙酒額');
+        else if (hrs < 24) iss.push('離境未滿 24 小時無免稅額');
+        if (cigs > maxC) iss.push('香煙超額 ' + (cigs - maxC) + ' 支（上限 ' + maxC + '）');
+        if (sp > maxS) iss.push('烈酒(>30%)超額 ' + (sp - maxS).toFixed(2) + 'L（上限 ' + maxS + 'L）');
+        if (iss.length) {
+          out.className = 'out warn';
+          out.textContent = '🔴 須走【紅色通道】主動申報：' + iss.join('；') + '。';
+        } else {
+          out.className = 'out';
+          out.textContent = '🟢 符合免稅額，可走【綠色通道】！（清酒／紅白酒 ≤30% 免稅無上限）';
+        }
+      }
+      [cEl, sEl, hEl].forEach(function(e){ e.addEventListener('input', calc); });
+      [aEl, vEl].forEach(function(e){ e.addEventListener('change', calc); });
+      calc();
+    })();
+  </script>
+</body>
+</html>

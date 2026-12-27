@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 東京大阪首爾地鐵電梯出口速查表・拖 28 吋大喼／BB 車防樓梯地獄攻略｜旅神 TripSnap</title>
+  <meta name="description" content="香港人去東京、大阪、京都、首爾自由行拖大喼或推 BB 車必收藏：新宿新南改札、淺草 A2b、難波南海 3F、弘大 AREX 機場鐵路電梯出口對照表＋離線問站員日韓大字卡！" />
+  <link rel="canonical" href="https://holok1815-s-04.github.io/engineering-demos/tokyo-osaka-seoul-subway-elevator-exit-luggage-guide/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "東京大阪首爾地鐵電梯出口＆拖大喼防樓梯地獄速查器",
+        "applicationCategory": "TravelApplication",
+        "operatingSystem": "Web, iOS, Android",
+        "url": "https://holok1815-s-04.github.io/engineering-demos/tokyo-osaka-seoul-subway-elevator-exit-luggage-guide/",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "HKD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "拖大喼去淺草（往返成田／羽田機場）應該行邊個出口？",
+            "acceptedAnswer": { "@type": "Answer", "text": "都營淺草線淺草站建議優先行 A2b 出口電梯直達地面；A4 雷門附近多為樓梯，搬 28 吋大喼極吃力。" }
+          },
+          {
+            "@type": "Question",
+            "name": "首爾弘大入口落機場鐵路 AREX 點樣避開長樓梯？",
+            "acceptedAnswer": { "@type": "Answer", "text": "AREX 月台深入地底 B3–B5 層，落車即刻跟住「Elevator / EL」標誌（3、4、8 號出口旁設電梯），千祈唔好衝去普通長樓梯出口。" }
+          },
+          {
+            "@type": "Question",
+            "name": "東京新宿站拖喼應該用邊個出口？",
+            "acceptedAnswer": { "@type": "Answer", "text": "推薦 JR 新南改札（NEWoMan / Miraina Tower），全程平面連大電梯直通 Busta 新宿巴士總站及甲州街道，避開西口／東口舊地下樓梯陣。" }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { --bg:#0b1320; --card:#132033; --line:rgba(96,165,250,0.22); --text:#f8fafc; --muted:#9cb2cf; --sky:#38bdf8; --emerald:#10b981; --rose:#f43f5e; }
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; background:radial-gradient(circle at top left,#123052,var(--bg) 56%); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang HK","Noto Sans TC",sans-serif; overflow-x:hidden; }
+    .wrap { max-width:980px; margin:0 auto; padding:18px 14px 56px; }
+    .hero { padding:22px 20px; border-radius:18px; background:linear-gradient(135deg,rgba(56,189,248,0.16),rgba(19,32,51,0.96)); border:1px solid rgba(56,189,248,0.38); margin-bottom:16px; }
+    .badge { display:inline-block; padding:4px 10px; border-radius:999px; font-size:11px; font-weight:800; background:rgba(56,189,248,0.22); color:#7dd3fc; margin-bottom:8px; }
+    h1 { margin:0 0 8px; font-size:22px; line-height:1.34; }
+    .lead { margin:0 0 14px; font-size:13.5px; color:#d2dfef; line-height:1.62; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:8px; }
+    .btn { display:inline-block; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:800; text-decoration:none; border:1px solid var(--line); color:var(--text); background:#1c2e48; cursor:pointer; }
+    .btn.primary { background:linear-gradient(135deg,#38bdf8,#0284c7); color:#041a26; border:0; }
+    .btn.emerald { background:linear-gradient(135deg,#10b981,#059669); color:#021e14; border:0; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:15px; padding:16px; margin-bottom:14px; }
+    h2 { margin:0 0 10px; font-size:16.5px; }
+    .flt-row { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+    .flt-btn { padding:7px 12px; border-radius:999px; border:1px solid var(--line); background:#0b1320; color:#cbd5e1; font-size:12px; font-weight:800; cursor:pointer; }
+    .flt-btn.active { background:#38bdf8; color:#041a26; border-color:#38bdf8; }
+    input[type="search"] { width:100%; padding:9px 11px; border-radius:9px; border:1px solid var(--line); background:#0b1320; color:var(--text); font-size:13px; margin-bottom:10px; }
+    .tbl-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:12.5px; min-width:560px; }
+    th, td { padding:9px 8px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; color:#d2dfef; }
+    th { color:#7dd3fc; background:rgba(56,189,248,0.08); }
+    th:nth-child(1), td:nth-child(1), th:nth-child(2), td:nth-child(2) { white-space:nowrap; }
+    .faq-item { border-top:1px solid var(--line); padding:10px 0; }
+    .faq-item:first-of-type { border-top:0; }
+    .faq-q { font-weight:800; font-size:13.5px; margin-bottom:4px; color:#f8fafc; }
+    .faq-a { font-size:12.5px; color:#d2dfef; line-height:1.58; margin:0; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <span class="badge">旅神 TripSnap Day 022 / 100 · 拖大喼／BB 車救星</span>
+      <h1>2026 東京大阪首爾地鐵電梯出口速查表・拖 28 吋大喼防樓梯地獄</h1>
+      <p class="lead">去旅行最崩潰唔係行錯路，係拖住 28 吋滿載戰利品嘅大喼撞正三層無電梯樓梯！預先收藏 <b>18 大熱門樞紐站</b> 推薦電梯出口（實際仍以車站現場 🛗 無障礙標誌為準），仲有離線日韓問站員大字卡。</p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://tripsnap-hk.snapsuite-labs.workers.dev?tab=elevator" target="_blank" rel="noopener">打開《旅神》Day 022 離線電梯速查 ↗</a>
+        <a class="btn emerald" href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener">旅神 TripSnap 主頁</a>
+        <a class="btn" href="https://buy.stripe.com/6oUeVd1YjcNe6eiaU6bbG00" target="_blank" rel="noopener">SheetSnap Pro 記帳 (US$29)</a>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>🛗 18 大熱門樞紐站電梯出口篩選表</h2>
+      <div class="flt-row" id="cityRow">
+        <button type="button" class="flt-btn active" data-c="ALL">全部 (18)</button>
+        <button type="button" class="flt-btn" data-c="TYO">🗼 東京 (6)</button>
+        <button type="button" class="flt-btn" data-c="OSA">🐙 阪京 (6)</button>
+        <button type="button" class="flt-btn" data-c="SEL">🍖 首爾 (6)</button>
+      </div>
+      <input id="stSearch" type="search" placeholder="輸入車站或出口關鍵字（如：新宿 / A2b / 難波 / 弘大）" />
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>城市</th><th>車站</th><th>推薦電梯出口</th><th>避雷提醒</th></tr></thead>
+          <tbody id="stBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>❓ 常見問題（FAQ）</h2>
+      <div class="faq-item">
+        <div class="faq-q">拖大喼去淺草（直達成田／羽田機場）行邊個出口？</div>
+        <p class="faq-a">都營淺草線務必行 <b>A2b 出口電梯</b>直上地面，避開 A4 雷門側多樓梯出口。</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">首爾弘大入口轉機場鐵路 AREX 點避樓梯？</div>
+        <p class="faq-a">AREX 月台位於地下 B3–B5 層，認住 3／4／8 號出口旁 <b>Elevator</b> 標誌直落月台。</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">遇到站內臨時施工無電梯點算？</div>
+        <p class="faq-a">打開《旅神》Day 022 放大日／韓語大字卡問站員「邊個出口有電梯／點開寬閘機」，3 秒即解決！</p>
+      </div>
+    </section>
+  </main>
+  <script>
+    (function(){
+      var DATA = [
+        ['TYO','東京','新宿站','JR 新南改札（NEWoMan / Miraina Tower）','避開西口／東口舊地下樓梯陣'],
+        ['TYO','東京','澀谷站','JR 新南／宮益坂口；地鐵 B1–B2 連商場','避開八公口舊地下樓梯'],
+        ['TYO','東京','上野站','京成正面口／JR 中央／Metro 5a–5b 旁電梯','避開舊式樓梯小出口'],
+        ['TYO','東京','東京站','丸之內中央口／八重洲中央口大電梯','京葉線極遠預留 15–20 分鐘'],
+        ['TYO','東京','池袋站','JR 東口／南口大電梯','避開 35 號等舊地下樓梯口'],
+        ['TYO','東京','淺草站','都營淺草線 A2b 大電梯','避開 A4 雷門側純樓梯'],
+        ['OSA','阪京','難波站','南海 3F 北改札；Metro B11/B16/B25','避開 14/15 號純樓梯口'],
+        ['OSA','阪京','梅田／大阪站','JR 中央口／御堂筋口＋商場電梯','勿盲衝地下迷宮舊通道'],
+        ['OSA','阪京','心齋橋站','御堂筋線北改札（2 號／大丸連通）','避開商店街無電梯舊口'],
+        ['OSA','阪京','天王寺站','JR 中央口／Mio 或 Harukas 電梯','避開地下舊窄樓梯'],
+        ['OSA','阪京','京都站','烏丸中央口／八條口寬敞電梯','避開東側舊地下階梯'],
+        ['OSA','阪京','三宮站','JR 中央口／Mint Kobe 電梯通道','跨線建議經地面過馬路'],
+        ['SEL','首爾','弘大入口','AREX 電梯（3/4/8 號出口旁）','勿拖 28 吋喼行長樓梯'],
+        ['SEL','首爾','明洞站','1 號／7 號出口旁電梯','避開 5/6/8 號窄樓梯口'],
+        ['SEL','首爾','首爾站','AREX/KTX 15 號出口旁大電梯','跨線轉乘預留 15 分鐘'],
+        ['SEL','首爾','DDP 東大門','1 號出口（DDP 方向）電梯','先搵 🛗 再轉 2/4/5 號線'],
+        ['SEL','首爾','乙支路入口','5/6 號出口旁樂天百貨電梯','常比明洞站更平坦'],
+        ['SEL','首爾','江南站','10/11 號出口旁電梯通道','避開 18:00–19:30 高峰']
+      ];
+      var city = 'ALL';
+      var body = document.getElementById('stBody');
+      var inp = document.getElementById('stSearch');
+      function render(){
+        var q = (inp.value || '').trim().toLowerCase();
+        body.innerHTML = '';
+        DATA.filter(function(r){
+          return (city === 'ALL' || r[0] === city) && (!q || r.join(' ').toLowerCase().indexOf(q) !== -1);
+        }).forEach(function(r){
+          var tr = document.createElement('tr');
+          [r[1], r[2], r[3], r[4]].forEach(function(txt){
+            var td = document.createElement('td'); td.textContent = txt; tr.appendChild(td);
+          });
+          body.appendChild(tr);
+        });
+      }
+      document.querySelectorAll('#cityRow .flt-btn').forEach(function(b){
+        b.addEventListener('click', function(){
+          city = b.getAttribute('data-c');
+          document.querySelectorAll('#cityRow .flt-btn').forEach(function(x){ x.classList.toggle('active', x === b); });
+          render();
+        });
+      });
+      inp.addEventListener('input', render);
+      render();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 香港機場深夜交通攻略：機快尾班 00:48、N/NA 通宵巴時間表、紅綠的士 AA 秒算｜旅神 TripSnap</title>
+  <meta name="description" content="紅眼機返香港唔知坐機快、N 線／NA 線通宵巴定夾的士抵？一表睇清 2026 機場快線尾班車（00:48／00:43 截閘）及團體票、8 大區通宵巴收費班次、運輸署紅綠的士行李 HK$6 附加費及每人 AA 計算機！" />
+  <link rel="canonical" href="https://holok1815-s-04.github.io/engineering-demos/hong-kong-airport-overnight-bus-express-taxi-aa-guide/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "香港機場深夜返港交通急救：N/NA 通宵巴、機快團體票與的士 AA 計算機",
+        "applicationCategory": "TravelApplication",
+        "operatingSystem": "Web, iOS, Android",
+        "url": "https://holok1815-s-04.github.io/engineering-demos/hong-kong-airport-overnight-bus-express-taxi-aa-guide/",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "HKD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "機場快線尾班車幾點開？幾點截止入閘？",
+            "acceptedAnswer": { "@type": "Answer", "text": "港鐵官方機場快線由機場站開往青衣、九龍及香港站嘅尾班車為 00:48，而入閘閘機於開車前 5 分鐘（即 00:43）截止入閘，攞齊行李務必預留時間。" }
+          },
+          {
+            "@type": "Question",
+            "name": "2 至 4 人坐機場快線有咩官方平價飛？",
+            "acceptedAnswer": { "@type": "Answer", "text": "機場站往九龍站團體票：2 人 HK$150（$75/位）、3 人 HK$210（$70/位）、4 人 HK$250（$62.5/位）；往青衣站：2 人 HK$100（$50/位）、3 人 HK$140（$46.7/位）、4 人 HK$170（$42.5/位）。香港站成人八達通單程為 HK$120。" }
+          },
+          {
+            "@type": "Question",
+            "name": "香港機場搭的士放尾箱行李點收費？屯門元朗要唔要隧道費？",
+            "acceptedAnswer": { "@type": "Answer", "text": "根據運輸署收費表，放尾箱每件行李收 HK$6（手提輕便行李免費）；紅的起錶 HK$29，綠的 HK$25.5。往屯門／元朗經屯門赤鱲角隧道免費；過海往港島參考回程隧道費合共 HK$50。" }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { --bg:#07131d; --card:#0d2030; --line:rgba(56,189,248,0.22); --text:#f0f9ff; --muted:#93c5fd; --cyan:#38bdf8; --emerald:#10b981; --amber:#f59e0b; --rose:#f43f5e; }
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; background:radial-gradient(circle at top right,#0f354e,var(--bg) 56%); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang HK","Noto Sans TC",sans-serif; overflow-x:hidden; }
+    .wrap { max-width:980px; margin:0 auto; padding:18px 14px 56px; }
+    .hero { padding:22px 20px; border-radius:18px; background:linear-gradient(135deg,rgba(14,165,233,0.18),rgba(13,32,48,0.96)); border:1px solid rgba(56,189,248,0.4); margin-bottom:16px; }
+    .badge { display:inline-block; padding:4px 10px; border-radius:999px; font-size:11px; font-weight:800; background:rgba(56,189,248,0.2); color:#bae6fd; margin-bottom:8px; }
+    h1 { margin:0 0 8px; font-size:22px; line-height:1.36; text-wrap:balance; }
+    .nw { white-space:nowrap; }
+    .lead { margin:0 0 14px; font-size:13.5px; color:#dbeafe; line-height:1.62; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:8px; }
+    .btn { display:inline-block; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:800; text-decoration:none; border:1px solid var(--line); color:var(--text); background:#133048; cursor:pointer; }
+    .btn.primary { background:linear-gradient(135deg,#38bdf8,#0284c7); color:#021826; border:0; }
+    .btn.emerald { background:linear-gradient(135deg,#10b981,#059669); color:#021e14; border:0; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:15px; padding:16px; margin-bottom:14px; }
+    h2 { margin:0 0 10px; font-size:16.5px; }
+    .grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-bottom:10px; align-items:end; }
+    @media (max-width:680px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (max-width:360px) { .grid { grid-template-columns:1fr; } }
+    label { display:block; font-size:11px; color:var(--muted); margin-bottom:3px; font-weight:700; }
+    input, select { width:100%; padding:9px; border-radius:9px; border:1px solid var(--line); background:#07131d; color:var(--text); font-size:13.5px; font-weight:700; }
+    .out { padding:13px; border-radius:12px; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.45); font-size:13px; line-height:1.6; font-weight:600; }
+    .out.closed { background:rgba(244,63,94,0.16); border-color:rgba(244,63,94,0.56); }
+    .out.tight { background:rgba(245,158,11,0.16); border-color:rgba(245,158,11,0.52); }
+    .tbl-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:12.4px; min-width:640px; }
+    th, td { padding:9px 8px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; color:#e0f2fe; }
+    th { color:#7dd3fc; background:rgba(56,189,248,0.09); }
+    th:nth-child(1), td:nth-child(1) { white-space:nowrap; }
+    .faq-item { border-top:1px solid var(--line); padding:10px 0; }
+    .faq-item:first-of-type { border-top:0; }
+    .faq-q { font-weight:800; font-size:13.5px; margin-bottom:4px; color:#f0f9ff; }
+    .faq-a { font-size:12.5px; color:#dbeafe; line-height:1.58; margin:0; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <span class="badge">旅神 TripSnap Day 025 / 100 · 25/100 里程碑</span>
+      <h1><span class="nw">2026 香港機場</span> <span class="nw">深夜交通攻略</span>：<span class="nw">機快尾班 00:48</span>・<span class="nw">N/NA 通宵巴</span>・<span class="nw">的士 AA 秒算</span></h1>
+      <p class="lead">紅眼機返到 HKG 唔知仲趕唔趕得切機快？定係 3 至 4 個朋友夾紅綠的士仲抵過等通宵巴？即用下面 <b>深夜返港交通 AA 計算機</b> 秒睇每人真實成本。</p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://tripsnap-hk.snapsuite-labs.workers.dev?tab=hkgreturn" target="_blank" rel="noopener">打開《旅神》Day 025 離線深夜急救卡 ↗</a>
+        <a class="btn emerald" href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener">旅神 TripSnap 主頁</a>
+        <a class="btn" href="https://buy.stripe.com/6oUeVd1YjcNe6eiaU6bbG00" target="_blank" rel="noopener">SheetSnap Pro 記帳 (US$29)</a>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>🧮 HKG 深夜返港交通 AA 計算機</h2>
+      <div class="grid">
+        <div>
+          <label for="zSel">返港目的地</label>
+          <select id="zSel">
+            <option value="TST">尖沙咀／旺角</option>
+            <option value="HKI">中環／銅鑼灣</option>
+            <option value="HH">紅磡／黃埔</option>
+            <option value="TKO">觀塘／將軍澳</option>
+            <option value="TW">荃灣／青衣</option>
+            <option value="TM">屯門</option>
+            <option value="YL">元朗／天水圍</option>
+            <option value="ST">沙田／大圍</option>
+          </select>
+        </div>
+        <div>
+          <label for="tInp">預計抵站／落機時間</label>
+          <input id="tInp" type="text" value="00:30" placeholder="00:30" />
+        </div>
+        <div>
+          <label for="pSel">同行人數</label>
+          <select id="pSel">
+            <option value="1">1 人</option>
+            <option value="2" selected>2 人</option>
+            <option value="3">3 人</option>
+            <option value="4">4 人</option>
+          </select>
+        </div>
+        <div>
+          <label for="bInp">尾箱行李件數 ($6/件)</label>
+          <input id="bInp" type="number" min="0" max="10" value="2" />
+        </div>
+      </div>
+      <div id="hOut" class="out"></div>
+    </section>
+
+    <section class="card">
+      <h2>🚌 8 大區 N／NA 通宵巴・機快團體票・的士總表</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>地區</th>
+              <th>通宵巴（成人八達通）</th>
+              <th>機快（尾班 00:48）</th>
+              <th>機場的士參考（不含行李）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>尖沙咀／旺角</td><td>N21（$23.8，每 20 分）／NA21（$39.3）</td><td>九龍站 $105（2-4人 $150/$210/$250）</td><td>紅的約 HK$265–290</td></tr>
+            <tr><td>中環／銅鑼灣</td><td>N11（$32.1，01:50–04:50 每小時）</td><td>香港站八達通 $120（QR $130）</td><td>紅的約 HK$335–360（含參考過海費）</td></tr>
+            <tr><td>紅磡／黃埔</td><td>N23（$23.8）／NA20（$39.3 約 00:35）</td><td>九龍站 $105（支援團體票）</td><td>紅的約 HK$270–305（估算）</td></tr>
+            <tr><td>觀塘／將軍澳</td><td>N29（$24.8）／NA29（$54.4）</td><td>九龍站 $105（支援團體票）</td><td>紅的約 HK$390–450</td></tr>
+            <tr><td>荃灣／青衣</td><td>N31（$22.3，00:30–05:00 每 30 分）</td><td>青衣站 $73（2-4人 $100/$140/$170）</td><td>紅／綠的約 HK$180–230</td></tr>
+            <tr><td>屯門</td><td>N30（$29.0，深夜有限班次）</td><td>無直達</td><td>綠／紅的約 HK$260–330（屯赤免費）</td></tr>
+            <tr><td>元朗／天水圍</td><td>N30（$29.0，深夜有限班次）</td><td>無直達</td><td>綠／紅的約 HK$280–360（屯赤免費）</td></tr>
+            <tr><td>沙田／大圍</td><td>N42（$27.9，東涌 00:20 開極少班）</td><td>青衣站 $73（支援團體票）</td><td>綠的約 HK$340–400（估算）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:11.5px;color:var(--muted);margin:8px 0 0;">資料參考港鐵、運輸署、城巴及龍運公開收費（2026-12 核對）；深夜實際發車時間請配合 HKeMobility 實時到站查詢。的士尾箱行李 HK$6／件，上車前可於機場的士站領取「乘客紀錄卡」。</p>
+    </section>
+
+    <section class="card">
+      <h2>❓ 常見問題（FAQ）</h2>
+      <div class="faq-item">
+        <div class="faq-q">機場快線尾班車幾點開？幾點截止入閘？</div>
+        <p class="faq-a">由機場站開往青衣、九龍及香港站嘅尾班車為 <b>00:48</b>，而入閘機於開車前 5 分鐘（<b>00:43</b>）停止入閘。</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">2 至 4 人坐機場快線點買最抵？</div>
+        <p class="faq-a">九龍站團體票：2 人 HK$150（$75/位）、3 人 HK$210（$70/位）、4 人 HK$250（$62.5/位）；青衣站：2 人 HK$100、3 人 HK$140、4 人 HK$170。香港站則用成人八達通 HK$120。</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">機場的士行李費同屯赤隧道點計？</div>
+        <p class="faq-a">運輸署法定收費：尾箱每件行李 HK$6（手提免費）；紅的起錶 HK$29，綠的 HK$25.5。往屯門／元朗行屯赤隧道免費；過海往港島參考回程隧道費合共 HK$50。</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const Z = {
+      TST: { st: '九龍站', exS: 105, exG: { 1: 105, 2: 150, 3: 210, 4: 250 }, b: 'N21', bf: 23.8, tx: 275 },
+      HKI: { st: '香港站', exS: 120, exG: null, b: 'N11', bf: 32.1, tx: 345 },
+      HH: { st: '九龍站', exS: 105, exG: { 1: 105, 2: 150, 3: 210, 4: 250 }, b: 'N23', bf: 23.8, tx: 285 },
+      TKO: { st: '九龍站', exS: 105, exG: { 1: 105, 2: 150, 3: 210, 4: 250 }, b: 'N29', bf: 24.8, tx: 420 },
+      TW: { st: '青衣站', exS: 73, exG: { 1: 73, 2: 100, 3: 140, 4: 170 }, b: 'N31', bf: 22.3, tx: 205 },
+      TM: { st: null, exS: null, exG: null, b: 'N30', bf: 29.0, tx: 295 },
+      YL: { st: null, exS: null, exG: null, b: 'N30', bf: 29.0, tx: 320 },
+      ST: { st: '青衣站', exS: 73, exG: { 1: 73, 2: 100, 3: 140, 4: 170 }, b: 'N42', bf: 27.9, tx: 370 }
+    };
+    function parseT(s) {
+      const m = String(s || '').trim().match(/^(\d{1,2}):(\d{2})$/);
+      if (!m) return null;
+      const h = Number(m[1]), mn = Number(m[2]);
+      return (h >= 0 && h <= 23 && mn >= 0 && mn <= 59) ? h * 60 + mn : null;
+    }
+    function calc() {
+      const z = Z[document.getElementById('zSel').value] || Z.TST;
+      const mins = parseT(document.getElementById('tInp').value);
+      const pax = Math.max(1, Math.min(4, Number(document.getElementById('pSel').value) || 2));
+      const bags = Math.max(0, Math.min(10, Math.round(Number(document.getElementById('bInp').value) || 0)));
+      const txEach = Math.round(((z.tx + bags * 6) / pax) * 10) / 10;
+      const exTot = z.st ? (z.exG && z.exG[pax] ? z.exG[pax] : z.exS * pax) : null;
+      const exEach = exTot !== null ? Math.round((exTot / pax) * 10) / 10 : null;
+      let cls = '', head = '🟢 機快尾班 00:48（00:43 截閘）未過';
+      if (mins !== null && mins >= 44 && mins <= 299) {
+        cls = 'closed'; head = '🔴 機快已收車（00:48 尾班已過），改坐通宵巴或的士';
+      } else if (mins !== null && mins >= 36 && mins <= 43) {
+        cls = 'tight'; head = '🟡 機快最後衝刺！（00:43 截閘，只剩 ' + (43 - mins) + ' 分鐘）';
+      }
+      const out = document.getElementById('hOut');
+      out.className = 'out' + (cls ? ' ' + cls : '');
+      out.textContent = head + ' ｜ 🚌 ' + z.b + '：HK$' + z.bf + '/位 ｜ 🚄 機快：' + (exEach !== null ? 'HK$' + exEach + '/位' : '無直達') + ' ｜ 🚖 的士 AA：約 HK$' + txEach + '/位（含尾箱 $' + (bags * 6) + '）';
+    }
+    ['zSel', 'pSel'].forEach((id) => document.getElementById(id).addEventListener('change', calc));
+    ['tInp', 'bInp'].forEach((id) => document.getElementById(id).addEventListener('input', calc));
+    calc();
+  </script>
+</body>
+</html>

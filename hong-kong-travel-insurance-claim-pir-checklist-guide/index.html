@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 香港旅遊保險索償攻略：24h 報警、行李延誤 PIR、航班延誤文件清單與 30 日限期倒數｜旅神 TripSnap</title>
+  <meta name="description" content="去旅行遇到行李延誤、遺失被盜、航班延誤或海外睇醫生點索償先唔會拒賠？一表睇清香港旅遊保 24 小時報警死線、機場 PIR 報告、常見 21–30 日遞交限期及回港 90 日覆診文件清單，附互動限期計算機！" />
+  <link rel="canonical" href="https://holok1815-s-04.github.io/engineering-demos/hong-kong-travel-insurance-claim-pir-checklist-guide/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "香港旅遊保險索償急救包：24h 報警、PIR 文件清單與 21/30 日限期計算機",
+        "applicationCategory": "TravelApplication",
+        "operatingSystem": "Web, iOS, Android",
+        "url": "https://holok1815-s-04.github.io/engineering-demos/hong-kong-travel-insurance-claim-pir-checklist-guide/",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "HKD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "去旅行被偷嘢或遺失財物，幾耐內一定要報警？",
+            "acceptedAnswer": { "@type": "Answer", "text": "香港大部分旅遊保險均要求於事發後 24 小時內向當地警局報案並取得正式報案紙（Police Report）。欠缺 24 小時報案紀錄係最常見被拒賠原因之一。" }
+          },
+          {
+            "@type": "Question",
+            "name": "行李延誤或託運損壞一定要攞咩報告？",
+            "acceptedAnswer": { "@type": "Answer", "text": "必須喺離開機場行李認領處前，即場向航空公司櫃位索取 Property Irregularity Report（PIR 報失／延誤報告），連同寄艙行李牌、登機證及緊急必需品正本收據。" }
+          },
+          {
+            "@type": "Question",
+            "name": "香港旅遊保遞交索償期限係幾多日？回港覆診又包幾耐？",
+            "acceptedAnswer": { "@type": "Answer", "text": "香港大部分保單要求於事故或返港後 21 至 30 日內（常見為 30 日）遞交正式索償表格及證明文件；同一傷病嘅回港後門診覆診，常見保障期為返港後 90 日內，期間切勿丟棄正本收據。" }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { --bg:#160b10; --card:#23131b; --line:rgba(244,63,94,0.24); --text:#fff1f2; --muted:#fda4af; --rose:#fb7185; --emerald:#10b981; --amber:#f59e0b; }
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; background:radial-gradient(circle at top left,#3a1524,var(--bg) 56%); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang HK","Noto Sans TC",sans-serif; overflow-x:hidden; }
+    .wrap { max-width:980px; margin:0 auto; padding:18px 14px 56px; }
+    .hero { padding:22px 20px; border-radius:18px; background:linear-gradient(135deg,rgba(244,63,94,0.18),rgba(35,19,27,0.96)); border:1px solid rgba(251,113,133,0.42); margin-bottom:16px; }
+    .badge { display:inline-block; padding:4px 10px; border-radius:999px; font-size:11px; font-weight:800; background:rgba(244,63,94,0.22); color:#fecdd3; margin-bottom:8px; }
+    h1 { margin:0 0 8px; font-size:22px; line-height:1.36; text-wrap:balance; }
+    .nw { white-space:nowrap; }
+    .lead { margin:0 0 14px; font-size:13.5px; color:#ffe4e6; line-height:1.62; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:8px; }
+    .btn { display:inline-block; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:800; text-decoration:none; border:1px solid var(--line); color:var(--text); background:#381c29; cursor:pointer; }
+    .btn.primary { background:linear-gradient(135deg,#fb7185,#e11d48); color:#fff; border:0; }
+    .btn.emerald { background:linear-gradient(135deg,#10b981,#059669); color:#021e14; border:0; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:15px; padding:16px; margin-bottom:14px; }
+    h2 { margin:0 0 10px; font-size:16.5px; }
+    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-bottom:10px; align-items:end; }
+    @media (max-width:640px) { .grid { grid-template-columns:1fr; } }
+    label { display:block; font-size:11px; color:var(--muted); margin-bottom:3px; font-weight:700; }
+    input, select { width:100%; padding:9px; border-radius:9px; border:1px solid var(--line); background:#160b10; color:var(--text); font-size:13.5px; font-weight:700; color-scheme:dark; }
+    .out { padding:13px; border-radius:12px; background:rgba(16,185,129,0.14); border:1px solid rgba(16,185,129,0.48); font-size:13px; line-height:1.6; font-weight:600; }
+    .out.warn { background:rgba(245,158,11,0.16); border-color:rgba(245,158,11,0.52); }
+    .out.expired { background:rgba(244,63,94,0.2); border-color:rgba(244,63,94,0.6); }
+    .tbl-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:12.4px; min-width:620px; }
+    th, td { padding:9px 8px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; color:#ffe4e6; }
+    th { color:#fecdd3; background:rgba(244,63,94,0.12); }
+    th:nth-child(1), td:nth-child(1) { white-space:nowrap; }
+    .faq-item { border-top:1px solid var(--line); padding:10px 0; }
+    .faq-item:first-of-type { border-top:0; }
+    .faq-q { font-weight:800; font-size:13.5px; margin-bottom:4px; color:#fff1f2; }
+    .faq-a { font-size:12.5px; color:#ffe4e6; line-height:1.58; margin:0; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <span class="badge">旅神 TripSnap Day 026 / 100 · 索償防拒賠</span>
+      <h1><span class="nw">2026 香港旅遊保險</span> <span class="nw">索償攻略</span>：<span class="nw">24h 報警・PIR</span>・<span class="nw">30 日限期倒數</span></h1>
+      <p class="lead">遇上行李延誤、遺失被盜、航班延誤或海外入院，漏咗一張報告就可能成筆拒賠！即用下面 <b>索償限期計算機</b> 計清你嘅最後遞交死線同回港覆診期。</p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://tripsnap-hk.snapsuite-labs.workers.dev?tab=claim" target="_blank" rel="noopener">打開《旅神》Day 026 離線索償清單 ↗</a>
+        <a class="btn emerald" href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener">旅神 TripSnap 主頁</a>
+        <a class="btn" href="https://buy.stripe.com/6oUeVd1YjcNe6eiaU6bbG00" target="_blank" rel="noopener">SheetSnap Pro 記帳 (US$29)</a>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>⏱️ 旅遊保遞交限期＆回港覆診倒數機</h2>
+      <div class="grid">
+        <div>
+          <label for="cSc">索償類型</label>
+          <select id="cSc">
+            <option value="bag_delay">🧳 行李延誤（PIR）</option>
+            <option value="bag_loss">🚨 遺失／被盜（24h 報警）</option>
+            <option value="flight_delay">✈️ 航班延誤證明</option>
+            <option value="medical">🏥 醫療／回港 90 日覆診</option>
+          </select>
+        </div>
+        <div>
+          <label for="cRet">返港日期</label>
+          <input id="cRet" type="date" value="2026-12-30" />
+        </div>
+        <div>
+          <label for="cDays">保單遞交限期</label>
+          <select id="cDays">
+            <option value="30" selected>返港後 30 日（常見）</option>
+            <option value="21">返港後 21 日（較嚴）</option>
+          </select>
+        </div>
+      </div>
+      <div id="cOut" class="out"></div>
+    </section>
+
+    <section class="card">
+      <h2>📋 4 大常見索償必齊文件＆防拒賠紅線</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>索償項目</th>
+              <th>即場關鍵動作</th>
+              <th>必交核心文件</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>行李延誤</td><td>離開行李大堂前必須攞 <b>PIR</b></td><td>PIR 報告、行李牌、登機證、送達證明、合理必需品正本收據</td></tr>
+            <tr><td>遺失／被盜</td><td>事發後 <b>24 小時內</b>當地報警</td><td>警局報案紙（Police Report）、PIR（如託運）、購買單據／維修報價</td></tr>
+            <tr><td>航班延誤</td><td>取列明<b>原因＋實際時數</b>證明</td><td>航空公司書面延誤信、登機證、改班電郵／SMS、額外食宿正本收據</td></tr>
+            <tr><td>海外醫療</td><td>住院先打 <b>24h 緊急支援熱線</b></td><td>醫生診斷書、逐項收費正本收據、轉介信及回港 90 日內覆診單據</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:11.5px;color:var(--muted);margin:8px 0 0;">提示：不同保單對延誤啟動時數（常見 5–6 小時，部分 8 小時）及遞交限期（21–30 日）略有不同，請以實際保單條款為準；正本單據建議保留至少 90 日。</p>
+    </section>
+
+    <section class="card">
+      <h2>❓ 常見問題（FAQ）</h2>
+      <div class="faq-item">
+        <div class="faq-q">去旅行被偷嘢或遺失財物，幾耐內一定要報警？</div>
+        <p class="faq-a">大部分香港旅遊保均要求於事發後 <b>24 小時內</b>向當地警局報案並取報案紙，否則極可能被拒賠。</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">行李延誤或寄失一定要攞咩報告？</div>
+        <p class="faq-a">必須於離開行李認領區前向航空公司索取 <b>PIR（Property Irregularity Report）</b>，切勿只口頭通知地勤。</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">回港後幾耐內要遞交索償？覆診又包幾耐？</div>
+        <p class="faq-a">常見限期為事故或返港後 <b>21 至 30 日內</b>遞交申請；海外同一傷病回港覆診一般可獲 <b>90 日內</b>保障，請妥善保留全部收據正本。</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const SC_RULE = {
+      bag_delay: { name: '行李延誤', key: '離閘前必攞 PIR 報告！', fup: 0 },
+      bag_loss: { name: '遺失／被盜', key: '24 小時內必取當地報案紙！', fup: 0 },
+      flight_delay: { name: '航班延誤', key: '必取列明原因及實際時數之書面證明！', fup: 0 },
+      medical: { name: '海外醫療', key: '必留醫生診斷書及逐項收費正本！', fup: 90 }
+    };
+    function fmt(dt) {
+      return dt.getUTCFullYear() + '-' + String(dt.getUTCMonth() + 1).padStart(2, '0') + '-' + String(dt.getUTCDate()).padStart(2, '0');
+    }
+    function calc() {
+      const sc = SC_RULE[document.getElementById('cSc').value] || SC_RULE.bag_delay;
+      const v = document.getElementById('cRet').value;
+      const days = Number(document.getElementById('cDays').value) === 21 ? 21 : 30;
+      const out = document.getElementById('cOut');
+      const m = String(v || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) { out.className = 'out'; out.textContent = '請選擇返港日期計算限期。'; return; }
+      const ret = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+      const now = new Date();
+      const today = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+      const dl = new Date(ret.getTime() + days * 86400000);
+      const left = Math.round((dl.getTime() - today.getTime()) / 86400000);
+      let cls = '', head = '🟢 剩餘 ' + left + ' 日（截止 ' + fmt(dl) + '）';
+      if (left < 0) { cls = 'expired'; head = '🔴 已過常見限期 ' + Math.abs(left) + ' 日！（截止 ' + fmt(dl) + '）'; }
+      else if (left <= 7) { cls = 'warn'; head = '🟡 即將到期！剩 ' + left + ' 日（截止 ' + fmt(dl) + '）'; }
+      const fup = sc.fup ? ' ｜ 90 日覆診期至 ' + fmt(new Date(ret.getTime() + sc.fup * 86400000)) : '';
+      out.className = 'out' + (cls ? ' ' + cls : '');
+      out.textContent = sc.name + '｜' + head + fup + ' ｜ ' + sc.key;
+    }
+    ['cSc', 'cRet', 'cDays'].forEach((id) => document.getElementById(id).addEventListener('change', calc));
+    calc();
+  </script>
+</body>
+</html>

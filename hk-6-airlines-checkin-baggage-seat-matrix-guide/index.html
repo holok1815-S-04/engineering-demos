@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 港人常用 6 大航空攻略：國泰 CX・快運 UO・ANA・JAL・大韓・星宇預辦登機、行李限額及免費揀位表｜旅神 TripSnap</title>
+  <meta name="description" content="去日韓台泰搭國泰、快運、ANA、JAL、大韓定星宇？一表睇清 6 大航空官方預辦登機開放及截止時間、手提 7kg vs 10kg 紅線、寄艙重量尺寸上限及免費揀位規則，附開放時間計算機！" />
+  <link rel="canonical" href="https://holok1815-s-04.github.io/engineering-demos/hk-6-airlines-checkin-baggage-seat-matrix-guide/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "港人常用 6 大航空預辦登機時間計算機＆行李揀位總表（CX/UO/NH/JL/KE/JX）",
+        "applicationCategory": "TravelApplication",
+        "operatingSystem": "Web, iOS, Android",
+        "url": "https://holok1815-s-04.github.io/engineering-demos/hk-6-airlines-checkin-baggage-seat-matrix-guide/",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "HKD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "國泰 CX 同香港快運 UO 幾時開放預辦登機？",
+            "acceptedAnswer": { "@type": "Answer", "text": "國泰一般乘客於起飛前 24 小時開放（國泰會員連結會員號碼可提前至 48 小時），起飛前 60 分鐘截止；香港快運於起飛前 48 小時開放，起飛前 75 分鐘截止（個別細機場不設網辦）。" }
+          },
+          {
+            "@type": "Question",
+            "name": "香港快運 Ultra Lite 可唔可以帶 20 吋登機喼上機？",
+            "acceptedAnswer": { "@type": "Answer", "text": "唔可以！Ultra Lite 同 Essential 票種只包 1 件可放前座下方嘅隨身物（40×30×20 cm），Max 票種先包埋機艙頂行李架登機喼（56×36×23 cm），而總重量上限一律係 7 kg。" }
+          },
+          {
+            "@type": "Question",
+            "name": "邊間航空經濟艙手提有 10 kg？寄艙尺寸又邊間最闊鬆？",
+            "acceptedAnswer": { "@type": "Answer", "text": "ANA、JAL 同大韓航空經濟艙手提均為 10 kg（國泰、快運、星宇為 7 kg）。寄艙方面，JAL 經濟艙每件三邊和上限達 203 cm（一般航空為 158 cm），惟單件重量均以 23 kg 為常見上限。" }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { --bg:#0b1021; --card:#131c36; --line:rgba(99,102,241,0.28); --text:#eef2ff; --muted:#a5b4fc; --indigo:#818cf8; --sky:#38bdf8; --emerald:#10b981; --amber:#f59e0b; }
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; background:radial-gradient(circle at top right,#1d2d61,var(--bg) 56%); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang HK","Noto Sans TC",sans-serif; overflow-x:hidden; }
+    .wrap { max-width:980px; margin:0 auto; padding:18px 14px 56px; }
+    .hero { padding:22px 20px; border-radius:18px; background:linear-gradient(135deg,rgba(99,102,241,0.2),rgba(19,28,54,0.96)); border:1px solid rgba(129,140,248,0.44); margin-bottom:16px; }
+    .badge { display:inline-block; padding:4px 10px; border-radius:999px; font-size:11px; font-weight:800; background:rgba(99,102,241,0.24); color:#c7d2fe; margin-bottom:8px; }
+    h1 { margin:0 0 8px; font-size:22px; line-height:1.36; text-wrap:balance; }
+    .nw { white-space:nowrap; }
+    .lead { margin:0 0 14px; font-size:13.5px; color:#e0e7ff; line-height:1.62; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:8px; }
+    .btn { display:inline-block; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:800; text-decoration:none; border:1px solid var(--line); color:var(--text); background:#1d284b; cursor:pointer; }
+    .btn.primary { background:linear-gradient(135deg,#38bdf8,#6366f1); color:#fff; border:0; }
+    .btn.emerald { background:linear-gradient(135deg,#10b981,#059669); color:#021e14; border:0; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:15px; padding:16px; margin-bottom:14px; }
+    h2 { margin:0 0 10px; font-size:16.5px; }
+    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-bottom:10px; align-items:end; }
+    @media (max-width:640px) { .grid { grid-template-columns:1fr; } }
+    label { display:block; font-size:11px; color:var(--muted); margin-bottom:3px; font-weight:700; }
+    input:not([type="checkbox"]), select { width:100%; padding:9px; border-radius:9px; border:1px solid var(--line); background:#0b1021; color:var(--text); font-size:13.5px; font-weight:700; color-scheme:dark; }
+    .chk-lbl { display:inline-flex; align-items:center; gap:7px; width:100%; min-height:39px; padding:8px 10px; border-radius:9px; border:1px solid var(--line); background:#0b1021; font-size:12.5px; color:#e0e7ff; cursor:pointer; white-space:nowrap; }
+    .chk-lbl input[type="checkbox"] { width:16px; height:16px; margin:0; flex-shrink:0; accent-color:#38bdf8; }
+    .out { padding:13px; border-radius:12px; background:rgba(56,189,248,0.14); border:1px solid rgba(56,189,248,0.48); font-size:13px; line-height:1.6; font-weight:600; }
+    .tbl-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:12.3px; min-width:660px; }
+    th, td { padding:9px 8px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; color:#e0e7ff; }
+    th { color:#c7d2fe; background:rgba(99,102,241,0.14); }
+    th:nth-child(1), td:nth-child(1) { white-space:nowrap; }
+    .faq-item { border-top:1px solid var(--line); padding:10px 0; }
+    .faq-item:first-of-type { border-top:0; }
+    .faq-q { font-weight:800; font-size:13.5px; margin-bottom:4px; color:#eef2ff; }
+    .faq-a { font-size:12.5px; color:#e0e7ff; line-height:1.58; margin:0; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <span class="badge">旅神 TripSnap Day 027 / 100 · 2027 元旦上線</span>
+      <h1><span class="nw">2027 港人常用</span> <span class="nw">6 大航空攻略</span>：<span class="nw">預辦登機・行李・</span><span class="nw">免費揀位總表</span></h1>
+      <p class="lead">買平機票唔知幾時可以搶免費靚位？又怕手提超重 7 kg 定寄艙超尺寸被罰錢？即用下面 <b>網辦開放計算機</b> 秒睇國泰 CX、快運 UO、ANA、JAL、大韓、星宇官方規則。</p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://tripsnap-hk.snapsuite-labs.workers.dev?tab=airline" target="_blank" rel="noopener">打開《旅神》Day 027 離線速查卡 ↗</a>
+        <a class="btn emerald" href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener">旅神 TripSnap 主頁</a>
+        <a class="btn" href="https://buy.stripe.com/6oUeVd1YjcNe6eiaU6bbG00" target="_blank" rel="noopener">SheetSnap Pro 記帳 (US$29)</a>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>🕒 預辦登機開放／截止時間計算機</h2>
+      <div class="grid">
+        <div>
+          <label for="alSel">航空公司</label>
+          <select id="alSel">
+            <option value="CX">CX 國泰航空</option>
+            <option value="UO">UO 香港快運</option>
+            <option value="NH">NH 全日空 (ANA)</option>
+            <option value="JL">JL 日本航空 (JAL)</option>
+            <option value="KE">KE 大韓航空</option>
+            <option value="JX">JX 星宇航空</option>
+          </select>
+        </div>
+        <div>
+          <label for="depInp">航班起飛時間</label>
+          <input id="depInp" type="datetime-local" value="2027-01-10T10:30" />
+        </div>
+        <div>
+          <label for="memChk">會員優惠</label>
+          <label class="chk-lbl"><input type="checkbox" id="memChk" /> 已連結會員（CX 可提早 48h）</label>
+        </div>
+      </div>
+      <div id="alOut" class="out"></div>
+    </section>
+
+    <section class="card">
+      <h2>✈️ 6 大航空官方規則橫向總表</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>航空</th>
+              <th>預辦登機</th>
+              <th>手提行李</th>
+              <th>經濟艙寄艙</th>
+              <th>免費揀位貼士</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>CX 國泰</td><td>24h（會員 48h）–60m</td><td>7 kg（56×36×23）＋小袋</td><td>Light 0 件；Essential 常見 1–2×23 kg</td><td>網辦開啟後標準位免費</td></tr>
+            <tr><td>UO 快運</td><td>48h–75m</td><td>合計 7 kg（平票只包小袋！）</td><td>0 / 20 / 32 kg（視票種）</td><td>預選收費（Max 除外）</td></tr>
+            <tr><td>NH 全日空</td><td>24h–75m</td><td>10 kg（115 cm）＋小袋</td><td>2 件 × 23 kg（158 cm）</td><td>網辦後餘下標準位免費</td></tr>
+            <tr><td>JL 日航</td><td>24h–60m</td><td>10 kg（115 cm）＋小袋</td><td>2 件 × 23 kg（203 cm 闊鬆）</td><td>網辦後標準位免費</td></tr>
+            <tr><td>KE 大韓</td><td>48h–60m（美加 24h）</td><td>10 kg（115 cm）＋小袋</td><td>常見 1 件 × 23 kg（美加 2 件）</td><td>網辦開啟開放標準位</td></tr>
+            <tr><td>JX 星宇</td><td>48h–60m（美/關島 24h）</td><td>7 kg（115 cm）＋小袋</td><td>計重 20–35 kg（視票種）</td><td>48h 前免費選標準／前排</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:11.5px;color:var(--muted);margin:8px 0 0;">資料整理自 6 間航空公司官網公開指引（2027-01-01 核對）；實際額度因購票子艙等及航線略有差異，出發前請核對電子機票。鋰電池／尿袋一律嚴禁寄艙。</p>
+    </section>
+
+    <section class="card">
+      <h2>❓ 常見問題（FAQ）</h2>
+      <div class="faq-item">
+        <div class="faq-q">國泰 CX 同香港快運 UO 幾時開放預辦登機？</div>
+        <p class="faq-a">國泰一般乘客 <b>24 小時前</b>（會員連結號碼 <b>48 小時前</b>），截止前 60 分鐘；快運 <b>48 小時前</b>開放、前 75 分鐘截止。</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">香港快運 Ultra Lite 可唔可以帶 20 吋登機喼？</div>
+        <p class="faq-a">唔可以！Ultra Lite 同 Essential 票種只包 1 件隨身物（40×30×20 cm），<b>Max 票種</b>先包埋頭頂行李架登機喼，總重量嚴限 7 kg。</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">邊間經濟艙手提 10 kg？寄艙邊間最大尺寸？</div>
+        <p class="faq-a">ANA、JAL 同大韓經濟艙手提均達 <b>10 kg</b>（國泰、快運、星宇為 7 kg）；寄艙三邊和 JAL 上限 <b>203 cm</b> 最闊鬆。</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const A = {
+      CX: { name: 'CX 國泰航空', o: 24, m: 48, c: 60 },
+      UO: { name: 'UO 香港快運', o: 48, m: 48, c: 75 },
+      NH: { name: 'NH 全日空', o: 24, m: 24, c: 75 },
+      JL: { name: 'JL 日本航空', o: 24, m: 24, c: 60 },
+      KE: { name: 'KE 大韓航空', o: 48, m: 48, c: 60 },
+      JX: { name: 'JX 星宇航空', o: 48, m: 48, c: 60 }
+    };
+    function fmt(dt) {
+      return dt.getUTCFullYear() + '-' + String(dt.getUTCMonth() + 1).padStart(2, '0') + '-' + String(dt.getUTCDate()).padStart(2, '0') + ' ' + String(dt.getUTCHours()).padStart(2, '0') + ':' + String(dt.getUTCMinutes()).padStart(2, '0');
+    }
+    function calc() {
+      const a = A[document.getElementById('alSel').value] || A.CX;
+      const v = document.getElementById('depInp').value;
+      const mem = document.getElementById('memChk').checked;
+      const m = String(v || '').match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/);
+      const out = document.getElementById('alOut');
+      if (!m) { out.textContent = '請選擇起飛日期時間計算網辦時間。'; return; }
+      const dep = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(m[4]), Number(m[5])));
+      const hrs = mem ? a.m : a.o;
+      const oStr = fmt(new Date(dep.getTime() - hrs * 3600000));
+      const cStr = fmt(new Date(dep.getTime() - a.c * 60000));
+      out.textContent = a.name + '｜🕒 開放：' + oStr + '（' + hrs + 'h 前） ｜ ⛔ 截止：' + cStr + '（' + a.c + 'm 前）';
+    }
+    ['alSel', 'depInp', 'memChk'].forEach((id) => document.getElementById(id).addEventListener('change', calc));
+    calc();
+  </script>
+</body>
+</html>

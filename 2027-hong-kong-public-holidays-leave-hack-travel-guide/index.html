@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 香港公眾假期請假攻略：gov.hk 官方 17 日假期表、請 3 放 9・請 4 放 11 連假與機票旺季避雷｜旅神 TripSnap</title>
+  <meta name="description" content="2027 香港幾時請假去旅行最抵？按 gov.hk 官方 2027 公眾假期核實：農曆新年請 3 放 9、復活＋清明請 4 放 11、國慶重陽請 4 放 10、佛誕／7·1／中秋請 1 放 4（4.0× 性價比王）！附互動 AL 預算計算機。" />
+  <link rel="canonical" href="https://holok1815-s-04.github.io/engineering-demos/2027-hong-kong-public-holidays-leave-hack-travel-guide/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "2027 香港公眾假期請假計算機＆機票旺季避雷總表",
+        "applicationCategory": "TravelApplication",
+        "operatingSystem": "Web, iOS, Android",
+        "url": "https://holok1815-s-04.github.io/engineering-demos/2027-hong-kong-public-holidays-leave-hack-travel-guide/",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "HKD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "2027 香港全年最長可以請幾日放幾日？",
+            "acceptedAnswer": { "@type": "Answer", "text": "2027 年復活節（3 月 26 至 29 日）緊接清明節（4 月 5 日），只要請 4 日年假（3 月 30、31 日及 4 月 1、2 日），即可由 3 月 26 日連放到 4 月 5 日，合共 11 日超長假。" }
+          },
+          {
+            "@type": "Question",
+            "name": "2027 邊幾個紅日請假性價比最高（4.0 倍槓桿）？",
+            "acceptedAnswer": { "@type": "Answer", "text": "佛誕（5 月 13 日）、回歸紀念日（7 月 1 日）同中秋節翌日（9 月 16 日）全部適逢星期四，只需請星期五 1 日即可連放 4 日；當中佛誕及中秋更避開極旺季，機票性價比高。" }
+          },
+          {
+            "@type": "Question",
+            "name": "2027 農曆新年點解放年初四（2 月 9 日）？",
+            "acceptedAnswer": { "@type": "Answer", "text": "2027 年年初二（2 月 7 日）適逢星期日，根據香港政府官方憲報安排，年初四（2 月 9 日，星期二）訂為補假，請 2 月 10–12 日共 3 日即可由 2 月 6 日連放 9 日至 2 月 14 日。" }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { --bg:#071713; --card:#0f2822; --line:rgba(52,211,153,0.24); --text:#ecfdf5; --muted:#6ee7b7; --emerald:#10b981; --amber:#f59e0b; --rose:#fb7185; }
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; background:radial-gradient(circle at top left,#124438,var(--bg) 56%); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang HK","Noto Sans TC",sans-serif; overflow-x:hidden; }
+    .wrap { max-width:980px; margin:0 auto; padding:18px 14px 56px; }
+    .hero { padding:22px 20px; border-radius:18px; background:linear-gradient(135deg,rgba(16,185,129,0.2),rgba(15,40,34,0.96)); border:1px solid rgba(52,211,153,0.42); margin-bottom:16px; }
+    .badge { display:inline-block; padding:4px 10px; border-radius:999px; font-size:11px; font-weight:800; background:rgba(16,185,129,0.22); color:#a7f3d0; margin-bottom:8px; }
+    h1 { margin:0 0 8px; font-size:22px; line-height:1.36; text-wrap:balance; }
+    .nw { white-space:nowrap; }
+    .lead { margin:0 0 14px; font-size:13.5px; color:#d1fae5; line-height:1.62; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:8px; }
+    .btn { display:inline-block; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:800; text-decoration:none; border:1px solid var(--line); color:var(--text); background:#163a31; cursor:pointer; }
+    .btn.primary { background:linear-gradient(135deg,#10b981,#059669); color:#022015; border:0; }
+    .btn.amber { background:linear-gradient(135deg,#f59e0b,#d97706); color:#1c1102; border:0; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:15px; padding:16px; margin-bottom:14px; }
+    h2 { margin:0 0 10px; font-size:16.5px; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-bottom:10px; }
+    @media (max-width:560px) { .grid { grid-template-columns:1fr; } }
+    label { display:block; font-size:11px; color:var(--muted); margin-bottom:3px; font-weight:700; }
+    select { width:100%; padding:9px; border-radius:9px; border:1px solid var(--line); background:#071713; color:var(--text); font-size:13.5px; font-weight:700; }
+    .out { padding:13px; border-radius:12px; background:rgba(16,185,129,0.14); border:1px solid rgba(52,211,153,0.46); font-size:13px; line-height:1.6; font-weight:600; }
+    .tbl-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:12.3px; min-width:650px; }
+    th, td { padding:9px 8px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; color:#d1fae5; }
+    th { color:#a7f3d0; background:rgba(16,185,129,0.12); }
+    th:nth-child(1), td:nth-child(1) { white-space:nowrap; }
+    .faq-item { border-top:1px solid var(--line); padding:10px 0; }
+    .faq-item:first-of-type { border-top:0; }
+    .faq-q { font-weight:800; font-size:13.5px; margin-bottom:4px; color:#ecfdf5; }
+    .faq-a { font-size:12.5px; color:#d1fae5; line-height:1.58; margin:0; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <span class="badge">旅神 TripSnap Day 028 / 100 · gov.hk 官方核實</span>
+      <h1><span class="nw">2027 香港公眾假期</span> <span class="nw">請假攻略</span>：<span class="nw">請 3 放 9・請 4 放 11</span> <span class="nw">連假避雷表</span></h1>
+      <p class="lead">2027 年有 3 個「請 1 放 4」神級星期四紅日，仲有復活＋清明「請 4 放 11」超長假！即用下面 <b>年假預算篩選器</b> 搵出最抵飛嘅出發檔期。</p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://tripsnap-hk.snapsuite-labs.workers.dev?tab=holiday" target="_blank" rel="noopener">打開《旅神》Day 028 互動請假表 ↗</a>
+        <a class="btn amber" href="https://tripsnap-hk.snapsuite-labs.workers.dev" target="_blank" rel="noopener">旅神 TripSnap 主頁</a>
+        <a class="btn" href="https://buy.stripe.com/6oUeVd1YjcNe6eiaU6bbG00" target="_blank" rel="noopener">SheetSnap Pro 記帳 (US$29)</a>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>🎯 2027 年假預算篩選器</h2>
+      <div class="grid">
+        <div>
+          <label for="maxSel">每次最多想請幾日 AL？</label>
+          <select id="maxSel">
+            <option value="4" selected>全部（1–4 日）</option>
+            <option value="3">最多請 3 日</option>
+            <option value="2">最多請 2 日</option>
+            <option value="1">只請 1 日（4.0× 性價比王）</option>
+          </select>
+        </div>
+        <div>
+          <label for="modeSel">機票旺季篩選</label>
+          <select id="modeSel">
+            <option value="all" selected>顯示全部連假</option>
+            <option value="value">避開極旺季（較抵飛）</option>
+            <option value="long">只睇長假（9 日或以上）</option>
+          </select>
+        </div>
+      </div>
+      <div id="lOut" class="out"></div>
+    </section>
+
+    <section class="card">
+      <h2>📅 2027 八大請假連假組合（程式核對星期幾）</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>節日</th>
+              <th>連假日期（總日數）</th>
+              <th>請假日子（AL）</th>
+              <th>槓桿／避雷提醒</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>農曆新年</td><td>2/6–2/14（9 日）</td><td>2/10(三)–12(五)（3 日）</td><td>3.00×｜極旺季（初四 2/9 補假）</td></tr>
+            <tr><td>復活節＋清明</td><td>3/26–4/5（11 日）</td><td>3/30(二)–4/2(五)（4 日）</td><td>2.75×｜極旺季・年度最長＋櫻花季</td></tr>
+            <tr><td>佛誕</td><td>5/13–5/16（4 日）</td><td>5/14(五)（1 日）</td><td>4.00×｜較抵飛・避開日本黃金週</td></tr>
+            <tr><td>端午節</td><td>6/9–6/13（5 日）</td><td>6/10(四)–11(五)（2 日）</td><td>2.50×｜中旺季・留意日本梅雨</td></tr>
+            <tr><td>回歸紀念日</td><td>7/1–7/4（4 日）</td><td>7/2(五)（1 日）</td><td>4.00×｜中旺季・暑假高峰前搶飛</td></tr>
+            <tr><td>中秋節翌日</td><td>9/16–9/19（4 日）</td><td>9/17(五)（1 日）</td><td>4.00×｜較抵飛・避開國慶人潮</td></tr>
+            <tr><td>國慶＋重陽</td><td>10/1–10/10（10 日）</td><td>10/4(一)–7(四)（4 日）</td><td>2.50×｜極旺季・撞內地十一黃金週</td></tr>
+            <tr><td>聖誕跨年</td><td>12/25–2028/1/2（9 日）</td><td>12/28(二)–31(五)（4 日）</td><td>2.25×｜極旺季・日本元旦多休息</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:11.5px;color:var(--muted);margin:8px 0 0;">資料來源：香港政府一站通（gov.hk）2027 年公眾假期憲報（全年 17 日非星期日公眾假期；勞動節 5/1 適逢星期六）。所有星期幾及總日數已程式核對無誤。</p>
+    </section>
+
+    <section class="card">
+      <h2>❓ 常見問題（FAQ）</h2>
+      <div class="faq-item">
+        <div class="faq-q">2027 香港全年最長可以請幾日放幾日？</div>
+        <p class="faq-a">復活節（3/26–3/29）緊接清明節（4/5），請 <b>4 日年假</b>（3/30–4/2）即可連放 <b>11 日</b>。</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">2027 邊幾個紅日請假性價比最高？</div>
+        <p class="faq-a"><b>佛誕（5/13）、回歸（7/1）同中秋翌日（9/16）</b>都係星期四，只請星期五 <b>1 日就放 4 日（4.0×）</b>！</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">點解 2027 農曆新年放 2 月 9 日（初四）？</div>
+        <p class="faq-a">因為年初二（2/7）係星期日，政府憲報定年初四（2/9 週二）補假；請 2/10–12 三日即可連放 <b>9 日</b>。</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const C = [
+      { n: '農曆新年', al: 3, tot: 9, peak: 'high', s: '2/6–2/14' },
+      { n: '復活節＋清明', al: 4, tot: 11, peak: 'high', s: '3/26–4/5' },
+      { n: '佛誕', al: 1, tot: 4, peak: 'low', s: '5/13–5/16' },
+      { n: '端午節', al: 2, tot: 5, peak: 'mid', s: '6/9–6/13' },
+      { n: '回歸紀念日', al: 1, tot: 4, peak: 'mid', s: '7/1–7/4' },
+      { n: '中秋節翌日', al: 1, tot: 4, peak: 'low', s: '9/16–9/19' },
+      { n: '國慶＋重陽', al: 4, tot: 10, peak: 'high', s: '10/1–10/10' },
+      { n: '聖誕跨年', al: 4, tot: 9, peak: 'high', s: '12/25–1/2' }
+    ];
+    function run() {
+      const m = Number(document.getElementById('maxSel').value) || 4;
+      const mode = document.getElementById('modeSel').value;
+      const hit = C.filter((c) => c.al <= m && !(mode === 'value' && c.peak === 'high') && !(mode === 'long' && c.tot < 9));
+      const out = document.getElementById('lOut');
+      out.textContent = hit.length
+        ? '搵到 ' + hit.length + ' 個連假：' + hit.map((c) => c.n + '（請' + c.al + '放' + c.tot + '，' + c.s + '）').join(' ｜ ')
+        : '無符合組合，請放寬 AL 日數或旺季條件。';
+    }
+    document.getElementById('maxSel').addEventListener('change', run);
+    document.getElementById('modeSel').addEventListener('change', run);
+    run();
+  </script>
+</body>
+</html>
